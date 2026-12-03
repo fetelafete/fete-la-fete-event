@@ -529,3 +529,132 @@ body .home-hero::after {
   background: none !important;
   background-image: none !important;
 }
+
+/* =========================================================
+   FÊTE LA FÊTE EVENT
+   DÉCORATION SPÉCIALE NOËL
+   ========================================================= */
+
+/* NEIGE ANIMÉE */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, #fff 50%, transparent 100%),
+    radial-gradient(2px 2px at 40px 70px, #fff 50%, transparent 100%),
+    radial-gradient(4px 4px at 90px 40px, #fff 40%, transparent 100%),
+    radial-gradient(2px 2px at 130px 80px, #fff 50%, transparent 100%),
+    radial-gradient(3px 3px at 160px 120px, #fff 50%, transparent 100%);
+
+  background-size:
+    200px 200px,
+    300px 300px,
+    400px 400px,
+    250px 250px,
+    350px 350px;
+
+  animation: noel-neige 18s linear infinite;
+  opacity: 0.65;
+}
+
+@keyframes noel-neige {
+  from {
+    background-position:
+      0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+
+  to {
+    background-position:
+      0 600px,
+      0 900px,
+      0 800px,
+      0 750px,
+      0 700px;
+  }
+}
+
+/* GUIRLANDE LUMINEUSE DORÉE */
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  z-index: 9999;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(
+      ellipse at center,
+      #ffffff 0%,
+      #ffe7a0 15%,
+      #d4af37 30%,
+      rgba(212,175,55,0.3) 50%,
+      transparent 72%
+    );
+
+  background-size: 45px 24px;
+  background-repeat: repeat-x;
+
+  animation: noel-guirlande 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes noel-guirlande {
+  0% {
+    opacity: 0.6;
+  }
+
+  100% {
+    opacity: 1;
+    filter: brightness(1.4);
+  }
+}
+
+/* BORDURES DORÉES FESTIVES */
+
+header {
+  border-bottom: 2px solid #d4af37;
+  box-shadow: 0 5px 25px rgba(212,175,55,0.25);
+}
+
+footer {
+  border-top: 2px solid #d4af37;
+  box-shadow: 0 -5px 25px rgba(212,175,55,0.25);
+}
+
+/* ADAPTATION SMARTPHONE */
+
+@media (max-width: 768px) {
+  body::before {
+    opacity: 0.4;
+    animation-duration: 24s;
+  }
+
+  body::after {
+    height: 18px;
+    background-size: 35px 18px;
+  }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    display: none;
+  }
+
+  body::after {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   FIN DE LA DÉCORATION SPÉCIALE NOËL
+   ========================================================= */
