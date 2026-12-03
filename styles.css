@@ -748,3 +748,12 @@ body.noel-termine::after {
 /* =========================================================
    FIN DES DÉCORATIONS DE NOËL
    ========================================================= */
+
+/* RETOUR AU DESIGN NORMAL APRÈS NOËL */
+
+body.noel-termine header,
+body.noel-termine footer {
+  border-color: var(--border);
+  border-width: 1px;
+  box-shadow: none;
+}
