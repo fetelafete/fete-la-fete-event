@@ -558,7 +558,27 @@
         padding: 23px;
       }
     }
-  </style>
+      /* Carrousel des avis Bark */
+    #avis-clients { scroll-margin-top: 120px; background: #080808; }
+    #avis-clients .bark-summary { text-align:center; margin:0 auto 30px; }
+    #avis-clients .bark-stars { color:#f1d675; font-size:24px; letter-spacing:3px; margin:0 0 12px; }
+    #avis-clients .bark-score { font-size:38px; color:#f1d675; font-weight:bold; margin:0; }
+    #avis-clients .bark-grid { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#a88b40 #151515; padding:4px 0 14px; }
+    #avis-clients .bark-review { box-sizing:border-box; flex:0 0 calc((100% - 40px)/3); min-width:0; height:340px; display:flex; flex-direction:column; scroll-snap-align:start; background:#151515; border:1px solid rgba(212,175,55,.45); border-radius:12px; padding:24px; overflow-wrap:anywhere; }
+    #avis-clients .bark-review blockquote { flex:1; min-height:0; overflow-y:auto; margin:0 0 18px; color:#eee; white-space:pre-line; line-height:1.6; font-size:15px; padding-right:6px; scrollbar-width:thin; }
+    #avis-clients .bark-review h3 { color:#f1d675; margin:0 0 4px; padding-top:12px; border-top:1px solid #66542e; font-size:18px; }
+    #avis-clients .bark-date { color:#bbb; font-size:13px; margin:0; }
+    #avis-clients .bark-bottom { text-align:center; margin-top:24px; }
+    #avis-clients .bark-controls { display:flex; justify-content:center; align-items:center; gap:12px; margin:18px 0; }
+    #avis-clients .bark-controls[hidden] { display:none; }
+    #avis-clients .bark-controls button { background:#151515; color:#f1d675; border:1px solid #a88b40; border-radius:24px; padding:10px 18px; cursor:pointer; font:inherit; }
+    #avis-clients .bark-controls button:hover { background:#302719; }
+    #avis-clients .bark-controls button:focus-visible { outline:2px solid #f1d675; outline-offset:3px; }
+    @media (max-width: 900px) { #avis-clients .bark-review { flex-basis:calc((100% - 20px)/2); } }
+    @media (max-width: 650px) { #avis-clients .bark-review { flex-basis:100%; padding:20px; } }
+
+  
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -571,6 +591,7 @@
 <a href="#prestation">La prestation</a>
 <a href="#mariage">Votre mariage</a>
 <a href="#zones">Zones</a>
+<a href="#avis-clients">Avis clients</a>
 <a class="cta" href="#devis">Demander un devis</a>
 </nav>
 </div>
@@ -824,6 +845,68 @@
 </div>
 </div>
 </section>
+<section class="section" id="avis-clients" aria-labelledby="bark-title">
+  <div class="container">
+    <div class="bark-summary">
+      <p class="eyebrow">Ils nous ont fait confiance</p>
+      <h2 id="bark-title" style="text-align: center !important; width: 100%; margin-left: auto; margin-right: auto;">Votre mariage, leur expérience</h2>
+      <p class="bark-stars" aria-hidden="true">★★★★★</p>
+      <p class="bark-score">5/5</p>
+      <p>4 témoignages de mariés sur Bark — sélection du 11 décembre 2026</p>
+      <p>Découvrez les retours des couples qui nous ont confié l’animation de leur mariage.</p>
+    </div>
+    <div class="bark-grid" id="bark-track" tabindex="0" aria-label="Témoignages clients, défilement horizontal">
+      <article class="bark-review">
+        <p class="bark-stars" aria-label="5 étoiles sur 5">★★★★★</p>
+        <blockquote tabindex="0">Très bonne prestation pour notre mariage bonne musique ponctuel à bien respecté notre demande musicale tout etait parfait</blockquote>
+        <h3>EDIEUX</h3>
+        <p class="bark-date">21 juillet 2026 · Avis publié sur Bark</p>
+      </article>
+      <article class="bark-review">
+        <p class="bark-stars" aria-label="5 étoiles sur 5">★★★★★</p>
+        <blockquote tabindex="0">Emilien a animé notre mariage. Il a su prendre en compte nos doléances et super bien animer, nous avons tous passé un super moment. Se sera inoubliable. Merci beaucoup.</blockquote>
+        <h3>Henry</h3>
+        <p class="bark-date">3 septembre 2025 · Avis publié sur Bark</p>
+      </article>
+      <article class="bark-review">
+        <p class="bark-stars" aria-label="5 étoiles sur 5">★★★★★</p>
+        <blockquote tabindex="0">Nous avons fait appel à fête la fête pour animer notre mariage.
+Le Dj a été extra 🤩
+Dès notre entrée dans la salle à 20h30, l&#x27;ambiance de folie a commencé et ne s&#x27;est plus jamais arrêté jusqu&#x27;au bout de la nuit.
+Le son s&#x27;est parfaitement enchaînés, les mix ,les interventions du DJ, tout a été fait avec brio.
+Il a su s&#x27;adapter à toutes les animations prévues ou imprévues avec facilité😊
+Tous nos invités et nous mêmes avons été enchantés de la super soirée qu&#x27;ils nous ont fait passé.
+Nous recommandons fête la fête les yeux fermés 🤩</blockquote>
+        <h3>Dezempte Vincent</h3>
+        <p class="bark-date">26 mai 2025 · Avis publié sur Bark</p>
+      </article>
+      <article class="bark-review">
+        <p class="bark-stars" aria-label="5 étoiles sur 5">★★★★★</p>
+        <blockquote tabindex="0">Je vous conseille fortement Fête la Fête.
+Notre mariage fus une belle réussite.
+Une Ambiance avec une piste pleine à 23h jusqu&#x27;à 3h sans ce vidé.
+Il y a longtemps que j&#x27;avais pas vue ça.
+Le Dj n&#x27;est pas un animateur qui parle à tout bout de champs dans le micro mais il met le feu quand il y en à besoin.
+Le style de musique était bien respecter par rapport a notre programme.
+La préparation est également au top avec leur formulaire très bien pensée.
+Le matériel est simple, discret et efficace avec une qualité de son parfaite.
+Nous avions opté pour le pack VIP avec la borne à selfie inclus et nous regrettons pas du tout notre choix. (Tarif plus que raisonnable pour un mariage).
+En bref, Vous pouvais y allé les yeux fermé.
+Encore un grand merci à fête la fête</blockquote>
+        <h3>Gérard.S</h3>
+        <p class="bark-date">17 avril 2025 · Avis publié sur Bark</p>
+      </article>
+    </div>
+    <div class="bark-controls" hidden>
+      <button type="button" id="bark-prev" aria-label="Avis précédent">&#10094;</button>
+      <button type="button" id="bark-pause">Pause</button>
+      <button type="button" id="bark-next" aria-label="Avis suivant">&#10095;</button>
+    </div>
+    <div class="bark-bottom">
+      <a class="cta" href="https://www.bark.com/fr/fr/b/fte-la-fete-event/9XogkJ/" target="_blank" rel="noopener noreferrer">Voir tous nos avis sur Bark</a>
+    </div>
+  </div>
+</section>
 <section class="section" id="devis">
 <div class="container">
 <div class="eyebrow">Parlons de votre réception</div>
@@ -907,6 +990,36 @@
   }
   verifierFinNoel();
   setInterval(verifierFinNoel, 1000);
+</script>
+<script>
+(function () {
+  const track = document.getElementById('bark-track');
+  const controls = document.querySelector('#avis-clients .bark-controls');
+  const pause = document.getElementById('bark-pause');
+  const section = document.getElementById('avis-clients');
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let hover = false;
+  let visible = false;
+  controls.hidden = false;
+  function update() { pause.textContent = paused ? 'Lecture' : 'Pause'; }
+  function move(direction) {
+    const step = track.firstElementChild.getBoundingClientRect().width + 20;
+    const max = track.scrollWidth - track.clientWidth;
+    let next = track.scrollLeft + direction * step;
+    if (direction > 0 && track.scrollLeft >= max - 3) next = 0;
+    if (direction < 0 && track.scrollLeft <= 3) next = max;
+    track.scrollTo({left:next, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  }
+  document.getElementById('bark-prev').addEventListener('click', () => move(-1));
+  document.getElementById('bark-next').addEventListener('click', () => move(1));
+  pause.addEventListener('click', () => { paused = !paused; update(); });
+  section.addEventListener('mouseenter', () => hover = true);
+  section.addEventListener('mouseleave', () => hover = false);
+  track.addEventListener('touchstart', () => { paused = true; update(); }, {passive:true});
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }).observe(track);
+  update();
+  setInterval(() => { if (!paused && !hover && visible && !document.hidden && !section.contains(document.activeElement)) move(1); }, 6500);
+})();
 </script>
 </body>
 </html>
