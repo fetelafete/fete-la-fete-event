@@ -739,6 +739,14 @@ body:not(.noel-termine) footer::before {
   body:not(.noel-termine)::before,body:not(.noel-termine)::after {animation:none;}
 }
 
+
+/* Liens YouTube */
+.flf-youtube-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex-shrink:0;border:1px solid var(--gold);border-radius:50%;background:#151515;}
+.flf-youtube-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#c90000;color:#fff;padding:12px 20px;border-radius:8px;font-weight:bold;max-width:100%;}
+.flf-youtube-icon:hover,.flf-youtube-button:hover{filter:brightness(1.15);}
+.flf-youtube-icon:focus-visible,.flf-youtube-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+@media(max-width:600px){nav{flex-wrap:wrap;}}
+
 </style>
 
 <script type="application/ld+json">
@@ -834,6 +842,8 @@ body:not(.noel-termine) footer::before {
       <a class="quote-button" href="#devis">
         Demander un devis
       </a>
+
+      <a href="https://www.youtube.com/@emilienpascual5947" class="flf-youtube-icon" target="_blank" rel="noopener noreferrer" aria-label="Chaîne YouTube Fête La Fête Event" title="YouTube"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0000"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></a>
 
     </nav>
 
@@ -1432,6 +1442,8 @@ body:not(.noel-termine) footer::before {
     <p>
       © 2026 Fête La Fête Event — Tous droits réservés.
     </p>
+
+    <p><a href="https://www.youtube.com/@emilienpascual5947" class="flf-youtube-button" target="_blank" rel="noopener noreferrer"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0000"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg> Suivez-nous sur YouTube</a></p>
 
   </div>
 
