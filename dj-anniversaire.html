@@ -28,38 +28,141 @@
   <link rel="stylesheet" href="styles.css">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": "https://fetelafete-event.fr/dj-anniversaire.html#dj-anniversaire",
-    "name": "Fête La Fête Event",
-    "url": "https://fetelafete-event.fr/dj-anniversaire.html",
-    "logo": "https://fetelafete-event.fr/logo-fete-la-fete-event.png",
-    "telephone": "+33611813395",
-    "email": "fetelafete.djsim@gmail.com",
-    "taxID": "799 582 291 00057",
-    "description": "DJ anniversaire en Isère avec animation musicale, sonorisation et éclairage pour les soirées d'anniversaire et événements privés.",
-    "areaServed": [
-      {"@type": "AdministrativeArea", "name": "Isère"},
-      {"@type": "AdministrativeArea", "name": "Auvergne-Rhône-Alpes"},
-      {"@type": "City", "name": "Saint-Hilaire-de-la-Côte"},
-      {"@type": "City", "name": "Bourgoin-Jallieu"},
-      {"@type": "City", "name": "Grenoble"},
-      {"@type": "City", "name": "Voiron"},
-      {"@type": "City", "name": "Vienne"},
-      {"@type": "City", "name": "Lyon"},
-      {"@type": "City", "name": "Chambéry"},
-      {"@type": "City", "name": "Annecy"},
-      {"@type": "City", "name": "Valence"},
-      {"@type": "City", "name": "Saint-Étienne"}
-    ],
-    "serviceType": [
-      "DJ anniversaire",
-      "Animation musicale anniversaire",
-      "Sonorisation anniversaire",
-      "Éclairage anniversaire"
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://fetelafete-event.fr/#business",
+      "name": "Fête La Fête Event",
+      "url": "https://fetelafete-event.fr/",
+      "logo": "https://fetelafete-event.fr/logo-fete-la-fete-event.png",
+      "telephone": "+33611813395",
+      "email": "fetelafete.djsim@gmail.com",
+      "description": "DJ événementiel en Isère et Auvergne-Rhône-Alpes.",
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Isère"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Auvergne-Rhône-Alpes"
+        },
+        {
+          "@type": "City",
+          "name": "Saint-Hilaire-de-la-Côte"
+        },
+        {
+          "@type": "City",
+          "name": "Bourgoin-Jallieu"
+        },
+        {
+          "@type": "City",
+          "name": "Grenoble"
+        },
+        {
+          "@type": "City",
+          "name": "Voiron"
+        },
+        {
+          "@type": "City",
+          "name": "Vienne"
+        },
+        {
+          "@type": "City",
+          "name": "Lyon"
+        },
+        {
+          "@type": "City",
+          "name": "Chambéry"
+        },
+        {
+          "@type": "City",
+          "name": "Annecy"
+        },
+        {
+          "@type": "City",
+          "name": "Valence"
+        },
+        {
+          "@type": "City",
+          "name": "Saint-Étienne"
+        }
+      ],
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "SIRET",
+        "value": "79958229100057"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fetelafete-event.fr/dj-anniversaire.html#dj-anniversaire",
+      "name": "DJ anniversaire en Isère",
+      "url": "https://fetelafete-event.fr/dj-anniversaire.html",
+      "serviceType": [
+        "DJ anniversaire",
+        "Animation musicale anniversaire",
+        "Sonorisation anniversaire",
+        "Éclairage anniversaire"
+      ],
+      "provider": {
+        "@id": "https://fetelafete-event.fr/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Isère"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Auvergne-Rhône-Alpes"
+        },
+        {
+          "@type": "City",
+          "name": "Saint-Hilaire-de-la-Côte"
+        },
+        {
+          "@type": "City",
+          "name": "Bourgoin-Jallieu"
+        },
+        {
+          "@type": "City",
+          "name": "Grenoble"
+        },
+        {
+          "@type": "City",
+          "name": "Voiron"
+        },
+        {
+          "@type": "City",
+          "name": "Vienne"
+        },
+        {
+          "@type": "City",
+          "name": "Lyon"
+        },
+        {
+          "@type": "City",
+          "name": "Chambéry"
+        },
+        {
+          "@type": "City",
+          "name": "Annecy"
+        },
+        {
+          "@type": "City",
+          "name": "Valence"
+        },
+        {
+          "@type": "City",
+          "name": "Saint-Étienne"
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <style>
@@ -1023,7 +1126,7 @@
         </p>
 
         <p>
-          Vous préparez également votre mariage ? Découvrez notre
+          Vous préparez également votre mariage ? Découvrez notre <a href="/dj-mariage-isere.html" style="color:var(--gold-light); text-decoration:underline;">prestation DJ mariage en Isère</a> ou notre
           <a href="/dj-photographe-mariage.html" style="color:var(--gold-light); text-decoration:underline;">
             pack DJ + Photographe mariage en Isère
           </a>.
@@ -1240,10 +1343,6 @@
 
                 <option value="DJ + Borne à selfie">
                   DJ + Borne à selfie
-                </option>
-
-                <option value="Borne à selfie">
-                  Borne à selfie
                 </option>
 
                 <option value="Autre demande">
