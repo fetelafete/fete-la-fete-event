@@ -239,6 +239,14 @@
     .guestbook-panel h2, .guestbook-panel h3 { color:#f1d675; text-align:center; }
     .guestbook-offer { color:#f1d675; font-size:1.2rem; font-weight:bold; }
     .guestbook-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
+    .guestbook-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; max-width:860px; margin:28px auto; }
+    .guestbook-gallery figure { margin:0; overflow:hidden; border:1px solid #d4af37; border-radius:12px; background:#080808; box-shadow:0 8px 24px rgba(212,175,55,.15); }
+    .guestbook-gallery .guestbook-image { overflow:hidden; }
+    .guestbook-gallery img { display:block; width:100%; height:auto; transition:transform .35s ease; }
+    .guestbook-gallery figure:hover img { transform:scale(1.035); }
+    .guestbook-gallery figcaption { padding:12px; color:#f1d675; font-size:1rem; }
+    @media(max-width:650px) { .guestbook-gallery { grid-template-columns:1fr; gap:16px; } }
+    @media(prefers-reduced-motion:reduce) { .guestbook-gallery img { transition:none; } .guestbook-gallery figure:hover img { transform:none; } }
   </style>
 
   <script type="application/ld+json">
@@ -497,8 +505,18 @@
     <div class="guestbook-panel">
       <p class="eyebrow">Nouveauté 2027</p>
       <h2 id="livre-or-title">Livre d’or audio et vidéo pour votre mariage</h2>
-      <p>Gardez bien plus que des photos : retrouvez les voix, les sourires et les émotions de vos proches. Vos invités peuvent enregistrer des messages vocaux et vidéo, des anecdotes, des félicitations et des souvenirs spontanés.</p>
+      <p>Un seul appareil pour enregistrer vos souvenirs audio et vidéo. Gardez bien plus que des photos : retrouvez les voix, les sourires et les émotions de vos proches. Vos invités peuvent enregistrer des messages vocaux et vidéo, des anecdotes, des félicitations et des souvenirs spontanés.</p>
       <p>Une animation originale pour vos mariages, anniversaires et soirées privées en Isère et en Auvergne-Rhône-Alpes.</p>
+      <div class="guestbook-gallery">
+        <figure>
+          <div class="guestbook-image"><img src="livre-or-audio-video-mariage.webp" alt="Livre d’or audio et vidéo 2 en 1, téléphone rétro blanc et doré avec écran dans un décor de mariage" width="800" height="800" loading="lazy" decoding="async"></div>
+          <figcaption>Un livre d’or audio et vidéo 2 en 1 au style rétro élégant</figcaption>
+        </figure>
+        <figure>
+          <div class="guestbook-image"><img src="livre-or-audio-video-utilisation.webp" alt="Utilisation du combiné du livre d’or audio et vidéo lors d’un mariage" width="800" height="800" loading="lazy" decoding="async"></div>
+          <figcaption>Décrochez le combiné et laissez un souvenir inoubliable</figcaption>
+        </figure>
+      </div>
       <p class="guestbook-offer">OFFERT avec le pack DJ + Photographe</p>
       <p>Également disponible en option avec nos prestations DJ.</p>
       <div class="guestbook-actions">
