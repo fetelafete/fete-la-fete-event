@@ -962,12 +962,22 @@ body:not(.noel-termine) footer::before {
            alt="Jeu-concours mariage 2028 : voyage de noces pour deux personnes, sept nuits en formule All Inclusive, transport inclus, valeur maximale 2 000 euros."
            width="1536" height="1024" loading="lazy" decoding="async">
       <p><strong>Un séjour au soleil pour 2 personnes, 7 nuits, en formule All Inclusive, transport aller-retour inclus au départ de Lyon, d’une valeur maximale de 2 000 € TTC.</strong></p>
-      <p>Pour toute réservation du pack <strong>DJ + Photographe + Borne à selfie</strong> entre le 1er janvier et le 30 juin 2027, avec devis signé et acompte versé pendant cette période, pour un mariage en 2028, sous réserve de disponibilité. Livre d’or audio et vidéo offert.</p>
-      <p class="contest-condition"><strong>Tirage au sort le 1er juillet 2027, sous réserve de 10 réservations éligibles minimum.</strong><br>
-      Si le seuil n’est pas atteint au 30 juin 2027, aucun voyage ne sera attribué.</p>
-      <p>Découvrez dès maintenant le règlement officiel de notre grand jeu-concours 2027 ainsi que les conditions de participation.</p>
+      <h3>Conditions de participation au grand jeu-concours 2027</h3>
+      <ul style="text-align:left;max-width:850px;margin:20px auto;padding-left:24px;">
+        <li>Couples majeurs se mariant entre le 1er janvier et le 31 décembre 2028 inclus.</li>
+        <li>Réservation du pack <strong>DJ + Photographe + Borne à selfie</strong>, sous réserve de disponibilité, du 1er janvier 2027 à 00h00 au 30 juin 2027 à 23h59 (heure de Paris).</li>
+        <li>Devis signé et acompte versé pendant cette période. Une demande de devis seule ne suffit pas.</li>
+        <li>Une seule participation par couple, sans frais supplémentaires pour accéder au jeu.</li>
+        <li>Règlement communiqué et accepté avant validation de la participation.</li>
+      </ul>
+      <p>Livre d’or audio et vidéo offert avec le pack.</p>
+      <p class="contest-condition"><strong>Tirage au sort aléatoire informatisé et filmé le 1er juillet 2027, sous réserve de 10 réservations éligibles et encore valides au 30 juin 2027.</strong><br>
+      Si le seuil n’est pas atteint, le concours est annulé, aucun voyage n’est attribué et les participants sont informés.</p>
+      <p>Un seul couple gagnant, informé par téléphone et par e-mail, disposera de 30 jours après notification pour accepter le lot. En cas de refus ou d’absence de réponse après ce délai et une relance, un nouveau tirage sera organisé parmi les autres couples éligibles.</p>
+      <p>Le séjour sera réalisé après le mariage, après exécution et paiement intégral de la prestation, et au plus tard le 31 décembre 2029. Le lot n’est pas convertible en argent.</p>
+      <p>Consultez le règlement pour connaître toutes les modalités du jeu-concours.</p>
       <div class="contest-actions">
-        <a href="reglement-jeu-concours-2027.pdf" class="secondary-button" target="_blank" rel="noopener noreferrer">Consulter le règlement officiel (PDF)</a>
+        <a href="reglement-jeu-concours-2027.pdf" class="secondary-button" target="_blank" rel="noopener noreferrer">Consulter le règlement (PDF)</a>
         <a href="#devis" class="secondary-button">Demander un devis pour le pack</a>
       </div>
     </div>
@@ -1569,7 +1579,7 @@ body:not(.noel-termine) footer::before {
     const now = Date.now();
     const before = now < start;
     const closed = now >= end;
-    const label = before ? 'Ouverture du jeu-concours dans' : closed ? (now < nextDay ? 'Participations closes. Tirage prévu aujourd’hui, sous réserve de 10 réservations éligibles.' : 'Jeu-concours clôturé. Résultat communiqué après vérification du tirage.') : 'Temps restant avant la clôture des participations';
+    const label = before ? 'Ouverture du jeu-concours dans' : closed ? (now < nextDay ? 'Participations closes. Tirage prévu aujourd’hui, sous réserve de 10 réservations éligibles.' : 'Jeu-concours clôturé. Informations communiquées après vérification des conditions.') : 'Temps restant avant la clôture des participations';
     if (status.textContent !== label) status.textContent = label;
     eyebrow.textContent = before ? 'Grand jeu-concours 2027 · Ouverture le 1er janvier' : closed ? 'Grand jeu-concours 2027 · Participations closes' : 'Grand jeu-concours 2027 · Participations ouvertes';
     clock.hidden = closed;
