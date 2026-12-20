@@ -256,6 +256,8 @@
     #jeu-concours .countdown-grid div { background:#19160f; border:1px solid #66542e; border-radius:8px; padding:10px 2px; }
     #jeu-concours .countdown-grid strong { display:block; color:#f1d675; font-size:clamp(22px,5vw,40px); font-variant-numeric:tabular-nums; }
     #jeu-concours .countdown-grid span { font-size:clamp(11px,2.5vw,15px); color:#eee; }
+    #jeu-concours .contest-rules { max-width:850px; margin:20px auto; padding-left:28px; text-align:left; line-height:1.65; }
+    #jeu-concours .contest-rules li { margin:8px 0; }
   </style>
 
   <script type="application/ld+json">
@@ -495,12 +497,22 @@
            alt="Jeu-concours mariage 2028 : voyage de noces pour deux personnes, sept nuits en formule All Inclusive, transport inclus, valeur maximale 2 000 euros."
            width="1536" height="1024" loading="lazy" decoding="async">
       <p><strong>Un séjour au soleil pour 2 personnes, 7 nuits, en formule All Inclusive, transport aller-retour inclus au départ de Lyon, d’une valeur maximale de 2 000 € TTC.</strong></p>
-      <p>Pour toute réservation du pack <strong>DJ + Photographe + Borne à selfie</strong> entre le 1er janvier et le 30 juin 2027, avec devis signé et acompte versé pendant cette période, pour un mariage en 2028, sous réserve de disponibilité. Livre d’or audio et vidéo offert.</p>
-      <p class="contest-condition"><strong>Tirage au sort le 1er juillet 2027, sous réserve de 10 réservations éligibles minimum.</strong><br>
-      Si le seuil n’est pas atteint au 30 juin 2027, aucun voyage ne sera attribué.</p>
-      <p>Découvrez dès maintenant le règlement officiel de notre grand jeu-concours 2027 ainsi que les conditions de participation.</p>
+      <h3>Conditions de participation au grand jeu-concours 2027</h3>
+      <ul class="contest-rules">
+        <li>Couples majeurs se mariant entre le 1er janvier et le 31 décembre 2028 inclus.</li>
+        <li>Réservation du pack <strong>DJ + Photographe + Borne à selfie</strong>, sous réserve de disponibilité, du 1er janvier 2027 à 00h00 au 30 juin 2027 à 23h59 (heure de Paris).</li>
+        <li>Devis signé et acompte versé pendant cette période. Une demande de devis seule ne suffit pas.</li>
+        <li>Une seule participation par couple, sans frais supplémentaires pour accéder au jeu.</li>
+        <li>Règlement communiqué et accepté avant la validation de la participation.</li>
+      </ul>
+      <p>Livre d’or audio et vidéo offert avec le pack.</p>
+      <p class="contest-condition"><strong>Tirage au sort informatisé et filmé le 1er juillet 2027, sous réserve de 10 réservations éligibles et encore valides au 30 juin 2027.</strong><br>
+      Si le seuil n’est pas atteint, le concours sera annulé, aucun voyage ne sera attribué et les participants seront informés.</p>
+      <p>Chaque couple éligible a la même chance. Le couple gagnant sera informé par téléphone et par e-mail et disposera de 30 jours après notification pour accepter le lot. En cas de refus ou d’absence de réponse après ce délai et une relance, un nouveau tirage sera organisé parmi les autres couples éligibles.</p>
+      <p>Le séjour devra être réalisé après le mariage, après exécution et paiement intégral de la prestation, et au plus tard le 31 décembre 2029.</p>
+      <p>Consultez le règlement du jeu-concours pour connaître l’ensemble des conditions.</p>
       <div class="guestbook-actions">
-        <a href="reglement-jeu-concours-2027.pdf" class="cta" target="_blank" rel="noopener noreferrer">Consulter le règlement officiel (PDF)</a>
+        <a href="reglement-jeu-concours-2027.pdf" class="cta" target="_blank" rel="noopener noreferrer">Consulter le règlement (PDF)</a>
         <a href="dj-photographe-mariage.html" class="cta">Découvrir le pack DJ + Photographe</a>
       </div>
     </div>
@@ -1166,7 +1178,7 @@ Encore un grand merci à fête la fête</blockquote>
     const now = Date.now();
     const before = now < start;
     const closed = now >= end;
-    const label = before ? 'Ouverture du jeu-concours dans' : closed ? (now < nextDay ? 'Participations closes. Tirage prévu aujourd’hui, sous réserve de 10 réservations éligibles.' : 'Jeu-concours clôturé. Résultat communiqué après vérification du tirage.') : 'Temps restant avant la clôture des participations';
+    const label = before ? 'Ouverture du jeu-concours dans' : closed ? (now < nextDay ? 'Participations closes. Tirage prévu aujourd’hui, sous réserve de 10 réservations éligibles.' : 'Jeu-concours clôturé. Les participants seront informés des suites du concours.') : 'Temps restant avant la clôture des participations';
     if (status.textContent !== label) status.textContent = label;
     eyebrow.textContent = before ? 'Grand jeu-concours 2027 · Ouverture le 1er janvier' : closed ? 'Grand jeu-concours 2027 · Participations closes' : 'Grand jeu-concours 2027 · Participations ouvertes';
     clock.hidden = closed;
