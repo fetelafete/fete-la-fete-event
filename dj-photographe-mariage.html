@@ -776,6 +776,12 @@ body:not(.noel-termine) footer::before {
 .guestbook-gallery figcaption{color:var(--gold2);font-size:14px;padding:10px 0;}
 @media(max-width:650px){.guestbook-gallery{grid-template-columns:1fr;}}
 #livre-or .guestbook-free{font-size:clamp(18px,3vw,25px);}
+    #jeu-concours .contest-countdown { max-width:650px; margin:24px auto; padding:20px 12px; border:1px solid #a88b40; border-radius:12px; background:#090909; text-align:center; }
+    #jeu-concours .countdown-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+    #jeu-concours .countdown-grid[hidden] { display:none; }
+    #jeu-concours .countdown-grid div { background:#19160f; border:1px solid #66542e; border-radius:8px; padding:10px 2px; }
+    #jeu-concours .countdown-grid strong { display:block; color:#f1d675; font-size:clamp(22px,5vw,40px); font-variant-numeric:tabular-nums; }
+    #jeu-concours .countdown-grid span { font-size:clamp(11px,2.5vw,15px); color:#eee; }
 </style>
 
 <script type="application/ld+json">
@@ -942,6 +948,15 @@ body:not(.noel-termine) footer::before {
       <p class="eyebrow">Grand jeu-concours 2027 · Ouverture prévue le 1er janvier</p>
       <h2 id="jeu-concours-title">Vous vous mariez entre le 1er janvier et le 31 décembre 2028 ?</h2>
       <p class="guestbook-free">Tentez de gagner votre voyage de noces !</p>
+      <div class="contest-countdown">
+        <p id="contest-status" role="status">Ouverture le 1er janvier 2027 à minuit (heure de Paris).</p>
+        <div class="countdown-grid" id="contest-clock" hidden role="timer" aria-live="off">
+          <div><strong id="contest-days">00</strong><span>Jours</span></div>
+          <div><strong id="contest-hours">00</strong><span>Heures</span></div>
+          <div><strong id="contest-minutes">00</strong><span>Minutes</span></div>
+          <div><strong id="contest-seconds">00</strong><span>Secondes</span></div>
+        </div>
+      </div>
       <img class="contest-poster"
            src="jeu-concours-voyage-de-noces-2027.webp"
            alt="Jeu-concours mariage 2028 : voyage de noces pour deux personnes, sept nuits en formule All Inclusive, transport inclus, valeur maximale 2 000 euros."
@@ -1542,5 +1557,31 @@ body:not(.noel-termine) footer::before {
   setInterval(verifierFinNoel, 1000);
 </script>
 
+<script>
+(function () {
+  const start = Date.parse('2027-01-01T00:00:00+01:00');
+  const end = Date.parse('2027-07-01T00:00:00+02:00');
+  const nextDay = Date.parse('2027-07-02T00:00:00+02:00');
+  const status = document.getElementById('contest-status');
+  const clock = document.getElementById('contest-clock');
+  const eyebrow = document.querySelector('#jeu-concours .eyebrow');
+  function update() {
+    const now = Date.now();
+    const before = now < start;
+    const closed = now >= end;
+    const label = before ? 'Ouverture du jeu-concours dans' : closed ? (now < nextDay ? 'Participations closes. Tirage prévu aujourd’hui, sous réserve de 10 réservations éligibles.' : 'Jeu-concours clôturé. Résultat communiqué après vérification du tirage.') : 'Temps restant avant la clôture des participations';
+    if (status.textContent !== label) status.textContent = label;
+    eyebrow.textContent = before ? 'Grand jeu-concours 2027 · Ouverture le 1er janvier' : closed ? 'Grand jeu-concours 2027 · Participations closes' : 'Grand jeu-concours 2027 · Participations ouvertes';
+    clock.hidden = closed;
+    clock.style.display = closed ? 'none' : 'grid';
+    if (closed) return;
+    const seconds = Math.max(0, Math.ceil(((before ? start : end) - now)/1000));
+    const values = [Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
+    ['days','hours','minutes','seconds'].forEach((key,i) => {document.getElementById('contest-'+key).textContent=String(values[i]).padStart(2,'0');});
+  }
+  update();
+  setInterval(update,1000);
+})();
+</script>
 </body>
 </html>
