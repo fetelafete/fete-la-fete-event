@@ -760,6 +760,17 @@ body:not(.noel-termine) footer::before {
 .guestbook-offer p{color:var(--muted);}
 .guestbook-offer .guestbook-free,.hero .guestbook-free{color:var(--gold2);font-weight:700;}
 .hero .guestbook-free{margin:24px auto 0;}
+
+/* Galerie livre d’or 2 en 1 */
+#livre-or .guestbook-offer{max-width:1080px;}
+.guestbook-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:26px 0;align-items:start;}
+.guestbook-gallery figure{margin:0;min-width:0;}
+.guestbook-gallery .guestbook-image{overflow:hidden;border:1px solid #d4af37;border-radius:12px;box-shadow:0 0 20px rgba(212,175,55,.22);}
+.guestbook-gallery img{width:100%;height:auto;display:block;transition:transform .35s ease;}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.guestbook-gallery figure:hover img{transform:scale(1.035);}}
+.guestbook-gallery figcaption{color:var(--gold2);font-size:14px;padding:10px 0;}
+@media(max-width:650px){.guestbook-gallery{grid-template-columns:1fr;}}
+#livre-or .guestbook-free{font-size:clamp(18px,3vw,25px);}
 </style>
 
 <script type="application/ld+json">
@@ -924,9 +935,13 @@ body:not(.noel-termine) footer::before {
   <div class="container">
     <div class="guestbook-offer">
       <div class="eyebrow">Nouveauté 2027</div>
-      <h2 id="livre-or-title">Livre d’or audio et vidéo pour votre mariage</h2>
+      <h2 id="livre-or-title">Livre d’or audio et vidéo 2 en 1 pour votre mariage</h2>
       <p>Offrez à vos invités une manière originale de vous laisser des souvenirs inoubliables : messages vocaux, témoignages vidéo, anecdotes et déclarations pleines d’émotion.</p>
       <p>En complément de vos photographies de mariage, retrouvez les voix, les sourires et les messages de vos proches pour revivre les moments forts de votre réception.</p>
+      <div class="guestbook-gallery">
+        <figure><div class="guestbook-image"><img src="livre-or-audio-video-mariage.webp" alt="Appareil de livre d’or audio et vidéo 2 en 1 pour mariage" loading="lazy" decoding="async"></div><figcaption>Un livre d’or audio et vidéo 2 en 1</figcaption></figure>
+        <figure><div class="guestbook-image"><img src="livre-or-audio-video-utilisation.webp" alt="Utilisation du livre d’or audio et vidéo par les invités d’un mariage" loading="lazy" decoding="async"></div><figcaption>Les messages de vos proches, en voix et en images</figcaption></figure>
+      </div>
       <p class="guestbook-free">OFFERT AVEC LE PACK DJ + PHOTOGRAPHE</p>
       <p>Cette nouveauté est incluse sans supplément dans votre pack DJ + Photographe mariage.</p>
       <a class="secondary-button" href="#devis">Demander mon devis</a>
