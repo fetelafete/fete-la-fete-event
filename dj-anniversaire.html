@@ -678,6 +678,14 @@
     .guestbook-panel strong {color:var(--gold-light);}
     .guestbook-panel .cta {margin:8px 8px 0 0;}
     .guestbook-teaser {color:var(--gold-light);font-weight:bold;}
+  
+    .guestbook-photos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:26px 0;}
+    .guestbook-photos figure {margin:0;overflow:hidden;border:1px solid var(--gold);border-radius:12px;background:#100d08;box-shadow:0 0 20px rgba(217,164,65,.18);}
+    .guestbook-photos img {width:100%;height:auto;display:block;transition:transform .35s ease;}
+    .guestbook-photos figure:hover img {transform:scale(1.035);}
+    .guestbook-photos figcaption {position:relative;background:#100d08;padding:12px;text-align:center;color:var(--gold-light);}
+    @media(max-width:650px){.guestbook-photos{grid-template-columns:1fr;}}
+    @media(prefers-reduced-motion:reduce){.guestbook-photos img{transition:none;}.guestbook-photos figure:hover img{transform:none;}}
   </style>
 </head>
 
@@ -753,6 +761,11 @@
         <div class="eyebrow">Nouveauté 2027</div>
         <h2>Livre d’or audio et vidéo pour votre anniversaire</h2>
         <p>Gardez bien plus que des photos de votre soirée ! Vos proches peuvent enregistrer des messages vocaux et vidéo, des vœux, des anecdotes et des surprises pour vous permettre de revivre les émotions de votre anniversaire.</p>
+        <p>Un seul appareil 2 en 1 pour enregistrer les messages audio et vidéo de vos invités.</p>
+        <div class="guestbook-photos">
+          <figure><img src="livre-or-audio-video-mariage.webp" alt="Téléphone vintage avec caméra et écran pour livre d’or audio et vidéo événementiel" width="800" height="800" loading="lazy" decoding="async"><figcaption>Un livre d’or audio et vidéo 2 en 1</figcaption></figure>
+          <figure><img src="livre-or-audio-video-utilisation.webp" alt="Utilisation du téléphone livre d’or pour enregistrer un message souvenir" width="800" height="800" loading="lazy" decoding="async"><figcaption>Des messages inoubliables de vos proches</figcaption></figure>
+        </div>
         <p><strong>Disponible en option avec nos prestations DJ anniversaire et soirées privées.</strong></p>
         <p>Vous préparez un mariage ? Le livre d’or audio et vidéo est offert avec notre <a href="/dj-photographe-mariage.html" style="color:var(--gold-light);text-decoration:underline;">pack DJ + Photographe mariage</a>.</p>
         <a class="cta" href="#devis">Demander un devis avec livre d’or</a>
