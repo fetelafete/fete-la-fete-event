@@ -1,0 +1,128 @@
+name: IndexNow - Fête La Fête Event
+
+'on':
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - dj-mariage-isere.html
+      - dj-photographe-mariage.html
+      - photographe-mariage.html
+      - dj-anniversaire.html
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Récupérer les fichiers du site
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Vérifier la publication et notifier IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, time
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          host = "fetelafete-event.fr"
+          base = "https://" + host + "/"
+          key = "b9d7ac5c7ffb435c8e8b14186625d233"
+          key_url = base + key + ".txt"
+          pages = ["index.html", "dj-mariage-isere.html",
+                   "dj-photographe-mariage.html", "photographe-mariage.html",
+                   "dj-anniversaire.html"]
+          manual = os.environ["EVENT"] == "workflow_dispatch"
+          if manual:
+              selected = pages
+              print("TEST : vérifier les pages, sans les soumettre.")
+          else:
+              before, after = os.environ["BEFORE"], os.environ["AFTER"]
+              changed = subprocess.check_output(
+                  ["git", "diff", "--name-only", "--diff-filter=AM", before, after, "--", *pages],
+                  text=True).splitlines()
+              selected = [p for p in pages if p in changed and Path(p).is_file()]
+
+          if not selected:
+              print("Aucune page ajoutée ou modifiée : aucun envoi.")
+              raise SystemExit(0)
+
+          def url_for(page):
+              return base if page == "index.html" else base + page
+
+          def normalized(data):
+              return data.replace(b"\r\n", b"\n").rstrip(b"\n")
+
+          def read_live(url):
+              request = Request(url, headers={
+                  "User-Agent": "FeteLaFeteEvent-IndexNow/1.0",
+                  "Cache-Control": "no-cache"
+              })
+              with urlopen(request, timeout=10) as response:
+                  return response.read()
+
+          pending = {p: normalized(Path(p).read_bytes()) for p in selected}
+          deadline = time.monotonic() + 420
+          key_ok = False
+
+          while time.monotonic() < deadline:
+              if not key_ok:
+                  try:
+                      key_ok = read_live(key_url + "?v=" + os.environ["AFTER"]).decode("utf-8").strip() == key
+                  except Exception as exc:
+                      print("Clé pas encore accessible :", exc)
+              for page in list(pending):
+                  try:
+                      live = read_live(url_for(page) + "?indexnow_check=" + os.environ["AFTER"])
+                      if normalized(live) == pending[page]:
+                          del pending[page]
+                          print("Publication confirmée :", url_for(page))
+                  except Exception as exc:
+                      print("Page pas encore accessible :", page, exc)
+              if key_ok and not pending:
+                  break
+              time.sleep(15)
+
+          if not key_ok or pending:
+              raise SystemExit("Publication non confirmée. Aucun envoi. Pages restantes : " + ", ".join(pending))
+
+          if manual:
+              print("Test réussi : clé et cinq pages vérifiées, aucun envoi.")
+              raise SystemExit(0)
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": key_url,
+              "urlList": [url_for(page) for page in selected]
+          }
+
+          request = Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8",
+                       "User-Agent": "FeteLaFeteEvent-IndexNow/1.0"},
+              method="POST"
+          )
+
+          with urlopen(request, timeout=30) as response:
+              status = response.status
+              if status not in (200, 202):
+                  raise SystemExit("Réponse IndexNow inattendue : " + str(status))
+              print("IndexNow : HTTP", status)
+              print("URL transmises :", *payload["urlList"], sep="\n")
+              if status == 202:
+                  print("Réception confirmée ; validation de clé encore en cours.")
+          PY
