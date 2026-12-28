@@ -59,9 +59,13 @@ a:hover {
   z-index: 10;
   background: #050505;
   border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  isolation: isolate;
 }
 
 .header-inner {
+  position: relative;
+  z-index: 2;
   min-height: 100px;
   display: flex;
   align-items: center;
@@ -70,7 +74,7 @@ a:hover {
   padding: 25px 0;
 }
 
-/* SUPPRESSION DU PETIT LOGO EN HAUT A GAUCHE */
+/* SUPPRESSION DU PETIT LOGO */
 
 .site-header .logo-link {
   display: none !important;
@@ -94,13 +98,17 @@ nav {
 }
 
 .site-header nav {
+  position: relative;
   width: 100%;
   justify-content: center;
+  isolation: isolate;
 }
 
-/* ENCADREMENT UNIQUEMENT DES ONGLETS */
+/* ENCADREMENT DES ONGLETS */
 
 nav a:not(.social-logo-link) {
+  position: relative;
+  z-index: 2;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 19px;
   font-weight: 600;
@@ -109,21 +117,174 @@ nav a:not(.social-logo-link) {
   padding: 10px 16px;
   border: 1px solid #d4af37;
   border-radius: 6px;
-  background: linear-gradient(145deg, #191919, #080808);
+  background: linear-gradient(
+    145deg,
+    rgba(25,25,25,0.80),
+    rgba(8,8,8,0.85)
+  );
   text-align: center;
   transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(212,175,55,0.20);
 }
 
 nav a:not(.social-logo-link):hover {
   background: #d4af37;
   color: #080808;
-  box-shadow: 0 0 15px rgba(212,175,55,0.6);
+  box-shadow: 0 0 20px rgba(212,175,55,0.80);
   transform: translateY(-2px);
+}
+
+/* JEUX DE LUMIERE DJ ANIMES */
+
+/* FAISCEAUX DORES ET BLEUS */
+
+.site-header nav::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: -10%;
+  width: 120%;
+  height: calc(100% + 80px);
+  pointer-events: none;
+  z-index: -1;
+
+  background:
+    conic-gradient(
+      from 150deg at 12% 0%,
+      transparent 0deg,
+      rgba(255,215,0,0.45) 12deg,
+      rgba(255,230,150,0.70) 20deg,
+      transparent 32deg
+    ),
+    conic-gradient(
+      from 155deg at 40% 0%,
+      transparent 0deg,
+      rgba(50,100,255,0.40) 10deg,
+      rgba(100,160,255,0.65) 20deg,
+      transparent 32deg
+    );
+
+  filter: blur(3px);
+  transform-origin: center top;
+  animation: dj-lumieres-gauche 7s ease-in-out infinite alternate;
+}
+
+/* FAISCEAUX VIOLETS ET DORES */
+
+.site-header nav::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: -10%;
+  width: 120%;
+  height: calc(100% + 80px);
+  pointer-events: none;
+  z-index: -1;
+
+  background:
+    conic-gradient(
+      from 165deg at 65% 0%,
+      transparent 0deg,
+      rgba(170,0,255,0.45) 12deg,
+      rgba(220,100,255,0.65) 20deg,
+      transparent 32deg
+    ),
+    conic-gradient(
+      from 170deg at 90% 0%,
+      transparent 0deg,
+      rgba(255,215,0,0.45) 12deg,
+      rgba(255,240,180,0.70) 20deg,
+      transparent 32deg
+    );
+
+  filter: blur(3px);
+  transform-origin: center top;
+  animation: dj-lumieres-droite 9s ease-in-out infinite alternate;
+}
+
+/* MOUVEMENT DES FAISCEAUX */
+
+@keyframes dj-lumieres-gauche {
+  0% {
+    transform: skewX(-25deg);
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: skewX(25deg);
+    opacity: 0.70;
+  }
+}
+
+@keyframes dj-lumieres-droite {
+  0% {
+    transform: skewX(25deg);
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: skewX(-25deg);
+    opacity: 0.55;
+  }
+}
+
+/* REFLETS LUMINEUX SUR LES ONGLETS */
+
+.site-header nav a:not(.social-logo-link) {
+  animation: dj-reflets 8s ease-in-out infinite;
+}
+
+.site-header nav a:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.site-header nav a:nth-child(3) {
+  animation-delay: 2s;
+}
+
+.site-header nav a:nth-child(4) {
+  animation-delay: 3s;
+}
+
+.site-header nav a:nth-child(5) {
+  animation-delay: 4s;
+}
+
+.site-header nav a:nth-child(6) {
+  animation-delay: 5s;
+}
+
+@keyframes dj-reflets {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(212,175,55,0.25);
+  }
+
+  25% {
+    box-shadow: 0 0 18px rgba(212,175,55,0.65);
+  }
+
+  50% {
+    box-shadow: 0 0 15px rgba(70,120,255,0.45);
+  }
+
+  75% {
+    box-shadow: 0 0 15px rgba(180,70,255,0.45);
+  }
 }
 
 /* LOGOS RESEAUX SOCIAUX */
 
 a.social-logo-link {
+  position: relative;
+  z-index: 3;
   padding: 0 !important;
   width: 42px !important;
   height: 42px !important;
@@ -176,7 +337,7 @@ nav a.cta:not(.social-logo-link) {
 
 nav a.cta:not(.social-logo-link):hover {
   background: var(--gold-light);
-  box-shadow: 0 0 15px rgba(212,175,55,0.6);
+  box-shadow: 0 0 20px rgba(212,175,55,0.80);
 }
 
 /* HERO */
@@ -215,7 +376,7 @@ nav a.cta:not(.social-logo-link):hover {
   background-image: none !important;
 }
 
-/* GRAND LOGO CENTRAL CONSERVE */
+/* GRAND LOGO CENTRAL */
 
 .hero-logo {
   width: 300px !important;
@@ -427,6 +588,12 @@ textarea {
     padding: 9px 12px;
   }
 
+  .site-header nav::before,
+  .site-header nav::after {
+    filter: blur(5px);
+    animation-duration: 12s;
+  }
+
   .hero {
     min-height: 500px;
     background: #080808 !important;
@@ -591,7 +758,7 @@ footer {
   box-shadow: 0 -5px 25px rgba(212,175,55,0.25);
 }
 
-/* ADAPTATION SMARTPHONE */
+/* ADAPTATION SMARTPHONE NOEL */
 
 @media (max-width: 768px) {
 
@@ -603,23 +770,6 @@ footer {
   body::after {
     height: 18px;
     background-size: 35px 18px;
-  }
-}
-
-/* ACCESSIBILITE */
-
-@media (prefers-reduced-motion: reduce) {
-
-  body::before {
-    display: none;
-  }
-
-  body::after {
-    animation: none;
-  }
-
-  nav a {
-    transition: none;
   }
 }
 
@@ -703,7 +853,7 @@ body:not(.noel-termine) footer::before {
   }
 }
 
-/* DESACTIVATION DU DECOR */
+/* DESACTIVATION DU DECOR DE NOEL */
 
 body.noel-termine::before,
 body.noel-termine::after {
@@ -717,6 +867,34 @@ body.noel-termine footer {
   border-color: var(--border);
   border-width: 1px;
   box-shadow: none;
+}
+
+/* ACCESSIBILITE ET CONFORT VISUEL */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  body::after {
+    animation: none;
+  }
+
+  .site-header nav::before,
+  .site-header nav::after {
+    animation: none !important;
+    opacity: 0.3;
+  }
+
+  .site-header nav a:not(.social-logo-link) {
+    animation: none !important;
+    transition: none;
+  }
 }
 
 /* FIN DU FICHIER STYLES.CSS */
