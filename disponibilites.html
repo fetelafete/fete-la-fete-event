@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendrier des disponibilités | Fête La Fête Event</title>
+<meta name="description" content="Consultez les disponibilités de Fête La Fête Event pour votre mariage ou événement en Isère et Auvergne-Rhône-Alpes.">
+<link rel="canonical" href="https://fetelafete-event.fr/disponibilites.html">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 20px;
+    background: #080808;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+h1 {
+    color: #d4af37;
+    font-size: 30px;
+}
+h2 {
+    color: #d4af37;
+}
+p {
+    line-height: 1.6;
+}
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #151515;
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+}
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0;
+}
+button, .bouton {
+    background: #d4af37;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+.calendrier {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+.jour-semaine {
+    color: #d4af37;
+    padding: 10px 0;
+    font-weight: bold;
+}
+.jour {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+}
+.disponible {
+    background: #236b38;
+}
+.indisponible {
+    background: #a12632;
+}
+.attente {
+    background: #d97706;
+    color: #000;
+}
+.passe {
+    background: #333;
+    color: #aaa;
+}
+.inconnu {
+    background: #444;
+}
+.legende {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+    font-size: 14px;
+}
+.carre {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    margin-right: 5px;
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+footer {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 30px;
+}
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    .container {
+        padding: 10px;
+    }
+    .jour {
+        min-height: 45px;
+        font-size: 14px;
+    }
+    h1 {
+        font-size: 23px;
+    }
+    h2 {
+        font-size: 18px;
+    }
+    .jour-semaine {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>FÊTE LA FÊTE EVENT</h1>
+<h2>Calendrier des disponibilités</h2>
+
+<p>Préparez votre mariage ou votre événement<br>
+et vérifiez nos disponibilités en quelques secondes.</p>
+
+<div class="container">
+
+<div class="navigation">
+    <button id="precedent" aria-label="Mois précédent">&#10094;</button>
+    <h2 id="mois"></h2>
+    <button id="suivant" aria-label="Mois suivant">&#10095;</button>
+</div>
+
+<div id="calendrier" class="calendrier"></div>
+
+<div class="legende">
+    <span><i class="carre disponible"></i>Disponible</span>
+    <span><i class="carre indisponible"></i>Indisponible</span>
+    <span><i class="carre attente"></i>En attente</span>
+    <span><i class="carre passe"></i>Date passée</span>
+</div>
+
+<p id="message" role="status"></p>
+
+<p>Les disponibilités sont données à titre indicatif.
+Toute réservation doit être confirmée par nos soins.</p>
+
+<h2>Votre date est disponible ?</h2>
+
+<p>DJ, animation, photographie, borne à selfie,
+livre d'or audio et vidéo.</p>
+
+<div class="actions">
+    <a class="bouton" href="index.html#contact">
+        Demander un devis
+    </a>
+    <a class="bouton" href="index.html">
+        Retour à l'accueil
+    </a>
+</div>
+
+</div>
+
+<footer>
+    Fête La Fête Event – DJ depuis 2005<br>
+    Isère et Auvergne-Rhône-Alpes<br>
+    SIRET : 799 582 291 00057
+</footer>
+
+<script>
+const maintenant = new Date();
+const aujourdHui = new Date(
+    maintenant.getFullYear(),
+    maintenant.getMonth(),
+    maintenant.getDate()
+);
+
+let mois = maintenant.getMonth();
+let annee = maintenant.getFullYear();
+
+let indisponibles = [];
+let enAttente = [];
+let donneesChargees = false;
+
+const nomsMois = [
+    "Janvier", "Février", "Mars", "Avril",
+    "Mai", "Juin", "Juillet", "Août",
+    "Septembre", "Octobre", "Novembre", "Décembre"
+];
+
+async function chargerDisponibilites() {
+    try {
+        const reponse = await fetch(
+            "disponibilites.json",
+            { cache: "no-store" }
+        );
+
+        if (!reponse.ok) {
+            throw new Error("Chargement impossible");
+        }
+
+        const donnees = await reponse.json();
+
+        if (!Array.isArray(donnees.indisponibles) ||
+            !Array.isArray(donnees.en_attente)) {
+            throw new Error("Format incorrect");
+        }
+
+        indisponibles = donnees.indisponibles;
+        enAttente = donnees.en_attente;
+        donneesChargees = true;
+
+        document.getElementById("message").textContent = "";
+
+    } catch (erreur) {
+        donneesChargees = false;
+
+        document.getElementById("message").textContent =
+            "Disponibilités temporairement indisponibles. Merci de nous contacter.";
+    }
+
+    afficherCalendrier();
+}
+
+function afficherCalendrier() {
+    const calendrier = document.getElementById("calendrier");
+    calendrier.innerHTML = "";
+
+    document.getElementById("mois").textContent =
+        nomsMois[mois] + " " + annee;
+
+    document.getElementById("precedent").disabled =
+        annee === maintenant.getFullYear() &&
+        mois === maintenant.getMonth();
+
+    const joursSemaine = [
+        "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"
+    ];
+
+    joursSemaine.forEach(nom => {
+        const element = document.createElement("div");
+        element.className = "jour-semaine";
+        element.textContent = nom;
+        calendrier.appendChild(element);
+    });
+
+    const premierJour =
+        (new Date(annee, mois, 1).getDay() + 6) % 7;
+
+    const nombreJours =
+        new Date(annee, mois + 1, 0).getDate();
+
+    for (let i = 0; i < premierJour; i++) {
+        calendrier.appendChild(document.createElement("div"));
+    }
+
+    for (let jour = 1; jour <= nombreJours; jour++) {
+
+        const date =
+            annee + "-" +
+            String(mois + 1).padStart(2, "0") + "-" +
+            String(jour).padStart(2, "0");
+
+        const element = document.createElement("div");
+        element.className = "jour";
+        element.textContent = jour;
+
+        let statut;
+
+        if (new Date(annee, mois, jour) < aujourdHui) {
+            element.classList.add("passe");
+            statut = "Date passée";
+        } else if (!donneesChargees) {
+            element.classList.add("inconnu");
+            statut = "Disponibilité inconnue";
+        } else if (indisponibles.includes(date)) {
+            element.classList.add("indisponible");
+            statut = "Indisponible";
+        } else if (enAttente.includes(date)) {
+            element.classList.add("attente");
+            statut = "En attente";
+        } else {
+            element.classList.add("disponible");
+            statut = "Disponible";
+        }
+
+        element.title = statut;
+        element.setAttribute("aria-label", date + " : " + statut);
+        calendrier.appendChild(element);
+    }
+}
+
+document.getElementById("precedent").onclick = function() {
+    mois--;
+
+    if (mois < 0) {
+        mois = 11;
+        annee--;
+    }
+
+    afficherCalendrier();
+};
+
+document.getElementById("suivant").onclick = function() {
+    mois++;
+
+    if (mois > 11) {
+        mois = 0;
+        annee++;
+    }
+
+    afficherCalendrier();
+};
+
+afficherCalendrier();
+chargerDisponibilites();
+</script>
+
+</body>
+</html>
