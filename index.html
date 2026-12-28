@@ -1196,5 +1196,18 @@ Encore un grand merci à fête la fête</blockquote>
   setInterval(update,1000);
 })();
 </script>
+<script>
+window.addEventListener("load", function () {
+    if (window.location.hash === "#devis") {
+        const formulaire = document.getElementById("devis");
+        if (formulaire) {
+            formulaire.scrollIntoView({ behavior: "instant", block: "start" });
+        }
+    }
+});
+</script>
+<style>
+#devis { scroll-margin-top: 150px; }
+</style>
 </body>
 </html>
