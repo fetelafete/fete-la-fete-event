@@ -59,7 +59,7 @@ a:hover {
   z-index: 10;
   background: #050505;
   border-bottom: 1px solid var(--border);
-  overflow: hidden;
+  overflow: visible;
   isolation: isolate;
 }
 
@@ -134,17 +134,17 @@ nav a:not(.social-logo-link):hover {
   transform: translateY(-2px);
 }
 
-/* JEUX DE LUMIERE DJ ANIMES */
+/* JEUX DE LUMIERE DJ GRAND FORMAT */
 
 /* FAISCEAUX DORES ET BLEUS */
 
 .site-header nav::before {
   content: "";
   position: absolute;
-  top: -40px;
-  left: -10%;
-  width: 120%;
-  height: calc(100% + 80px);
+  top: -25px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 350px);
   pointer-events: none;
   z-index: -1;
 
@@ -152,32 +152,39 @@ nav a:not(.social-logo-link):hover {
     conic-gradient(
       from 150deg at 12% 0%,
       transparent 0deg,
-      rgba(255,215,0,0.45) 12deg,
-      rgba(255,230,150,0.70) 20deg,
+      rgba(255,215,0,0.50) 12deg,
+      rgba(255,230,150,0.75) 20deg,
       transparent 32deg
     ),
     conic-gradient(
       from 155deg at 40% 0%,
       transparent 0deg,
-      rgba(50,100,255,0.40) 10deg,
-      rgba(100,160,255,0.65) 20deg,
+      rgba(50,100,255,0.45) 10deg,
+      rgba(100,160,255,0.70) 20deg,
       transparent 32deg
     );
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 35%,
+    transparent 100%
+  );
 
   filter: blur(3px);
   transform-origin: center top;
   animation: dj-lumieres-gauche 7s ease-in-out infinite alternate;
 }
 
-/* FAISCEAUX VIOLETS ET DORES */
+/* FAISCEAUX VIOLETS ET BLANC CHAUD */
 
 .site-header nav::after {
   content: "";
   position: absolute;
-  top: -40px;
-  left: -10%;
-  width: 120%;
-  height: calc(100% + 80px);
+  top: -25px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 350px);
   pointer-events: none;
   z-index: -1;
 
@@ -185,21 +192,34 @@ nav a:not(.social-logo-link):hover {
     conic-gradient(
       from 165deg at 65% 0%,
       transparent 0deg,
-      rgba(170,0,255,0.45) 12deg,
-      rgba(220,100,255,0.65) 20deg,
+      rgba(170,0,255,0.50) 12deg,
+      rgba(220,100,255,0.70) 20deg,
       transparent 32deg
     ),
     conic-gradient(
       from 170deg at 90% 0%,
       transparent 0deg,
-      rgba(255,215,0,0.45) 12deg,
-      rgba(255,240,180,0.70) 20deg,
+      rgba(255,215,0,0.50) 12deg,
+      rgba(255,245,210,0.75) 20deg,
       transparent 32deg
     );
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 35%,
+    transparent 100%
+  );
 
   filter: blur(3px);
   transform-origin: center top;
   animation: dj-lumieres-droite 9s ease-in-out infinite alternate;
+}
+
+/* PROTECTION CONTRE LE DEBORDEMENT HORIZONTAL */
+
+body {
+  overflow-x: clip;
 }
 
 /* MOUVEMENT DES FAISCEAUX */
@@ -376,15 +396,50 @@ nav a.cta:not(.social-logo-link):hover {
   background-image: none !important;
 }
 
-/* GRAND LOGO CENTRAL */
+/* GRAND LOGO CENTRAL AVEC ECLAIRAGE DJ */
 
 .hero-logo {
+  position: relative;
   width: 300px !important;
   height: 300px !important;
   object-fit: contain;
   display: block;
   margin: 0 auto 25px;
-  filter: drop-shadow(0 8px 25px rgba(0,0,0,0.75));
+
+  filter: drop-shadow(
+    0 0 25px rgba(212,175,55,0.65)
+  );
+
+  animation: dj-logo-halo 12s ease-in-out infinite;
+}
+
+/* HALO LUMINEUX ANIME AUTOUR DU LOGO */
+
+@keyframes dj-logo-halo {
+
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 15px rgba(212,175,55,0.65))
+      drop-shadow(0 0 35px rgba(212,175,55,0.35));
+  }
+
+  25% {
+    filter:
+      drop-shadow(0 0 20px rgba(70,120,255,0.75))
+      drop-shadow(0 0 40px rgba(70,120,255,0.40));
+  }
+
+  50% {
+    filter:
+      drop-shadow(0 0 20px rgba(180,70,255,0.75))
+      drop-shadow(0 0 40px rgba(180,70,255,0.40));
+  }
+
+  75% {
+    filter:
+      drop-shadow(0 0 20px rgba(255,240,200,0.75))
+      drop-shadow(0 0 40px rgba(212,175,55,0.45));
+  }
 }
 
 /* TEXTE HERO */
@@ -590,7 +645,8 @@ textarea {
 
   .site-header nav::before,
   .site-header nav::after {
-    filter: blur(5px);
+    height: calc(100% + 260px);
+    filter: blur(4px);
     animation-duration: 12s;
   }
 
@@ -824,6 +880,13 @@ body.noel-termine footer {
   .site-header nav a:not(.social-logo-link) {
     animation: none !important;
     transition: none;
+  }
+
+  .hero-logo {
+    animation: none !important;
+    filter: drop-shadow(
+      0 0 20px rgba(212,175,55,0.40)
+    );
   }
 }
 
