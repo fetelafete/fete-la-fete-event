@@ -29,6 +29,7 @@ body {
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.7;
+  overflow-x: clip;
 }
 
 img {
@@ -52,13 +53,14 @@ a:hover {
   margin: 0 auto;
 }
 
-/* HEADER */
+/* HEADER SANS TRAIT DE SEPARATION */
 
 .site-header {
   position: relative;
   z-index: 10;
-  background: #050505;
-  border-bottom: 1px solid var(--border);
+  background: #080808 !important;
+  border: none !important;
+  box-shadow: none !important;
   overflow: visible;
   isolation: isolate;
 }
@@ -72,6 +74,8 @@ a:hover {
   justify-content: center;
   gap: 30px;
   padding: 25px 0;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 /* SUPPRESSION DU PETIT LOGO */
@@ -214,12 +218,6 @@ nav a:not(.social-logo-link):hover {
   filter: blur(3px);
   transform-origin: center top;
   animation: dj-lumieres-droite 9s ease-in-out infinite alternate;
-}
-
-/* PROTECTION CONTRE LE DEBORDEMENT HORIZONTAL */
-
-body {
-  overflow-x: clip;
 }
 
 /* MOUVEMENT DES FAISCEAUX */
@@ -369,17 +367,20 @@ nav a.cta:not(.social-logo-link):hover {
   text-align: center;
   background: #080808 !important;
   background-image: none !important;
+  border-top: none !important;
   border-bottom: 1px solid var(--border);
   position: relative;
   overflow: hidden;
 }
 
-/* HERO ACCUEIL */
+/* HERO ACCUEIL SANS SEPARATION */
 
 .home-hero {
   min-height: 600px;
   background: #080808 !important;
   background-image: none !important;
+  border-top: none !important;
+  box-shadow: none !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -777,18 +778,21 @@ body:not(.noel-termine) header::after {
   content: none !important;
 }
 
-/* FOND NOIR DU BANDEAU */
+/* FOND NOIR UNIFORME DU BANDEAU */
 
 body:not(.noel-termine) .site-header {
+  background: #080808 !important;
   background-image: none !important;
 }
 
-/* BORDURES DOREES */
+/* SUPPRESSION DE LA BORDURE DU HEADER */
 
-header {
-  border-bottom: 2px solid #d4af37;
-  box-shadow: 0 5px 25px rgba(212,175,55,0.25);
+header.site-header {
+  border-bottom: none !important;
+  box-shadow: none !important;
 }
+
+/* BORDURE DOREE DU FOOTER CONSERVEE */
 
 footer {
   border-top: 2px solid #d4af37;
@@ -848,11 +852,15 @@ body.noel-termine::after {
 
 /* RETOUR AU DESIGN NORMAL APRES NOEL */
 
-body.noel-termine header,
 body.noel-termine footer {
   border-color: var(--border);
   border-width: 1px;
   box-shadow: none;
+}
+
+body.noel-termine .site-header {
+  border: none !important;
+  box-shadow: none !important;
 }
 
 /* ACCESSIBILITE ET CONFORT VISUEL */
