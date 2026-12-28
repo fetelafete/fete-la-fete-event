@@ -1,5 +1,7 @@
-
 /* FÊTE LA FÊTE EVENT - STYLES.CSS COMPLET */
+
+/* Police moderne italique pour les onglets */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@1,400;1,500&display=swap');
 
 :root {
   --bg: #080808;
@@ -113,10 +115,12 @@ nav {
 nav a:not(.social-logo-link) {
   position: relative;
   z-index: 2;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
+  font-family: "Raleway", "Segoe UI", Arial, sans-serif;
+  font-style: italic;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.35px;
+  line-height: 1.5;
   color: #f1d675;
   padding: 10px 16px;
   border: 1px solid #d4af37;
@@ -345,8 +349,11 @@ a.social-logo-link svg {
 /* BOUTON CONTACT */
 
 nav a.cta:not(.social-logo-link) {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 19px;
+  font-family: "Raleway", "Segoe UI", Arial, sans-serif;
+  font-style: italic;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
   padding: 10px 16px;
   border-radius: 6px;
   background: var(--gold);
@@ -633,14 +640,14 @@ textarea {
   }
 
   nav a:not(.social-logo-link) {
-    font-size: 16px;
+    font-size: 18px;
     padding: 9px 12px;
   }
 
   nav a.cta:not(.social-logo-link) {
     width: 100%;
     text-align: center;
-    font-size: 16px;
+    font-size: 18px;
     padding: 9px 12px;
   }
 
