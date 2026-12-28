@@ -4,9 +4,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@1,400;1,500&display=swap');
 
 :root {
-  --bg: #0b1933;
-  --bg-alt: #11223e;
-  --card: #152641;
+  --bg: #302136;
+  --bg-alt: #3d2c44;
+  --card: #49334f;
   --gold: #d4af37;
   --gold-light: #f1d675;
   --text: #f5f5f5;
@@ -60,7 +60,7 @@ a:hover {
 .site-header {
   position: relative;
   z-index: 10;
-  background: #0b1933 !important;
+  background: #302136 !important;
   border: none !important;
   box-shadow: none !important;
   overflow: visible;
@@ -127,8 +127,8 @@ nav a:not(.social-logo-link) {
   border-radius: 6px;
   background: linear-gradient(
     145deg,
-    rgba(21,38,65,0.80),
-    rgba(11,25,51,0.85)
+    rgba(73,51,79,0.80),
+    rgba(48,33,54,0.85)
   );
   text-align: center;
   transition: all 0.3s ease;
@@ -372,7 +372,7 @@ nav a.cta:not(.social-logo-link):hover {
   display: flex;
   align-items: center;
   text-align: center;
-  background: #0b1933 !important;
+  background: #302136 !important;
   background-image: none !important;
   border-top: none !important;
   border-bottom: 1px solid var(--border);
@@ -384,7 +384,7 @@ nav a.cta:not(.social-logo-link):hover {
 
 .home-hero {
   min-height: 600px;
-  background: #0b1933 !important;
+  background: #302136 !important;
   background-image: none !important;
   border-top: none !important;
   box-shadow: none !important;
@@ -561,7 +561,7 @@ select,
 textarea {
   width: 100%;
   padding: 14px 15px;
-  background: #10213d;
+  background: #3a2941;
   color: #ffffff;
   border: 1px solid rgba(212,175,55,0.35);
   border-radius: 4px;
@@ -584,7 +584,7 @@ textarea {
 
 .site-footer {
   padding: 50px 0;
-  background: #0b1933;
+  background: #302136;
   border-top: 1px solid var(--border);
   text-align: center;
   color: var(--muted);
@@ -660,13 +660,13 @@ textarea {
 
   .hero {
     min-height: 500px;
-    background: #0b1933 !important;
+    background: #302136 !important;
     background-image: none !important;
   }
 
   .home-hero {
     min-height: 560px;
-    background: #0b1933 !important;
+    background: #302136 !important;
     background-image: none !important;
   }
 
@@ -709,7 +709,7 @@ body .hero {
 }
 
 body .home-hero {
-  background: #0b1933 !important;
+  background: #302136 !important;
   background-image: none !important;
 }
 
@@ -788,7 +788,7 @@ body:not(.noel-termine) header::after {
 /* FOND NOIR UNIFORME DU BANDEAU */
 
 body:not(.noel-termine) .site-header {
-  background: #0b1933 !important;
+  background: #302136 !important;
   background-image: none !important;
 }
 
@@ -830,9 +830,9 @@ body:not(.noel-termine) footer::before {
 
   background: linear-gradient(
     90deg,
-    #0b1933,
+    #302136,
     #29200c,
-    #0b1933
+    #302136
   );
 
   border-top: 1px solid #d4af37;
