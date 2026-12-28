@@ -619,6 +619,189 @@
     @media(hover:hover) and (prefers-reduced-motion:no-preference) {#livre-or .guestbook-gallery figure:hover img {transform:scale(1.035);}}
     @media(max-width:650px) {#livre-or .guestbook-gallery {grid-template-columns:1fr;}}
 </style>
+<style id="page-lyre-styles">
+  /* Mise en scène du logo : mêmes lyres que sur la page d'accueil */
+  .page-lyre-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px) minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    max-width: 860px;
+    min-width: 0;
+    margin: 0 auto 28px;
+    padding: 18px 0 25px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .page-lyre-stage > .hero-logo {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    position: relative;
+    z-index: 1;
+    width: 300px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    object-fit: contain;
+    margin: 0 !important;
+    animation: page-lyre-halo 12s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(212,175,55,.5));
+  }
+
+  @keyframes page-lyre-halo {
+    0%, 100% { filter: drop-shadow(0 0 22px rgba(212,175,55,.60)); }
+    33% { filter: drop-shadow(0 0 28px rgba(70,120,255,.70)); }
+    66% { filter: drop-shadow(0 0 28px rgba(180,70,255,.65)); }
+  }
+
+    .page-lyre-stage .hero-lyre {
+      grid-row: 1;
+      align-self: end;
+      justify-self: center;
+      position: relative;
+      width: 95px;
+      height: 85px;
+      z-index: 3;
+      pointer-events: none;
+      --beam-angle-start: -24deg;
+      --beam-angle-end: -10deg;
+      --beam-length: clamp(190px, 32vw, 450px);
+      --beam-height: 132px;
+      --beam-color: 255, 202, 92;
+      --lens-color: #ffe4a0;
+      --sweep-duration: 7s;
+    }
+
+    .page-lyre-stage .hero-lyre-left {
+      grid-column: 1;
+    }
+
+    .page-lyre-stage .hero-lyre-right {
+      grid-column: 3;
+      transform: scaleX(-1);
+      --beam-color: 110, 125, 255;
+      --lens-color: #b7bfff;
+      --sweep-duration: 9s;
+      --beam-angle-start: -12deg;
+      --beam-angle-end: -30deg;
+    }
+
+    /* Le cône lumineux part de la lentille, vers le centre. */
+    .page-lyre-stage .hero-lyre::before {
+      content: "";
+      position: absolute;
+      left: 71%;
+      top: 31%;
+      width: var(--beam-length);
+      height: var(--beam-height);
+      transform: translateY(-50%) rotate(var(--beam-angle-start));
+      transform-origin: 0 50%;
+      clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%);
+      background: linear-gradient(
+        90deg,
+        rgba(var(--beam-color), .88) 0%,
+        rgba(var(--beam-color), .26) 22%,
+        rgba(var(--beam-color), .27) 58%,
+        rgba(var(--beam-color), .04) 100%
+      );
+      filter: blur(1.5px);
+      animation: hero-lyre-beam var(--sweep-duration) ease-in-out infinite alternate;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: .8;
+    }
+
+    .page-lyre-stage .hero-lyre svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: relative;
+      overflow: visible;
+      z-index: 1;
+      filter: drop-shadow(0 5px 8px rgba(0,0,0,.8));
+    }
+
+    .page-lyre-stage .hero-lyre .lyre-head {
+      transform-box: view-box;
+      transform-origin: 48px 35px;
+      transform: rotate(var(--beam-angle-start));
+      animation: hero-lyre-head var(--sweep-duration) ease-in-out infinite alternate;
+    }
+
+    .page-lyre-stage .hero-lyre .lyre-lens {
+      fill: var(--lens-color);
+      filter: drop-shadow(0 0 5px var(--lens-color));
+    }
+
+    .page-lyre-stage .hero-lyre-right::before {
+      animation-name: hero-lyre-beam, hero-lyre-color;
+      animation-duration: var(--sweep-duration), 13s;
+      animation-timing-function: ease-in-out, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+      animation-direction: alternate, alternate;
+    }
+
+    @keyframes hero-lyre-beam {
+      from { transform: translateY(-50%) rotate(var(--beam-angle-start)); }
+      to { transform: translateY(-50%) rotate(var(--beam-angle-end)); }
+    }
+
+    @keyframes hero-lyre-head {
+      from { transform: rotate(var(--beam-angle-start)); }
+      to { transform: rotate(var(--beam-angle-end)); }
+    }
+
+    @keyframes hero-lyre-color {
+      from { filter: blur(1.5px) hue-rotate(0deg); }
+      to { filter: blur(1.5px) hue-rotate(50deg); }
+    }
+
+
+  @media (max-width: 760px) {
+    .page-lyre-stage {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 220px) minmax(0, 1fr);
+      margin-bottom: 20px;
+      padding: 15px 0 20px;
+    }
+
+    .page-lyre-stage > .hero-logo {
+      width: 220px !important;
+    }
+
+    .page-lyre-stage .hero-lyre {
+      width: clamp(38px, 13vw, 62px);
+      height: auto;
+      aspect-ratio: 100 / 90;
+      margin-bottom: 5px;
+      --beam-length: clamp(105px, 33vw, 245px);
+      --beam-height: 75px;
+      --beam-angle-start: -42deg;
+      --beam-angle-end: -23deg;
+    }
+
+    .page-lyre-stage .hero-lyre-left {
+      justify-self: start;
+    }
+
+    .page-lyre-stage .hero-lyre-right {
+      justify-self: end;
+      --beam-angle-start: -25deg;
+      --beam-angle-end: -43deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-lyre-stage > .hero-logo,
+    .page-lyre-stage .hero-lyre::before,
+    .page-lyre-stage .hero-lyre .lyre-head {
+      animation: none !important;
+    }
+  }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -642,7 +825,47 @@
 <main>
 <section class="hero">
 <div class="container">
-<img alt="Fête La Fête Event, DJ professionnel pour mariage en Isère" class="hero-logo" height="190" loading="eager" src="logo-fete-la-fete-event.png" width="190"/>
+<div class="page-lyre-stage">
+    <div class="hero-lyre hero-lyre-left" aria-hidden="true">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <!-- Socle et étrier de la lyre -->
+          <rect x="14" y="71" width="72" height="14" rx="4" fill="#141414" stroke="#ad9249" stroke-width="1.5"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#9d8550" stroke-width="13" stroke-linecap="round"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#232323" stroke-width="10" stroke-linecap="round"/>
+          <rect x="39" y="77" width="22" height="3" rx="1" fill="#a88b40"/>
+          <!-- Tête motorisée pivotante -->
+          <g class="lyre-head">
+            <rect x="24" y="18" width="50" height="34" rx="12" fill="#171717" stroke="#c1a55d" stroke-width="1.5"/>
+            <path d="M28 25H48M28 30H43M28 35H39" stroke="#535353" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="68" y="21" width="9" height="28" rx="4" fill="#333" stroke="#bfa05a" />
+            <ellipse class="lyre-lens" cx="77" cy="35" rx="4" ry="12"/>
+            <circle cx="48" cy="35" r="5" fill="#202020" stroke="#777" stroke-width="1.5"/>
+          </g>
+          <rect x="19" y="85" width="13" height="3" rx="1" fill="#595959"/>
+          <rect x="68" y="85" width="13" height="3" rx="1" fill="#595959"/>
+        </svg>
+      </div>
+    <img alt="Fête La Fête Event, DJ professionnel pour mariage en Isère" class="hero-logo" height="190" loading="eager" src="logo-fete-la-fete-event.png" width="190"/>
+    <div class="hero-lyre hero-lyre-right" aria-hidden="true">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <!-- Socle et étrier de la lyre -->
+          <rect x="14" y="71" width="72" height="14" rx="4" fill="#141414" stroke="#ad9249" stroke-width="1.5"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#9d8550" stroke-width="13" stroke-linecap="round"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#232323" stroke-width="10" stroke-linecap="round"/>
+          <rect x="39" y="77" width="22" height="3" rx="1" fill="#a88b40"/>
+          <!-- Tête motorisée pivotante -->
+          <g class="lyre-head">
+            <rect x="24" y="18" width="50" height="34" rx="12" fill="#171717" stroke="#c1a55d" stroke-width="1.5"/>
+            <path d="M28 25H48M28 30H43M28 35H39" stroke="#535353" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="68" y="21" width="9" height="28" rx="4" fill="#333" stroke="#bfa05a" />
+            <ellipse class="lyre-lens" cx="77" cy="35" rx="4" ry="12"/>
+            <circle cx="48" cy="35" r="5" fill="#202020" stroke="#777" stroke-width="1.5"/>
+          </g>
+          <rect x="19" y="85" width="13" height="3" rx="1" fill="#595959"/>
+          <rect x="68" y="85" width="13" height="3" rx="1" fill="#595959"/>
+        </svg>
+      </div>
+  </div>
 <div class="eyebrow">DJ mariage · Isère (38) · Auvergne-Rhône-Alpes</div>
 <h1>DJ mariage en Isère (38) : une soirée à votre image</h1>
 <p class="hero-text">
