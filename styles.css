@@ -65,14 +65,15 @@ a:hover {
   min-height: 100px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 30px;
+  padding: 25px 0;
 }
 
-.logo-link {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
+/* SUPPRESSION DU PETIT LOGO EN HAUT A GAUCHE */
+
+.site-header .logo-link {
+  display: none !important;
 }
 
 .logo {
@@ -90,6 +91,11 @@ nav {
   justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.site-header nav {
+  width: 100%;
+  justify-content: center;
 }
 
 /* ENCADREMENT UNIQUEMENT DES ONGLETS */
@@ -115,7 +121,7 @@ nav a:not(.social-logo-link):hover {
   transform: translateY(-2px);
 }
 
-/* CORRECTION DES LOGOS RESEAUX SOCIAUX */
+/* LOGOS RESEAUX SOCIAUX */
 
 a.social-logo-link {
   padding: 0 !important;
@@ -209,7 +215,7 @@ nav a.cta:not(.social-logo-link):hover {
   background-image: none !important;
 }
 
-/* LOGO CENTRAL */
+/* GRAND LOGO CENTRAL CONSERVE */
 
 .hero-logo {
   width: 300px !important;
@@ -379,7 +385,7 @@ textarea {
   .header-inner {
     flex-direction: column;
     justify-content: center;
-    padding: 15px 0 20px;
+    padding: 25px 0 20px;
   }
 
   nav {
