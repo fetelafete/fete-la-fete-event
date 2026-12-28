@@ -659,6 +659,61 @@
   }
 }
   </script>
+  <style id="flf-payment-methods-style">
+    .site-footer .flf-payment-methods {
+      max-width: 700px;
+      margin: 28px auto 24px;
+      padding: 22px 14px;
+      border-top: 1px solid rgba(212,175,55,.30);
+      border-bottom: 1px solid rgba(212,175,55,.30);
+    }
+    .site-footer .flf-payment-methods h2 {
+      margin: 0 0 18px;
+      color: #f1d675;
+      font: 400 clamp(18px, 2.5vw, 23px)/1.3 "Raleway", "Segoe UI", Arial, sans-serif;
+      font-style: italic;
+      letter-spacing: .3px;
+      text-align: center;
+    }
+    .flf-payment-methods ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .flf-payment-methods li {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 100px;
+      gap: 10px;
+      padding: 14px 6px;
+      border: 1px solid rgba(212,175,55,.65);
+      border-radius: 9px;
+      background: linear-gradient(145deg, #19160e, #090909);
+      box-shadow: inset 0 0 16px rgba(212,175,55,.06), 0 0 10px rgba(212,175,55,.12);
+      color: #f1d675;
+      font: 500 14px/1.35 "Segoe UI", Arial, sans-serif;
+      text-align: center;
+    }
+    .flf-payment-methods svg {
+      display: block;
+      width: 48px;
+      height: 36px;
+      color: #f1d675;
+      flex-shrink: 0;
+    }
+    @media (max-width: 480px) {
+      .site-footer .flf-payment-methods { padding: 18px 0; }
+      .flf-payment-methods ul { gap: 7px; }
+      .flf-payment-methods li { font-size: 12px; min-height: 90px; padding: 10px 4px; }
+      .flf-payment-methods svg { width: 40px; height: 31px; }
+    }
+  </style>
 </head>
 
 <body>
@@ -1433,6 +1488,40 @@ Encore un grand merci à fête la fête</blockquote>
     <p>
       <a href="https://fetelafete-event.fr/">www.fetelafete-event.fr</a>
     </p>
+
+
+    <!-- Moyens de paiement acceptés (information uniquement) -->
+    <div class="flf-payment-methods" aria-labelledby="flf-payment-title">
+      <h2 id="flf-payment-title">Moyens de paiement acceptés</h2>
+      <ul>
+        <li>
+          <svg viewBox="0 0 56 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="4" width="50" height="32" rx="5" fill="#141414"/>
+            <path d="M4 13h48" stroke-width="4"/>
+            <rect x="9" y="20" width="10" height="8" rx="1.5" fill="#d4af37"/>
+            <path d="M33 21h13M33 27h8"/>
+          </svg>
+          <span>Carte bancaire (CB)</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 56 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="5" y="5" width="43" height="24" rx="3" transform="rotate(-8 5 5)" fill="#141414"/>
+            <rect x="4" y="12" width="49" height="25" rx="3" fill="#141414"/>
+            <path d="M10 19h2M45 30h2"/>
+            <circle cx="28" cy="24.5" r="8"/>
+            <path d="M31.8 20a4 4 0 1 0 0 9M24 23h6M24 26h5"/>
+          </svg>
+          <span>Espèces</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 56 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M3 13 22 3l19 10H3ZM7 16h30M10 16v13M19 16v13M28 16v13M37 16v10M5 30h30M3 35h31"/>
+            <path d="M39 23h13m-4-4 4 4-4 4M52 32H39m4-4-4 4 4 4" stroke-width="2.1"/>
+          </svg>
+          <span>Virement bancaire</span>
+        </li>
+      </ul>
+    </div>
 
     <p>Retrouvez-nous également sur <a href="https://www.mariagepresta.fr/acteur/2977" target="_blank" rel="nofollow sponsored noopener noreferrer">MariagePresta</a>.</p>
 
