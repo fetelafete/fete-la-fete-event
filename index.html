@@ -28,6 +28,122 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
+    /* Prestations autour du grand logo - accueil */
+    .home-hero > .container {
+      padding-block: 24px 36px;
+    }
+
+    .home-hero .hero-services {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(16px, 3vw, 40px);
+      margin: 0 auto 25px;
+    }
+
+    .home-hero .hero-services .hero-logo {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0 auto;
+      max-width: 100%;
+    }
+
+    .home-hero .hero-service-dj {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .home-hero .hero-service-photo {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .home-hero .hero-service {
+      position: relative;
+      min-width: 0;
+      text-align: center;
+      padding: 18px 4px;
+    }
+
+    .home-hero .hero-service-icon {
+      display: block;
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      color: #d4af37;
+      filter: drop-shadow(0 0 9px rgba(212,175,55,.35));
+    }
+
+    .home-hero .hero-service-title {
+      margin: 0 0 12px;
+      color: #f1d675;
+      font: 600 clamp(21px, 2.2vw, 29px)/1.2 Georgia, "Times New Roman", serif;
+    }
+
+    .home-hero .hero-service ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      color: #f5f5f5;
+      font-size: clamp(15px, 1.4vw, 18px);
+      line-height: 1.65;
+    }
+
+    .home-hero .hero-service li + li {
+      margin-top: 6px;
+    }
+
+    @media (max-width: 760px) {
+      .home-hero .hero-services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .home-hero .hero-services .hero-logo {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+
+      .home-hero .hero-service-dj {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .home-hero .hero-service-photo {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .home-hero .hero-service {
+        align-self: start;
+        padding: 10px 0;
+      }
+
+      .home-hero .hero-service-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .home-hero .hero-service-title {
+        font-size: 19px;
+      }
+
+      .home-hero .hero-service ul {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 340px) {
+      .home-hero .hero-service-title {
+        font-size: 17px;
+      }
+
+      .home-hero .hero-service ul {
+        font-size: 13px;
+      }
+    }
+
     .photo-section {
       margin-top: 45px;
     }
@@ -455,10 +571,41 @@
 <section class="hero home-hero">
   <div class="container">
 
-    <img
-      src="logo-fete-la-fete-event.png"
-      alt="Fête La Fête Event - DJ professionnel"
-      class="hero-logo">
+    <!-- Présentation des prestations autour du logo -->
+    <div class="hero-services">
+      <div class="hero-service hero-service-dj">
+        <svg class="hero-service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M8 26v-5a16 16 0 0 1 32 0v5"/>
+          <rect x="7" y="24" width="9" height="16" rx="4"/>
+          <rect x="32" y="24" width="9" height="16" rx="4"/>
+        </svg>
+        <p class="hero-service-title">DJ &amp; Animation</p>
+        <ul>
+          <li>Sonorisation professionnelle</li>
+          <li>Jeux de lumière</li>
+          <li>DJ depuis 2005</li>
+        </ul>
+      </div>
+
+      <img
+        src="logo-fete-la-fete-event.png"
+        alt="Fête La Fête Event - DJ professionnel"
+        class="hero-logo">
+
+      <div class="hero-service hero-service-photo">
+        <svg class="hero-service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M5 15h9l4-6h12l4 6h9a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V18a3 3 0 0 1 3-3Z"/>
+          <circle cx="24" cy="28" r="9"/>
+          <path d="M38 20h3"/>
+        </svg>
+        <p class="hero-service-title">Photo &amp; Souvenirs</p>
+        <ul>
+          <li>Pack DJ + Photographe</li>
+          <li>Borne à selfie</li>
+          <li>Livre d’or audio et vidéo</li>
+        </ul>
+      </div>
+    </div>
 
     <p class="eyebrow">DJ événementiel en Isère</p>
 
