@@ -905,4 +905,67 @@ body.noel-termine .site-header {
   }
 }
 
+
+/* STABILISATION DES ANIMATIONS SUR SMARTPHONE
+   Limite les débordements horizontaux sans bloquer le zoom manuel. */
+
+@media (max-width: 850px), (hover: none) and (pointer: coarse) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  .site-header {
+    max-width: 100%;
+    /* Coupe les débordements latéraux tout en laissant les lumières
+       descendre vers le grand logo. */
+    clip-path: inset(0 0 -350px 0);
+  }
+
+  .site-header .header-inner,
+  .site-header nav {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .site-header nav .social-links {
+    max-width: 100%;
+  }
+
+  /* Sur mobile uniquement : la luminosité varie, mais les grands
+     faisceaux ne déplacent plus leurs limites horizontales. */
+  .site-header nav::before,
+  .site-header nav::after {
+    left: 0;
+    width: 100%;
+    transform: none !important;
+    animation: dj-mobile-eclairage 10s ease-in-out infinite alternate;
+  }
+
+  .site-header nav::after {
+    animation-delay: -5s;
+  }
+
+  .home-hero {
+    overflow: hidden;
+    max-width: 100%;
+  }
+}
+
+@keyframes dj-mobile-eclairage {
+  from { opacity: 0.48; }
+  to { opacity: 0.90; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header nav::before,
+  .site-header nav::after {
+    animation: none !important;
+  }
+}
+
 /* FIN DU FICHIER STYLES.CSS */
