@@ -3,14 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Calendrier des disponibilités | Fête La Fête Event</title>
-<meta name="description" content="Consultez les disponibilités de Fête La Fête Event pour votre mariage ou événement en Isère et Auvergne-Rhône-Alpes.">
+
+<meta name="description" content="Consultez les dates disponibles de Fête La Fête Event pour votre mariage ou événement en Isère et Auvergne-Rhône-Alpes.">
+
 <link rel="canonical" href="https://fetelafete-event.fr/disponibilites.html">
 
 <style>
 * {
     box-sizing: border-box;
 }
+
 body {
     margin: 0;
     padding: 20px;
@@ -19,16 +23,20 @@ body {
     font-family: Arial, sans-serif;
     text-align: center;
 }
+
 h1 {
     color: #d4af37;
     font-size: 30px;
 }
+
 h2 {
     color: #d4af37;
 }
+
 p {
     line-height: 1.6;
 }
+
 .container {
     max-width: 800px;
     margin: 30px auto;
@@ -37,6 +45,7 @@ p {
     border: 1px solid #d4af37;
     border-radius: 15px;
 }
+
 .navigation {
     display: flex;
     align-items: center;
@@ -44,6 +53,7 @@ p {
     gap: 10px;
     margin: 20px 0;
 }
+
 button, .bouton {
     background: #d4af37;
     color: #000;
@@ -54,20 +64,24 @@ button, .bouton {
     cursor: pointer;
     text-decoration: none;
 }
+
 button:disabled {
     opacity: 0.4;
     cursor: default;
 }
+
 .calendrier {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 5px;
 }
+
 .jour-semaine {
     color: #d4af37;
     padding: 10px 0;
     font-weight: bold;
 }
+
 .jour {
     min-height: 65px;
     display: flex;
@@ -77,23 +91,29 @@ button:disabled {
     font-size: 18px;
     font-weight: bold;
 }
+
 .disponible {
     background: #236b38;
 }
+
 .indisponible {
     background: #a12632;
 }
+
 .attente {
     background: #d97706;
     color: #000;
 }
-.passe {
-    background: #333;
-    color: #aaa;
+
+.ferme, .passe {
+    background: #292929;
+    color: #999;
 }
+
 .inconnu {
     background: #444;
 }
+
 .legende {
     display: flex;
     flex-wrap: wrap;
@@ -102,6 +122,7 @@ button:disabled {
     margin: 25px 0;
     font-size: 14px;
 }
+
 .carre {
     display: inline-block;
     width: 14px;
@@ -109,6 +130,7 @@ button:disabled {
     border-radius: 3px;
     margin-right: 5px;
 }
+
 .actions {
     display: flex;
     flex-wrap: wrap;
@@ -116,28 +138,40 @@ button:disabled {
     gap: 15px;
     margin: 25px 0;
 }
+
+.information {
+    color: #d4af37;
+    font-size: 15px;
+}
+
 footer {
     color: #aaa;
     font-size: 13px;
     margin-top: 30px;
 }
+
 @media (max-width: 600px) {
     body {
         padding: 10px;
     }
+
     .container {
         padding: 10px;
     }
+
     .jour {
         min-height: 45px;
         font-size: 14px;
     }
+
     h1 {
         font-size: 23px;
     }
+
     h2 {
         font-size: 18px;
     }
+
     .jour-semaine {
         font-size: 12px;
     }
@@ -150,45 +184,75 @@ footer {
 <h1>FÊTE LA FÊTE EVENT</h1>
 <h2>Calendrier des disponibilités</h2>
 
-<p>Préparez votre mariage ou votre événement<br>
-et vérifiez nos disponibilités en quelques secondes.</p>
+<p>
+Préparez votre mariage ou votre événement<br>
+et vérifiez nos disponibilités en quelques secondes.
+</p>
 
 <div class="container">
 
+<p class="information">
+Prestations disponibles les samedis soir<br>
+et les veilles de jours fériés.
+</p>
+
 <div class="navigation">
-    <button id="precedent" aria-label="Mois précédent">&#10094;</button>
+    <button id="precedent" aria-label="Mois précédent">
+        &#10094;
+    </button>
+
     <h2 id="mois"></h2>
-    <button id="suivant" aria-label="Mois suivant">&#10095;</button>
+
+    <button id="suivant" aria-label="Mois suivant">
+        &#10095;
+    </button>
 </div>
 
 <div id="calendrier" class="calendrier"></div>
 
 <div class="legende">
-    <span><i class="carre disponible"></i>Disponible</span>
-    <span><i class="carre indisponible"></i>Indisponible</span>
-    <span><i class="carre attente"></i>En attente</span>
-    <span><i class="carre passe"></i>Date passée</span>
+    <span>
+        <i class="carre disponible"></i>Disponible
+    </span>
+
+    <span>
+        <i class="carre indisponible"></i>Indisponible
+    </span>
+
+    <span>
+        <i class="carre attente"></i>En attente
+    </span>
+
+    <span>
+        <i class="carre ferme"></i>Non ouvert ou passé
+    </span>
 </div>
 
 <p id="message" role="status"></p>
 
-<p>Les disponibilités sont données à titre indicatif.
-Toute réservation doit être confirmée par nos soins.</p>
+<p>
+Les disponibilités sont données à titre indicatif.
+Toute réservation doit être confirmée par nos soins.
+</p>
 
 <h2>Votre date est disponible ?</h2>
 
-<p>DJ, animation, photographie, borne à selfie,
-livre d'or audio et vidéo.</p>
+<p>
+DJ, animation, photographie en pack DJ,
+borne à selfie et livre d'or audio et vidéo.
+</p>
 
 <div class="actions">
+
     <a class="bouton" href="index.html#contact">
         Demander un devis
     </a>
+
     <a class="bouton" href="index.html">
         Retour à l'accueil
     </a>
-</div>
 
+</div>
 </div>
 
 <footer>
@@ -198,7 +262,9 @@ livre d'or audio et vidéo.</p>
 </footer>
 
 <script>
+
 const maintenant = new Date();
+
 const aujourdHui = new Date(
     maintenant.getFullYear(),
     maintenant.getMonth(),
@@ -218,8 +284,84 @@ const nomsMois = [
     "Septembre", "Octobre", "Novembre", "Décembre"
 ];
 
+function formatDate(date) {
+    return date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+        String(date.getDate()).padStart(2, "0");
+}
+
+/* Calcul automatique de la date de Pâques */
+
+function calculPaques(a) {
+    const b = a % 19;
+    const c = Math.floor(a / 100);
+    const d = a % 100;
+    const e = Math.floor(c / 4);
+    const f = c % 4;
+    const g = Math.floor((c + 8) / 25);
+    const h = Math.floor((c - g + 1) / 3);
+    const i = (19 * b + c - e - h + 15) % 30;
+    const j = Math.floor(d / 4);
+    const k = d % 4;
+    const l = (32 + 2 * f + 2 * j - i - k) % 7;
+    const m = Math.floor((b + 11 * i + 22 * l) / 451);
+
+    const moisPaques =
+        Math.floor((i + l - 7 * m + 114) / 31);
+
+    const jourPaques =
+        ((i + l - 7 * m + 114) % 31) + 1;
+
+    return new Date(a, moisPaques - 1, jourPaques);
+}
+
+function ajouterJours(date, nombre) {
+    const resultat = new Date(date);
+    resultat.setDate(resultat.getDate() + nombre);
+    return resultat;
+}
+
+/* Jours fériés nationaux français */
+
+function joursFeries(a) {
+
+    const paques = calculPaques(a);
+
+    return [
+        a + "-01-01",
+        formatDate(ajouterJours(paques, 1)),
+        a + "-05-01",
+        a + "-05-08",
+        formatDate(ajouterJours(paques, 39)),
+        formatDate(ajouterJours(paques, 50)),
+        a + "-07-14",
+        a + "-08-15",
+        a + "-11-01",
+        a + "-11-11",
+        a + "-12-25"
+    ];
+}
+
+function estVeilleFerie(date) {
+
+    const lendemain = ajouterJours(date, 1);
+
+    return joursFeries(lendemain.getFullYear())
+        .includes(formatDate(lendemain));
+}
+
+function estJourOuvert(date) {
+
+    return date.getDay() === 6 ||
+        estVeilleFerie(date);
+}
+
+/* Chargement des réservations */
+
 async function chargerDisponibilites() {
+
     try {
+
         const reponse = await fetch(
             "disponibilites.json",
             { cache: "no-store" }
@@ -233,6 +375,7 @@ async function chargerDisponibilites() {
 
         if (!Array.isArray(donnees.indisponibles) ||
             !Array.isArray(donnees.en_attente)) {
+
             throw new Error("Format incorrect");
         }
 
@@ -240,20 +383,28 @@ async function chargerDisponibilites() {
         enAttente = donnees.en_attente;
         donneesChargees = true;
 
-        document.getElementById("message").textContent = "";
+        document.getElementById("message")
+            .textContent = "";
 
     } catch (erreur) {
+
         donneesChargees = false;
 
-        document.getElementById("message").textContent =
+        document.getElementById("message")
+            .textContent =
             "Disponibilités temporairement indisponibles. Merci de nous contacter.";
     }
 
     afficherCalendrier();
 }
 
+/* Affichage du calendrier */
+
 function afficherCalendrier() {
-    const calendrier = document.getElementById("calendrier");
+
+    const calendrier =
+        document.getElementById("calendrier");
+
     calendrier.innerHTML = "";
 
     document.getElementById("mois").textContent =
@@ -264,13 +415,17 @@ function afficherCalendrier() {
         mois === maintenant.getMonth();
 
     const joursSemaine = [
-        "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"
+        "Lun", "Mar", "Mer", "Jeu",
+        "Ven", "Sam", "Dim"
     ];
 
     joursSemaine.forEach(nom => {
+
         const element = document.createElement("div");
+
         element.className = "jour-semaine";
         element.textContent = nom;
+
         calendrier.appendChild(element);
     });
 
@@ -281,46 +436,74 @@ function afficherCalendrier() {
         new Date(annee, mois + 1, 0).getDate();
 
     for (let i = 0; i < premierJour; i++) {
-        calendrier.appendChild(document.createElement("div"));
+
+        calendrier.appendChild(
+            document.createElement("div")
+        );
     }
 
     for (let jour = 1; jour <= nombreJours; jour++) {
 
-        const date =
-            annee + "-" +
-            String(mois + 1).padStart(2, "0") + "-" +
-            String(jour).padStart(2, "0");
+        const dateObjet = new Date(annee, mois, jour);
+        const date = formatDate(dateObjet);
 
         const element = document.createElement("div");
+
         element.className = "jour";
         element.textContent = jour;
 
         let statut;
 
-        if (new Date(annee, mois, jour) < aujourdHui) {
+        if (dateObjet < aujourdHui) {
+
             element.classList.add("passe");
             statut = "Date passée";
-        } else if (!donneesChargees) {
-            element.classList.add("inconnu");
-            statut = "Disponibilité inconnue";
+
         } else if (indisponibles.includes(date)) {
+
             element.classList.add("indisponible");
             statut = "Indisponible";
+
         } else if (enAttente.includes(date)) {
+
             element.classList.add("attente");
-            statut = "En attente";
+            statut = "Réservation en attente";
+
+        } else if (!estJourOuvert(dateObjet)) {
+
+            element.classList.add("ferme");
+            statut = "Non ouvert aux réservations";
+
+        } else if (!donneesChargees) {
+
+            element.classList.add("inconnu");
+            statut = "Disponibilité inconnue";
+
         } else {
+
             element.classList.add("disponible");
-            statut = "Disponible";
+
+            statut = estVeilleFerie(dateObjet)
+                ? "Disponible - veille de jour férié"
+                : "Disponible - samedi soir";
         }
 
         element.title = statut;
-        element.setAttribute("aria-label", date + " : " + statut);
+
+        element.setAttribute(
+            "aria-label",
+            date + " : " + statut
+        );
+
         calendrier.appendChild(element);
     }
 }
 
-document.getElementById("precedent").onclick = function() {
+/* Navigation entre les mois */
+
+document.getElementById("precedent").onclick =
+function() {
+
     mois--;
 
     if (mois < 0) {
@@ -331,7 +514,9 @@ document.getElementById("precedent").onclick = function() {
     afficherCalendrier();
 };
 
-document.getElementById("suivant").onclick = function() {
+document.getElementById("suivant").onclick =
+function() {
+
     mois++;
 
     if (mois > 11) {
@@ -344,6 +529,7 @@ document.getElementById("suivant").onclick = function() {
 
 afficherCalendrier();
 chargerDisponibilites();
+
 </script>
 
 </body>
