@@ -1,7 +1,5 @@
-/* =========================================================
-   FÊTE LA FÊTE EVENT
-   STYLES.CSS COMPLET
-   ========================================================= */
+
+/* FÊTE LA FÊTE EVENT - STYLES.CSS COMPLET */
 
 :root {
   --bg: #080808;
@@ -14,9 +12,7 @@
   --border: rgba(212, 175, 55, 0.30);
 }
 
-/* =========================================================
-   RESET
-   ========================================================= */
+/* RESET */
 
 * {
   box-sizing: border-box;
@@ -49,18 +45,14 @@ a:hover {
   color: #ffffff;
 }
 
-/* =========================================================
-   CONTENEUR
-   ========================================================= */
+/* CONTENEUR */
 
 .container {
   width: min(1120px, calc(100% - 40px));
   margin: 0 auto;
 }
 
-/* =========================================================
-   HEADER
-   ========================================================= */
+/* HEADER */
 
 .site-header {
   position: relative;
@@ -80,6 +72,7 @@ a:hover {
 .logo-link {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .logo {
@@ -89,27 +82,38 @@ a:hover {
   display: block;
 }
 
+/* NOUVEAU MENU PREMIUM NOIR ET OR */
+
 nav {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 10px;
 }
 
 nav a {
-  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
   font-weight: 600;
-  transition: 0.2s ease;
+  letter-spacing: 0.4px;
+  color: #f1d675;
+  padding: 10px 16px;
+  border: 1px solid #d4af37;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #191919, #080808);
+  text-align: center;
+  transition: all 0.3s ease;
 }
 
 nav a:hover {
-  color: var(--gold-light);
+  background: #d4af37;
+  color: #080808;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+  transform: translateY(-2px);
 }
 
-/* =========================================================
-   BOUTONS
-   ========================================================= */
+/* BOUTONS */
 
 .cta {
   display: inline-block;
@@ -130,46 +134,47 @@ nav a:hover {
   transform: translateY(-1px);
 }
 
-/* =========================================================
-   HERO
-   IMPORTANT :
-   AUCUNE IMAGE DE FOND
-   ========================================================= */
+/* HARMONISATION DU BOUTON CONTACT */
+
+nav a.cta {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: #080808 !important;
+}
+
+nav a.cta:hover {
+  background: var(--gold-light);
+  box-shadow: 0 0 15px rgba(212,175,55,0.6);
+}
+
+/* HERO */
 
 .hero {
   min-height: 500px;
   display: flex;
   align-items: center;
   text-align: center;
-
   background: #080808 !important;
   background-image: none !important;
-
   border-bottom: 1px solid var(--border);
-
   position: relative;
   overflow: hidden;
 }
 
-/* =========================================================
-   HERO ACCUEIL
-   ========================================================= */
+/* HERO ACCUEIL */
 
 .home-hero {
   min-height: 600px;
-
   background: #080808 !important;
   background-image: none !important;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   text-align: center;
 }
-
-/* Empêche tout ancien pseudo-élément
-   de remettre une image derrière */
 
 .hero::before,
 .hero::after,
@@ -181,68 +186,44 @@ nav a:hover {
   background-image: none !important;
 }
 
-/* =========================================================
-   LOGO CENTRAL
-   ========================================================= */
+/* LOGO CENTRAL */
 
 .hero-logo {
   width: 300px !important;
   height: 300px !important;
-
   object-fit: contain;
-
   display: block;
-
   margin: 0 auto 25px;
-
-  filter: drop-shadow(
-    0 8px 25px rgba(0, 0, 0, 0.75)
-  );
+  filter: drop-shadow(0 8px 25px rgba(0,0,0,0.75));
 }
 
-/* =========================================================
-   TEXTE HERO
-   ========================================================= */
+/* TEXTE HERO */
 
 .eyebrow {
   margin: 0 0 10px;
-
   color: var(--gold-light);
-
   font-size: 0.95rem;
-
   font-weight: 700;
-
   letter-spacing: 2px;
-
   text-transform: uppercase;
 }
 
 .hero h1 {
   max-width: 900px;
-
   margin: 0 auto 20px;
-
   color: #ffffff;
-
   font-size: clamp(2rem, 5vw, 4rem);
-
   line-height: 1.1;
 }
 
 .hero-text {
   max-width: 780px;
-
   margin: 0 auto 30px;
-
   color: var(--muted);
-
   font-size: 1.15rem;
 }
 
-/* =========================================================
-   SECTIONS
-   ========================================================= */
+/* SECTIONS */
 
 .section {
   padding: 90px 0;
@@ -251,20 +232,15 @@ nav a:hover {
 
 .section-alt {
   background: var(--bg-alt);
-
-  border-top: 1px solid rgba(212, 175, 55, 0.10);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.10);
+  border-top: 1px solid rgba(212,175,55,0.10);
+  border-bottom: 1px solid rgba(212,175,55,0.10);
 }
 
 .section h2 {
   max-width: 900px;
-
   margin: 0 0 25px;
-
   color: #ffffff;
-
   font-size: clamp(1.8rem, 4vw, 2.8rem);
-
   line-height: 1.2;
 }
 
@@ -272,39 +248,27 @@ nav a:hover {
   max-width: 900px;
 }
 
-/* =========================================================
-   CARTES
-   ========================================================= */
+/* CARTES */
 
 .cards {
   display: grid;
-
   grid-template-columns: repeat(3, minmax(0, 1fr));
-
   gap: 25px;
-
   margin-top: 40px;
 }
 
 .card {
   padding: 30px;
-
   background: var(--card);
-
   border: 1px solid var(--border);
-
   border-radius: 8px;
-
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.20);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.20);
 }
 
 .card h3 {
   margin-top: 0;
   margin-bottom: 15px;
-
   color: var(--gold-light);
-
   font-size: 1.35rem;
 }
 
@@ -314,7 +278,6 @@ nav a:hover {
 
 .card ul {
   padding-left: 20px;
-
   color: var(--muted);
 }
 
@@ -322,9 +285,7 @@ nav a:hover {
   margin-top: 15px;
 }
 
-/* =========================================================
-   FORMULAIRE
-   ========================================================= */
+/* FORMULAIRE */
 
 form {
   max-width: 800px;
@@ -337,11 +298,8 @@ form {
 
 .form-group label {
   display: block;
-
   margin-bottom: 8px;
-
   color: #ffffff;
-
   font-weight: 700;
 }
 
@@ -349,19 +307,12 @@ input,
 select,
 textarea {
   width: 100%;
-
   padding: 14px 15px;
-
   background: #0d0d0d;
-
   color: #ffffff;
-
-  border: 1px solid rgba(212, 175, 55, 0.35);
-
+  border: 1px solid rgba(212,175,55,0.35);
   border-radius: 4px;
-
   font: inherit;
-
   outline: none;
 }
 
@@ -369,28 +320,20 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--gold);
-
-  box-shadow:
-    0 0 0 2px rgba(212, 175, 55, 0.10);
+  box-shadow: 0 0 0 2px rgba(212,175,55,0.10);
 }
 
 textarea {
   resize: vertical;
 }
 
-/* =========================================================
-   FOOTER
-   ========================================================= */
+/* FOOTER */
 
 .site-footer {
   padding: 50px 0;
-
   background: #050505;
-
   border-top: 1px solid var(--border);
-
   text-align: center;
-
   color: var(--muted);
 }
 
@@ -406,17 +349,13 @@ textarea {
   color: var(--gold-light);
 }
 
-/* =========================================================
-   TABLETTE
-   ========================================================= */
+/* TABLETTE */
 
 @media (max-width: 850px) {
 
   .header-inner {
     flex-direction: column;
-
     justify-content: center;
-
     padding: 15px 0 20px;
   }
 
@@ -427,12 +366,9 @@ textarea {
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 }
 
-/* =========================================================
-   MOBILE
-   ========================================================= */
+/* MOBILE */
 
 @media (max-width: 650px) {
 
@@ -446,25 +382,30 @@ textarea {
   }
 
   nav {
-    gap: 12px;
+    gap: 8px;
     font-size: 0.9rem;
   }
 
-  nav .cta {
+  nav a {
+    font-size: 16px;
+    padding: 9px 12px;
+  }
+
+  nav a.cta {
     width: 100%;
     text-align: center;
+    font-size: 16px;
+    padding: 9px 12px;
   }
 
   .hero {
     min-height: 500px;
-
     background: #080808 !important;
     background-image: none !important;
   }
 
   .home-hero {
     min-height: 560px;
-
     background: #080808 !important;
     background-image: none !important;
   }
@@ -472,7 +413,6 @@ textarea {
   .hero-logo {
     width: 220px !important;
     height: 220px !important;
-
     margin-bottom: 20px;
   }
 
@@ -500,12 +440,9 @@ textarea {
   .card {
     padding: 24px;
   }
-
 }
 
-/* =========================================================
-   PROTECTION CONTRE L'ANCIEN BANDEAU
-   ========================================================= */
+/* PROTECTION CONTRE L'ANCIEN BANDEAU */
 
 body .hero {
   background-image: none !important;
@@ -530,12 +467,9 @@ body .home-hero::after {
   background-image: none !important;
 }
 
-/* =========================================================
-   FÊTE LA FÊTE EVENT
-   DÉCORATION SPÉCIALE NOËL
-   ========================================================= */
+/* DECORATION SPECIALE NOEL */
 
-/* NEIGE ANIMÉE */
+/* NEIGE ANIMEE */
 
 body::before {
   content: "";
@@ -578,7 +512,7 @@ body::before {
   }
 }
 
-/* GUIRLANDE LUMINEUSE DORÉE */
+/* GUIRLANDE LUMINEUSE DOREE */
 
 body::after {
   content: "";
@@ -602,7 +536,6 @@ body::after {
 
   background-size: 45px 24px;
   background-repeat: repeat-x;
-
   animation: noel-guirlande 2.5s ease-in-out infinite alternate;
 }
 
@@ -617,7 +550,7 @@ body::after {
   }
 }
 
-/* BORDURES DORÉES FESTIVES */
+/* BORDURES DOREES FESTIVES */
 
 header {
   border-bottom: 2px solid #d4af37;
@@ -632,6 +565,7 @@ footer {
 /* ADAPTATION SMARTPHONE */
 
 @media (max-width: 768px) {
+
   body::before {
     opacity: 0.4;
     animation-duration: 24s;
@@ -643,9 +577,10 @@ footer {
   }
 }
 
-/* ACCESSIBILITÉ */
+/* ACCESSIBILITE */
 
 @media (prefers-reduced-motion: reduce) {
+
   body::before {
     display: none;
   }
@@ -653,19 +588,17 @@ footer {
   body::after {
     animation: none;
   }
+
+  nav a {
+    transition: none;
+  }
 }
 
-/* =========================================================
-   FIN DE LA DÉCORATION SPÉCIALE NOËL
-   ========================================================= */
-
-
-/* =========================================================
-   NOËL - DÉCORATIONS COMPLÉMENTAIRES
-   ========================================================= */
+/* NOEL - DECORATIONS COMPLEMENTAIRES */
 
 body:not(.noel-termine) header {
   position: relative;
+
   background-image:
     radial-gradient(
       ellipse at top left,
@@ -679,7 +612,7 @@ body:not(.noel-termine) header {
     );
 }
 
-/* DÉCORATIONS DANS LES ANGLES */
+/* DECORATIONS DANS LES ANGLES */
 
 body:not(.noel-termine) header::before,
 body:not(.noel-termine) header::after {
@@ -701,7 +634,7 @@ body:not(.noel-termine) header::after {
   right: 15px;
 }
 
-/* BANDEAU DE NOËL */
+/* BANDEAU DE NOEL */
 
 body:not(.noel-termine) footer::before {
   content: "❄ Fête La Fête Event vous souhaite de merveilleuses fêtes de fin d'année ! ❄";
@@ -712,20 +645,23 @@ body:not(.noel-termine) footer::before {
   font-size: 20px;
   font-weight: bold;
   color: #f1d675;
+
   background: linear-gradient(
     90deg,
     #080808,
     #29200c,
     #080808
   );
+
   border-top: 1px solid #d4af37;
   border-bottom: 1px solid #d4af37;
   text-shadow: 0 0 12px rgba(212,175,55,0.5);
 }
 
-/* VERSION MOBILE */
+/* VERSION MOBILE NOEL */
 
 @media (max-width: 768px) {
+
   body:not(.noel-termine) header::before,
   body:not(.noel-termine) header::after {
     font-size: 22px;
@@ -738,18 +674,14 @@ body:not(.noel-termine) footer::before {
   }
 }
 
-/* DÉSACTIVATION DU DÉCOR */
+/* DESACTIVATION DU DECOR */
 
 body.noel-termine::before,
 body.noel-termine::after {
   display: none;
 }
 
-/* =========================================================
-   FIN DES DÉCORATIONS DE NOËL
-   ========================================================= */
-
-/* RETOUR AU DESIGN NORMAL APRÈS NOËL */
+/* RETOUR AU DESIGN NORMAL APRES NOEL */
 
 body.noel-termine header,
 body.noel-termine footer {
@@ -757,3 +689,5 @@ body.noel-termine footer {
   border-width: 1px;
   box-shadow: none;
 }
+
+/* FIN DU FICHIER STYLES.CSS */
