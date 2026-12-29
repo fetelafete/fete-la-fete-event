@@ -755,12 +755,12 @@ body.flf-festival :is(.flf-viewer-button, .flf-float-top):hover {
 }
 
 
-/* Accueil — centrer le bloc Livre d'or audio et vidéo.
+/* Accueil — centrer les blocs Livre d'or et Jeu-concours.
    La largeur maximale du titre ne doit pas le décaler vers la gauche. */
-body.flf-festival:not(.festival-inner-page) #livre-or .guestbook-panel {
+body.flf-festival:not(.festival-inner-page) :is(#livre-or, #jeu-concours) .guestbook-panel {
   text-align: center;
 }
-body.flf-festival:not(.festival-inner-page) #livre-or .guestbook-panel > :is(p, h2, h3) {
+body.flf-festival:not(.festival-inner-page) :is(#livre-or, #jeu-concours) .guestbook-panel > :is(p, h2, h3) {
   box-sizing: border-box;
   width: 100%;
   max-width: 900px;
