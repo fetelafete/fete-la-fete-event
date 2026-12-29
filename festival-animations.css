@@ -114,36 +114,98 @@ body.flf-festival .flf-lyre-second .lyre-head {
 }
 
 /* ==========================================================
-   Scène DJ : barres LED latérales + égaliseur décoratif.
+   Scène DJ : enceintes sur pieds avec LEDs intégrées + égaliseur.
    La roue, le logo et les quatre lyres restent inchangés.
    ========================================================== */
 
-/* Les deux barres s'arrêtent à la hauteur de la scène du logo. */
-body.flf-festival .page-lyre-stage::before,
-body.flf-festival .home-hero .hero-services::before {
-  content: "";
-  position: absolute;
-  grid-column: 1 / -1;
-  grid-row: 1 / 2;
-  inset: 18px 3px 18px;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(180deg, #fff8df 0%, #e5b755 25%, #83b9ff 53%, #bc9cff 78%, #fff8df 100%),
-    linear-gradient(180deg, #fff8df 0%, #bc9cff 25%, #83b9ff 53%, #e5b755 78%, #fff8df 100%),
-    radial-gradient(ellipse at left center, rgba(226,184,100,.32), transparent 73%),
-    radial-gradient(ellipse at right center, rgba(161,136,255,.32), transparent 73%);
-  background-repeat: no-repeat;
-  background-size: 4px 200%, 4px 200%, 36px 100%, 36px 100%;
-  background-position: left top, right bottom, left center, right center;
-  filter: drop-shadow(0 0 7px rgba(209,190,255,.46));
-  opacity: .8;
-  animation: flf-led-sweep 12s ease-in-out infinite alternate;
+/* Deux enceintes illustrées façon Pioneer DJ sur pieds à embase carrée,
+   avec barre LED verticale intégrée au tube de chaque pied.
+   Les lyres et leurs propres animations restent au premier plan. */
+body.flf-festival .page-lyre-stage,
+body.flf-festival .home-hero .hero-services {
+  --flf-speaker-width: clamp(54px, 6.4vw, 82px);
+  --flf-speaker-height: 278px;
+  --flf-speaker-edge: 4px;
+  --flf-speaker-top: 40px;
+  --flf-speaker-led-width: 4px;
+}
+body.flf-festival .home-hero .hero-services {
+  --flf-speaker-top: 8px;
 }
 
-@keyframes flf-led-sweep {
-  0% { opacity: .68; background-position: left top, right bottom, left center, right center; }
-  100% { opacity: 1; background-position: left bottom, right top, left center, right center; }
+/* Le parent de scène est le repère des deux supports.
+   Un élément de grille garde son z-index même en position statique. */
+body.flf-festival .page-lyre-stage .flf-lyre-pair,
+body.flf-festival .home-hero .hero-services .flf-lyre-pair {
+  position: static;
+}
+
+/* Illustration : caisson, grille, haut-parleur, colonne métal, embase plate. */
+body.flf-festival .flf-lyre-pair::before {
+  content: "Pioneer DJ";
+  position: absolute;
+  top: var(--flf-speaker-top);
+  width: var(--flf-speaker-width);
+  height: var(--flf-speaker-height);
+  box-sizing: border-box;
+  padding-top: calc(var(--flf-speaker-height) * .287);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(5px, .7vw, 8px);
+  font-weight: 700;
+  letter-spacing: -.22px;
+  line-height: 1;
+  text-align: center;
+  color: #d7dbe3;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    /* Haut-parleur grave et pavillon aigu. */
+    radial-gradient(ellipse at 50% 59%, #0c0e13 0 12%, #404550 13% 17%, #171a20 18% 33%, #555962 34% 37%, #24272f 38% 41%, transparent 42%) center top / 72% 34% no-repeat,
+    radial-gradient(ellipse at 50% 17%, #777d88 0 8%, #191d25 9% 18%, #343a47 19% 23%, transparent 24%) center top / 72% 34% no-repeat,
+    /* Texture de grille noire et contour du caisson. */
+    repeating-linear-gradient(45deg, rgba(205,211,228,.10) 0 1px, transparent 1px 3px) center top / 68% 32% no-repeat,
+    linear-gradient(90deg, #505662 0%, #232731 7%, #11141b 12%, #1a1e26 86%, #383d49 94%, #626773 100%) center top / 78% 34% no-repeat,
+    /* Surface carrée et bordant de l'embase. */
+    linear-gradient(180deg, #626a78 0 8%, #3c4350 9% 58%, #20252f 60% 83%, #747b86 84% 90%, #141821 91%) center bottom / 100% 4.5% no-repeat,
+    /* Collier de serrage et fût métallique du pied. */
+    linear-gradient(90deg, #222630, #7d8798 45%, #272c36 100%) center bottom 5% / 12% 9% no-repeat,
+    linear-gradient(90deg, #252a34 0%, #919baa 42%, #414955 62%, #161a23 100%) center bottom 4% / 8% 67% no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.7));
+}
+body.flf-festival .flf-lyre-pair-left::before {
+  left: var(--flf-speaker-edge);
+}
+body.flf-festival .flf-lyre-pair-right::before {
+  right: var(--flf-speaker-edge);
+}
+
+/* Barre LED fixée sur le tube, sous le caisson et au-dessus de l'embase. */
+body.flf-festival .flf-lyre-pair::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--flf-speaker-top) + var(--flf-speaker-height) * .37);
+  height: calc(var(--flf-speaker-height) * .53);
+  width: var(--flf-speaker-led-width);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(180deg, #fff4ad, #edb853, #96c8ff, #c0a3ff, #fff4ad);
+  background-size: 100% 220%;
+  background-position: center top;
+  box-shadow: 0 0 4px rgba(244,215,132,.85), 0 0 10px rgba(142,181,255,.55);
+  animation: flf-speaker-led 10s ease-in-out infinite alternate;
+}
+body.flf-festival .flf-lyre-pair-left::after {
+  left: calc(var(--flf-speaker-edge) + var(--flf-speaker-width) / 2 - var(--flf-speaker-led-width) / 2);
+}
+body.flf-festival .flf-lyre-pair-right::after {
+  right: calc(var(--flf-speaker-edge) + var(--flf-speaker-width) / 2 - var(--flf-speaker-led-width) / 2);
+  animation-direction: alternate-reverse;
+}
+@keyframes flf-speaker-led {
+  0% { background-position: center top; opacity: .78; }
+  100% { background-position: center bottom; opacity: 1; }
 }
 
 /* Un égaliseur 21 bandes, sans son, sous le décor de scène.
@@ -202,11 +264,20 @@ body.flf-festival .home-hero .hero-services::after {
 
 /* Sur l'accueil mobile, les prestations occupent déjà la deuxième rangée. */
 @media (max-width: 760px) {
-  body.flf-festival .page-lyre-stage::before,
-  body.flf-festival .home-hero .hero-services::before {
-    inset: 13px 1px 13px;
-    background-size: 2px 200%, 2px 200%, 17px 100%, 17px 100%;
-    opacity: .75;
+  body.flf-festival .page-lyre-stage,
+  body.flf-festival .home-hero .hero-services {
+    --flf-speaker-width: clamp(29px, 9.5vw, 46px);
+    --flf-speaker-height: clamp(148px, 47vw, 198px);
+    --flf-speaker-edge: 1px;
+    --flf-speaker-top: 31px;
+    --flf-speaker-led-width: 2px;
+  }
+  body.flf-festival .home-hero .hero-services {
+    --flf-speaker-top: 5px;
+  }
+  body.flf-festival .flf-lyre-pair::before {
+    font-size: 4px;
+    letter-spacing: -.2px;
   }
   body.flf-festival .page-lyre-stage::after,
   body.flf-festival .home-hero .hero-services::after {
@@ -220,8 +291,7 @@ body.flf-festival .home-hero .hero-services::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.flf-festival .page-lyre-stage::before,
-  body.flf-festival .home-hero .hero-services::before,
+  body.flf-festival .flf-lyre-pair::after,
   body.flf-festival .page-lyre-stage::after,
   body.flf-festival .home-hero .hero-services::after {
     animation: none !important;
