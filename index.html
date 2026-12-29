@@ -971,6 +971,26 @@ body.flf-festival input, body.flf-festival select, body.flf-festival textarea {
 }
 </style>
   <link rel="stylesheet" href="festival-animations.css">
+<style id="flf-faq-style">
+#faq { scroll-margin-top: 150px; }
+#faq .flf-faq-intro { text-align:center; color:#d0d5e4; }
+#faq h2 { text-align:center; color:#f1d675; }
+#faq .flf-faq-list { max-width:900px; margin:28px auto 0; display:grid; gap:12px; }
+#faq details { min-width:0; border:1px solid rgba(212,175,55,.65); border-radius:12px; background:linear-gradient(145deg,#192440,#101831); box-shadow:0 0 14px rgba(212,175,55,.10); overflow:hidden; }
+#faq summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; cursor:pointer; list-style:none; color:#f1d675; font-weight:600; text-align:left; }
+#faq summary::-webkit-details-marker { display:none; }
+#faq summary::after { content:'+'; flex-shrink:0; font-size:25px; line-height:1; }
+#faq details[open] summary::after { content:'−'; }
+#faq summary:focus-visible { outline:2px solid #f1d675; outline-offset:-4px; }
+#faq summary:hover { background:rgba(212,175,55,.08); }
+#faq .flf-faq-answer { border-top:1px solid rgba(212,175,55,.25); padding:16px 20px; color:#e0e4ef; line-height:1.65; text-align:left; }
+#faq .flf-faq-answer p { margin:0; }
+#faq .flf-faq-answer a { color:#f1d675; text-decoration:underline; }
+#faq details[open] .flf-faq-answer { animation:flf-faq-enter .25s ease-out; }
+@keyframes flf-faq-enter { from { opacity:.5; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:650px) { #faq summary, #faq .flf-faq-answer { padding:14px; } }
+@media(prefers-reduced-motion:reduce) { #faq details[open] .flf-faq-answer { animation:none; } }
+</style>
 </head>
 
 <body class="flf-festival">
@@ -1712,6 +1732,48 @@ Encore un grand merci à fête la fête</blockquote>
     <h2 id="youtube-title">Découvrez nos prestations en vidéo</h2>
     <p>Retrouvez Fête La Fête Event sur YouTube et découvrez notre univers DJ, nos animations et nos ambiances festives.</p>
     <a class="youtube-button" href="https://www.youtube.com/@emilienpascual5947" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M9 5l12 7-12 7z"/></svg> Suivez-nous sur YouTube</a>
+  </div>
+</section>
+
+<!-- FAQ interactive -->
+<section class="section" id="faq" aria-labelledby="flf-faq-title">
+  <div class="container">
+    <h2 id="flf-faq-title">Questions fréquentes</h2>
+    <p class="flf-faq-intro">Tout savoir sur les prestations de Fête La Fête Event.</p>
+    <div class="flf-faq-list">
+      <details>
+        <summary>Dans quelles régions intervenez-vous ?</summary>
+        <div class="flf-faq-answer"><p>Nous intervenons en Isère (38) et en Auvergne-Rhône-Alpes, notamment à Bourgoin-Jallieu, Grenoble, Voiron, Vienne, Lyon, Chambéry, Annecy et Valence.</p></div>
+      </details>
+      <details>
+        <summary>Depuis combien de temps êtes-vous DJ ?</summary>
+        <div class="flf-faq-answer"><p>DJ depuis 2005, nous mettons plus de 20 ans d’expérience au service de vos événements.</p></div>
+      </details>
+      <details>
+        <summary>Peut-on choisir notre musique ?</summary>
+        <div class="flf-faq-answer"><p>La programmation musicale peut être préparée avec vous selon vos goûts et l’ambiance souhaitée.</p></div>
+      </details>
+      <details>
+        <summary>Proposez-vous un pack DJ + Photographe ?</summary>
+        <div class="flf-faq-answer"><p>Oui. Découvrez nos <a href="dj-photographe-mariage.html">formules DJ + Photographe</a>, avec la possibilité d’ajouter une borne à selfie ou un livre d’or audio et vidéo.</p></div>
+      </details>
+      <details>
+        <summary>Le livre d’or audio et vidéo est-il offert ?</summary>
+        <div class="flf-faq-answer"><p>Dès 2027, il est offert uniquement avec le pack DJ + Photographe + Borne à selfie. Il est également disponible dans d’autres formules, sans être offert.</p></div>
+      </details>
+      <details>
+        <summary>Comment connaître vos disponibilités ?</summary>
+        <div class="flf-faq-answer"><p>Consultez notre <a href="disponibilites.html">calendrier des disponibilités</a> et contactez-nous pour confirmer votre date.</p></div>
+      </details>
+      <details>
+        <summary>Comment réserver une prestation ?</summary>
+        <div class="flf-faq-answer"><p>Remplissez notre <a href="#devis">formulaire de demande de devis</a> en précisant votre date, votre lieu et la prestation souhaitée.</p></div>
+      </details>
+      <details>
+        <summary>Comment participer au jeu-concours voyage de noces ?</summary>
+        <div class="flf-faq-answer"><p>Réservez le pack DJ + Photographe + Borne à selfie entre le 1er janvier et le 30 juin 2027 pour un mariage en 2028, avec devis signé et acompte versé pendant cette période. Le tirage est soumis à un minimum de 10 réservations éligibles. Consultez les <a href="#jeu-concours">conditions et le règlement</a>.</p></div>
+      </details>
+    </div>
   </div>
 </section>
 
