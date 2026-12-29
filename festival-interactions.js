@@ -697,3 +697,336 @@
     init();
   }
 }());
+
+
+/* Fête La Fête Event — formulaire de devis dynamique.
+ * Les champs d'origine, la vérification des dates et l'envoi Formspree
+ * restent en place. Aucune réservation ni aucun paiement en ligne.
+ */
+(function () {
+  'use strict';
+
+  function el(tag, className, value) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  }
+
+  function normalize(value) {
+    return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  function makeInput(name, type, placeholder) {
+    const control = el('input');
+    control.name = name;
+    control.type = type;
+    if (placeholder) control.placeholder = placeholder;
+    return control;
+  }
+
+  function makeSelect(name, choices) {
+    const control = el('select');
+    control.name = name;
+    choices.forEach(([value, label]) => {
+      const option = el('option', '', label);
+      option.value = value;
+      control.append(option);
+    });
+    return control;
+  }
+
+  function createGroup(title) {
+    const fieldset = el('fieldset', 'flf-smart-group');
+    const legend = el('legend', '', title);
+    const grid = el('div', 'flf-smart-grid');
+    fieldset.append(legend, grid);
+    return { fieldset, grid };
+  }
+
+  function classify(service, pageName) {
+    const value = normalize(service);
+    const pack = value.includes('photographe');
+    const selfie = value.includes('borne a selfie');
+    const wantsGuestbook = value.includes('livre d') && value.includes('audio');
+    let event = '';
+    if (pack || value.includes('mariage')) event = 'Mariage';
+    else if (value.includes('anniversaire')) event = 'Anniversaire';
+    else if (value.includes('soiree privee')) event = 'Soirée privée / autre événement';
+    else if (selfie && pageName === 'dj-mariage-isere.html') event = 'Mariage';
+    else if (selfie && pageName === 'dj-anniversaire.html') event = 'Anniversaire';
+    return { pack, selfie, wantsGuestbook, event };
+  }
+
+  function enhance(form, number) {
+    if (form.dataset.flfSmartReady) return;
+    const message = form.querySelector('textarea[name="message"]');
+    const service = form.querySelector('[name="prestation"]');
+    const date = form.querySelector('input[name="date"], input[name="date_mariage"]');
+    if (!message || !service || !date) return;
+    form.dataset.flfSmartReady = '1';
+    form.classList.add('flf-smart-form');
+
+    const pageName = location.pathname.split('/').pop() || 'index.html';
+    const prefix = 'flf-devis-' + (number + 1) + '-';
+
+    // Maintenir les labels existants, les champs soumis et les attributs required.
+    function field(control, title, wide) {
+      let wrapper = control.closest('.form-group');
+      if (!wrapper || wrapper.parentNode !== form) {
+        wrapper = el('div');
+        if (control.parentNode) control.before(wrapper);
+      }
+      wrapper.classList.add('flf-smart-field');
+      if (wide) wrapper.classList.add('flf-smart-wide');
+
+      if (!control.id) control.id = prefix + control.name;
+      const labels = Array.from(control.labels || []);
+      const label = labels[0] || el('label');
+      label.htmlFor = control.id;
+      label.textContent = title;
+      control.removeAttribute('aria-label');
+      wrapper.append(label, control);
+      return wrapper;
+    }
+
+    if (service.tagName === 'SELECT') {
+      // La page d'accueil peut aussi recevoir les soirées privées.
+      if ((pageName === 'index.html') &&
+          !Array.from(service.options).some(option => normalize(option.value).includes('soiree privee'))) {
+        const option = el('option', '', 'DJ soirée privée / autre événement');
+        option.value = 'DJ soirée privée / autre événement';
+        service.append(option);
+      }
+
+      // Sur les pages spécialisées, la prestation principale est préselectionnée,
+      // mais reste modifiable par le visiteur.
+      const defaults = {
+        'dj-mariage-isere.html': 'dj mariage',
+        'dj-anniversaire.html': 'dj anniversaire',
+        'dj-photographe-mariage.html': 'dj + photographe mariage'
+      };
+      if (!service.value && defaults[pageName]) {
+        const match = Array.from(service.options).find(option => normalize(option.value) === defaults[pageName]);
+        if (match) service.value = match.value;
+      }
+      field(service, 'Prestation souhaitée', true);
+    }
+
+    // Champs d'événement : réutiliser lieu et nombre d'invités lorsqu'ils existent.
+    const details = createGroup('Votre événement');
+    details.fieldset.append(el('p', 'flf-smart-hint',
+      'Si certaines informations ne sont pas encore définies, vous pouvez les laisser vides.'));
+
+    const eventType = makeSelect('type_evenement', [
+      ['', 'Sélectionnez le type d’événement'],
+      ['Mariage', 'Mariage'],
+      ['Anniversaire', 'Anniversaire'],
+      ['Soirée privée / autre événement', 'Soirée privée / autre événement'],
+      ['Événement professionnel', 'Événement professionnel'],
+      ['Autre', 'Autre']
+    ]);
+    const eventTypeField = field(eventType, 'Type d’événement', true);
+    details.grid.append(eventTypeField);
+    const knownEvent = makeInput('type_evenement', 'hidden');
+    knownEvent.disabled = true;
+    details.fieldset.append(knownEvent);
+
+    const venue = form.querySelector('input[name="lieu"]') ||
+      makeInput('lieu', 'text', 'Ex. nom de la salle, commune');
+    if (!venue.placeholder) venue.placeholder = 'Ex. nom de la salle, commune';
+
+    const guests = form.querySelector('input[name="nombre_invites"]') ||
+      makeInput('nombre_invites', 'number', 'Ex. 100');
+    guests.min = '1';
+    guests.step = '1';
+    guests.inputMode = 'numeric';
+    if (!guests.placeholder) guests.placeholder = 'Ex. 100';
+
+    const start = makeInput('heure_debut', 'time');
+    const end = makeInput('heure_fin', 'time');
+
+    details.grid.append(
+      field(venue, 'Lieu de réception (ville ou salle)', true),
+      field(guests, 'Nombre approximatif d’invités', true),
+      field(start, 'Heure de début souhaitée'),
+      field(end, 'Heure de fin souhaitée')
+    );
+
+    // Options : jamais de doublons dans les données envoyées.
+    // Lorsqu'une formule comprend déjà une option, un champ masqué remplace
+    // le sélecteur désactivé et transmet la valeur correspondant à la formule.
+    const options = createGroup('Vos options');
+    const optionChoices = [
+      ['Non précisé', 'À préciser plus tard'],
+      ['Oui', 'Oui'],
+      ['Non', 'Non']
+    ];
+
+    function adjustableOption(control, label) {
+      const wrapper = field(control, label, true);
+      const note = el('p', 'flf-smart-included');
+      note.hidden = true;
+      note.setAttribute('role', 'status');
+      const included = makeInput(control.name, 'hidden');
+      included.disabled = true;
+      options.grid.append(wrapper, note);
+      options.fieldset.append(included);
+
+      return {
+        update(forcedValue, forcedText) {
+          const fixed = !!forcedValue;
+          wrapper.hidden = fixed;
+          control.disabled = fixed;
+          note.hidden = !fixed;
+          if (fixed) note.textContent = forcedText;
+          included.disabled = !fixed;
+          included.value = fixed ? forcedValue : '';
+        }
+      };
+    }
+
+    const selfie = adjustableOption(
+      makeSelect('borne_a_selfie', optionChoices),
+      'Borne à selfie (100 tirages et photos numériques)'
+    );
+
+    const originalGuestbook = form.querySelector('[name="livre_or_audio_video"]');
+    let guestbook = null;
+    if (originalGuestbook && originalGuestbook.type === 'hidden') {
+      // La page photo enregistre déjà l'option offerte avec le pack.
+      // Le message et la valeur d'origine sont conservés.
+    } else {
+      const control = originalGuestbook ||
+        makeSelect('livre_or_audio_video', optionChoices);
+      guestbook = adjustableOption(control, 'Livre d’or audio et vidéo');
+    }
+
+    const ceremony = makeSelect('sonorisation_ceremonie_vin_honneur', [
+      ['Non précisé', 'À préciser plus tard'],
+      ['Cérémonie', 'Cérémonie'],
+      ['Vin d’honneur', 'Vin d’honneur'],
+      ['Cérémonie et vin d’honneur', 'Cérémonie et vin d’honneur'],
+      ['Non', 'Non']
+    ]);
+    const ceremonyField = field(ceremony, 'Sonorisation supplémentaire souhaitée', true);
+    options.grid.append(ceremonyField);
+
+    message.placeholder = 'Précisez le déroulement, vos envies musicales ou toute demande particulière…';
+    const messageField = field(message, 'Votre projet', true);
+    messageField.before(details.fieldset, options.fieldset);
+
+    function sync() {
+      const selected = classify(service.value, pageName);
+      const hasService = !!service.value;
+
+      eventTypeField.hidden = !!selected.event;
+      eventType.disabled = !!selected.event;
+      knownEvent.disabled = !selected.event;
+      knownEvent.value = selected.event;
+
+      options.fieldset.hidden = !hasService;
+      options.fieldset.disabled = !hasService;
+
+      selfie.update(
+        selected.selfie ? 'Oui — déjà comprise dans la formule sélectionnée' : '',
+        'Borne à selfie : comprise dans la formule sélectionnée.'
+      );
+
+      if (guestbook) {
+        guestbook.update(
+          selected.pack ? 'Inclus et offert' : selected.wantsGuestbook ? 'Oui — demandé avec la prestation' : '',
+          selected.pack
+            ? 'Livre d’or audio et vidéo : inclus et offert avec le pack DJ + Photographe.'
+            : 'Livre d’or audio et vidéo : demandé avec la prestation sélectionnée.'
+        );
+      }
+
+      const wedding = hasService && (selected.event || eventType.value) === 'Mariage';
+      ceremonyField.hidden = !wedding;
+      ceremony.disabled = !wedding;
+    }
+
+    service.addEventListener('change', sync);
+    eventType.addEventListener('change', sync);
+    form.addEventListener('reset', () => window.setTimeout(sync, 0));
+    window.addEventListener('pageshow', sync);
+    sync();
+  }
+
+  function init() {
+    if (!document.body || document.getElementById('flf-smart-form-style')) return;
+    const forms = document.querySelectorAll('form[action*="formspree.io/f/xoeagnag"]');
+    if (!forms.length) return;
+
+    const style = el('style');
+    style.id = 'flf-smart-form-style';
+    style.textContent = `
+      body.flf-festival .flf-smart-form [hidden] { display: none !important; }
+      body.flf-festival .flf-smart-form .flf-smart-group {
+        box-sizing: border-box;
+        width: 100%; min-width: 0;
+        margin: 0 0 18px; padding: 14px;
+        border: 1px solid var(--flf-gold-line, rgba(212,183,125,.34));
+        border-radius: 12px;
+        background: var(--flf-card-dark, #171615);
+        color: var(--flf-ivory, #f5f0e6);
+        text-align: left;
+      }
+      body.flf-festival .flf-smart-form .flf-smart-group legend {
+        padding: 0 8px; margin: 0; font-size: 1.05rem;
+        font-weight: 700; color: var(--flf-champagne-light, #ecd8b0);
+      }
+      body.flf-festival .flf-smart-form .flf-smart-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+        gap: 12px;
+      }
+      body.flf-festival .flf-smart-form .flf-smart-field {
+        display: flex; flex-direction: column; gap: 6px;
+        min-width: 0; text-align: left; margin: 0 0 14px;
+      }
+      body.flf-festival .flf-smart-form .flf-smart-grid .flf-smart-field {
+        margin: 0;
+      }
+      body.flf-festival .flf-smart-form .flf-smart-wide,
+      body.flf-festival .flf-smart-form .flf-smart-included {
+        grid-column: 1 / -1;
+      }
+      body.flf-festival .flf-smart-form .flf-smart-field label {
+        display: block; margin: 0; font-size: .9rem;
+        line-height: 1.4; font-weight: 600;
+        color: var(--flf-ivory, #f5f0e6);
+      }
+      body.flf-festival .flf-smart-form .flf-smart-field :is(input:not([type="hidden"]), select, textarea) {
+        box-sizing: border-box; display: block; width: 100%;
+        min-width: 0; max-width: 100%; margin: 0;
+        font-size: max(16px, 1rem);
+      }
+      body.flf-festival .flf-smart-form input[type="time"] { color-scheme: dark; }
+      body.flf-festival .flf-smart-form .flf-smart-hint {
+        font-size: .84rem; line-height: 1.45; margin: 12px 0 0;
+        color: var(--flf-warm-muted, #c9c3b9);
+      }
+      body.flf-festival .flf-smart-form .flf-smart-included {
+        box-sizing: border-box; margin: 0; padding: 10px 12px;
+        font-size: .9rem; line-height: 1.45;
+        border: 1px solid var(--flf-champagne, #d4b77d);
+        border-radius: 8px; color: var(--flf-champagne-light, #ecd8b0);
+        background: #282219;
+      }
+      @media (max-width: 480px) {
+        body.flf-festival .flf-smart-form .flf-smart-group { padding: 12px; }
+        body.flf-festival .flf-smart-form .flf-smart-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+    `;
+    document.head.append(style);
+    forms.forEach(enhance);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+}());
