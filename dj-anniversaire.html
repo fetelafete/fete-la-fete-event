@@ -6,7 +6,7 @@
 
   <title>DJ anniversaire en Isère (38) | Fête La Fête Event</title>
 
-  <meta name="description" content="DJ anniversaire en Isère (38) : animation musicale, sonorisation, éclairage, borne à selfie et livre d’or audio et vidéo en option. Demandez votre devis.">
+  <meta name="description" content="DJ anniversaire en Isère (38), Grenoble, Bourgoin-Jallieu, Voiron et Vienne. Animation musicale, éclairage, borne à selfie et livre d’or en option.">
 
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://fetelafete-event.fr/dj-anniversaire.html">
@@ -16,14 +16,14 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Fête La Fête Event">
   <meta property="og:title" content="DJ anniversaire en Isère (38) | Fête La Fête Event">
-  <meta property="og:description" content="DJ anniversaire en Isère : sonorisation, éclairage et livre d’or audio et vidéo en option.">
+  <meta property="og:description" content="DJ anniversaire et soirée privée en Isère : musique, sonorisation, éclairage, borne à selfie et livre d’or audio et vidéo en complément.">
   <meta property="og:url" content="https://fetelafete-event.fr/dj-anniversaire.html">
   <meta property="og:image" content="https://fetelafete-event.fr/logo-fete-la-fete-event.png">
   <meta property="og:image:alt" content="Fête La Fête Event - DJ anniversaire en Isère">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="DJ anniversaire en Isère (38) | Fête La Fête Event">
-  <meta name="twitter:description" content="DJ anniversaire en Isère : sonorisation, éclairage et livre d’or audio et vidéo en option.">
+  <meta name="twitter:description" content="DJ anniversaire et soirée privée en Isère : musique, sonorisation, éclairage, borne à selfie et livre d’or audio et vidéo en complément.">
 
   <link rel="stylesheet" href="styles.css">
 
@@ -1279,6 +1279,7 @@ body.flf-festival .festival-calendar-intro .page-lyre-stage {margin-inline:auto;
         <a href="#anniversaire">Votre anniversaire</a>
         <a href="#livre-or">Livre d’or</a>
         <a href="#zones">Zones</a>
+        <a href="/disponibilites.html">Disponibilités</a>
         <a href="#devis" class="cta">Demander un devis</a>
       
       
@@ -1434,6 +1435,8 @@ body.flf-festival .festival-calendar-intro .page-lyre-stage {margin-inline:auto;
           Demander un devis
         </a>
 
+        <a href="/disponibilites.html" class="cta">Consulter nos disponibilités</a>
+
         <p class="guestbook-teaser"><a href="#livre-or">Nouveauté 2027 : livre d’or audio et vidéo en option</a></p>
         <div class="hero-photo">
           <img
@@ -1456,7 +1459,7 @@ body.flf-festival .festival-calendar-intro .page-lyre-stage {margin-inline:auto;
           <figure><img src="livre-or-audio-video-utilisation.webp" alt="Utilisation du téléphone livre d’or pour enregistrer un message souvenir" width="800" height="800" loading="lazy" decoding="async"><figcaption>Des messages inoubliables de vos proches</figcaption></figure>
         </div>
         <p><strong>Disponible en option avec nos prestations DJ anniversaire et soirées privées.</strong></p>
-        <p>Vous préparez un mariage ? Le livre d’or audio et vidéo est offert avec notre <a href="/dj-photographe-mariage.html" style="color:var(--gold-light);text-decoration:underline;">pack DJ + Photographe mariage</a>.</p>
+        <p>Vous préparez un mariage ? Le livre d’or audio et vidéo est offert avec notre <a href="/dj-photographe-mariage.html" style="color:var(--gold-light);text-decoration:underline;">pack DJ + Photographe + Borne à selfie</a> uniquement.</p>
         <a class="cta" href="#devis">Demander un devis avec livre d’or</a>
       </div>
     </section>
@@ -1893,7 +1896,7 @@ body.flf-festival .festival-calendar-intro .page-lyre-stage {margin-inline:auto;
 
         <p>
           Nous intervenons notamment autour de Bourgoin-Jallieu,
-          Grenoble, Voiron et Vienne, ainsi que dans plusieurs
+          Grenoble, Voiron, Vienne et le Nord-Isère, ainsi que dans plusieurs
           secteurs de l'Auvergne-Rhône-Alpes.
         </p>
 
@@ -2077,30 +2080,31 @@ body.flf-festival .festival-calendar-intro .page-lyre-stage {margin-inline:auto;
                 name="date"
                 placeholder="Date de l'événement">
 
-              <select name="prestation">
+              <select name="type_evenement" aria-label="Type d’événement" required>
+                <option value="">Type d’événement</option>
+                <option value="Anniversaire">Anniversaire</option>
+                <option value="Soirée privée">Soirée privée</option>
+              </select>
+
+              <select name="prestation" aria-label="Prestation souhaitée" required>
 
                 <option value="">
                   Prestation souhaitée
                 </option>
 
-                <option value="DJ anniversaire">
-                  DJ anniversaire
-                </option>
+                <option value="DJ">DJ</option>
 
                 <option value="DJ + Borne à selfie">
                   DJ + Borne à selfie
                 </option>
 
+                <option value="DJ + Livre d’or audio et vidéo">DJ + Livre d’or audio et vidéo</option>
+                <option value="DJ + Borne à selfie + Livre d’or audio et vidéo">DJ + Borne à selfie + Livre d’or audio et vidéo</option>
+
                 <option value="Autre demande">
                   Autre demande
                 </option>
 
-              </select>
-              <label for="livre-or-option">Livre d’or audio et vidéo (option)</label>
-              <select id="livre-or-option" name="livre_or_audio_video">
-                <option value="">Souhaitez-vous cette option ?</option>
-                <option value="Oui">Oui</option>
-                <option value="Non">Non</option>
               </select>
 
               <textarea
