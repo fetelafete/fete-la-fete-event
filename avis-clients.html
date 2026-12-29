@@ -10,27 +10,726 @@
 <meta property="og:description" content="Partagez votre expérience après votre événement.">
 <meta property="og:url" content="https://fetelafete-event.fr/avis-clients.html">
 <meta property="og:image" content="https://fetelafete-event.fr/logo-fete-la-fete-event.png">
-<meta name="theme-color" content="#302136">
-<link rel="stylesheet" href="avis-clients.css">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@1,400;1,500&amp;display=swap">
+<style id="page-lyre-styles">
+  /* Mise en scène du logo : mêmes lyres que sur la page d'accueil */
+  .page-lyre-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px) minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    max-width: 860px;
+    min-width: 0;
+    margin: 0 auto 28px;
+    padding: 18px 0 25px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .page-lyre-stage > .hero-logo {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    position: relative;
+    z-index: 1;
+    width: 300px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    object-fit: contain;
+    margin: 0 !important;
+    animation: page-lyre-halo 12s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(212,175,55,.5));
+  }
+
+  @keyframes page-lyre-halo {
+    0%, 100% { filter: drop-shadow(0 0 22px rgba(212,175,55,.60)); }
+    33% { filter: drop-shadow(0 0 28px rgba(70,120,255,.70)); }
+    66% { filter: drop-shadow(0 0 28px rgba(180,70,255,.65)); }
+  }
+
+    .page-lyre-stage .hero-lyre {
+      grid-row: 1;
+      align-self: end;
+      justify-self: center;
+      position: relative;
+      width: 95px;
+      height: 85px;
+      z-index: 3;
+      pointer-events: none;
+      --beam-angle-start: -24deg;
+      --beam-angle-end: -10deg;
+      --beam-length: clamp(190px, 32vw, 450px);
+      --beam-height: 132px;
+      --beam-color: 255, 202, 92;
+      --lens-color: #ffe4a0;
+      --sweep-duration: 7s;
+    }
+
+    .page-lyre-stage .hero-lyre-left {
+      grid-column: 1;
+    }
+
+    .page-lyre-stage .hero-lyre-right {
+      grid-column: 3;
+      transform: scaleX(-1);
+      --beam-color: 110, 125, 255;
+      --lens-color: #b7bfff;
+      --sweep-duration: 9s;
+      --beam-angle-start: -12deg;
+      --beam-angle-end: -30deg;
+    }
+
+    /* Le cône lumineux part de la lentille, vers le centre. */
+    .page-lyre-stage .hero-lyre::before {
+      content: "";
+      position: absolute;
+      left: 71%;
+      top: 31%;
+      width: var(--beam-length);
+      height: var(--beam-height);
+      transform: translateY(-50%) rotate(var(--beam-angle-start));
+      transform-origin: 0 50%;
+      clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%);
+      background: linear-gradient(
+        90deg,
+        rgba(var(--beam-color), .88) 0%,
+        rgba(var(--beam-color), .26) 22%,
+        rgba(var(--beam-color), .27) 58%,
+        rgba(var(--beam-color), .04) 100%
+      );
+      filter: blur(1.5px);
+      animation: hero-lyre-beam var(--sweep-duration) ease-in-out infinite alternate;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: .8;
+    }
+
+    .page-lyre-stage .hero-lyre svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: relative;
+      overflow: visible;
+      z-index: 1;
+      filter: drop-shadow(0 5px 8px rgba(0,0,0,.8));
+    }
+
+    .page-lyre-stage .hero-lyre .lyre-head {
+      transform-box: view-box;
+      transform-origin: 48px 35px;
+      transform: rotate(var(--beam-angle-start));
+      animation: hero-lyre-head var(--sweep-duration) ease-in-out infinite alternate;
+    }
+
+    .page-lyre-stage .hero-lyre .lyre-lens {
+      fill: var(--lens-color);
+      filter: drop-shadow(0 0 5px var(--lens-color));
+    }
+
+    .page-lyre-stage .hero-lyre-right::before {
+      animation-name: hero-lyre-beam, hero-lyre-color;
+      animation-duration: var(--sweep-duration), 13s;
+      animation-timing-function: ease-in-out, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+      animation-direction: alternate, alternate;
+    }
+
+    @keyframes hero-lyre-beam {
+      from { transform: translateY(-50%) rotate(var(--beam-angle-start)); }
+      to { transform: translateY(-50%) rotate(var(--beam-angle-end)); }
+    }
+
+    @keyframes hero-lyre-head {
+      from { transform: rotate(var(--beam-angle-start)); }
+      to { transform: rotate(var(--beam-angle-end)); }
+    }
+
+    @keyframes hero-lyre-color {
+      from { filter: blur(1.5px) hue-rotate(0deg); }
+      to { filter: blur(1.5px) hue-rotate(50deg); }
+    }
+
+
+  @media (max-width: 760px) {
+    .page-lyre-stage {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 220px) minmax(0, 1fr);
+      margin-bottom: 20px;
+      padding: 15px 0 20px;
+    }
+
+    .page-lyre-stage > .hero-logo {
+      width: 220px !important;
+    }
+
+    .page-lyre-stage .hero-lyre {
+      width: clamp(38px, 13vw, 62px);
+      height: auto;
+      aspect-ratio: 100 / 90;
+      margin-bottom: 5px;
+      --beam-length: clamp(105px, 33vw, 245px);
+      --beam-height: 75px;
+      --beam-angle-start: -42deg;
+      --beam-angle-end: -23deg;
+    }
+
+    .page-lyre-stage .hero-lyre-left {
+      justify-self: start;
+    }
+
+    .page-lyre-stage .hero-lyre-right {
+      justify-self: end;
+      --beam-angle-start: -25deg;
+      --beam-angle-end: -43deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-lyre-stage > .hero-logo,
+    .page-lyre-stage .hero-lyre::before,
+    .page-lyre-stage .hero-lyre .lyre-head {
+      animation: none !important;
+    }
+  }
+</style>
+<style id="flf-festival-design">
+/* Architecture lumineuse, placée derrière le texte et les vrais logos. */
+.flf-festival-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background:
+    radial-gradient(1.5px 1.5px at 15% 11%,#fce5a0 60%,transparent 100%),
+    radial-gradient(1px 1px at 33% 21%,#b4d7ff 60%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 75% 17%,#fff5cd 60%,transparent 100%),
+    radial-gradient(1px 1px at 86% 34%,#bcb3ff 60%,transparent 100%),
+    radial-gradient(ellipse at 50% 100%,rgba(212,175,55,.12),transparent 44%);
+}
+.flf-festival-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle,#fff6cf 1px,transparent 1.8px),
+    radial-gradient(circle,#b8caff 1px,transparent 1.8px);
+  background-size: 173px 129px, 239px 183px;
+  background-position: 13px 15px, 83px 60px;
+  opacity: .32;
+  mask-image: linear-gradient(#000 0%,#000 55%,transparent 95%);
+}
+.flf-festival-scene::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%; height: 24%;
+  background: linear-gradient(0deg,#0b1129 0%,transparent 100%);
+}
+.flf-festival-wing {
+  position: absolute;
+  top: 5%;
+  width: min(29vw,320px);
+  height: 64%;
+  border: 1px solid rgba(222,181,103,.55);
+  border-radius: 50% 50% 0 0 / 29% 29% 0 0;
+  background:
+    radial-gradient(ellipse at 50% 6%,rgba(246,207,118,.13),transparent 52%),
+    repeating-linear-gradient(90deg,transparent 0 24%,rgba(211,174,94,.10) 24.5% 25%,transparent 25.5% 49%);
+  box-shadow: inset 0 0 25px rgba(212,175,55,.09), 0 0 24px rgba(212,175,55,.10);
+  mask-image: linear-gradient(#000 0%,#000 58%,transparent 100%);
+  opacity: .6;
+}
+.flf-festival-wing.left { left: max(-28px,calc(50% - 680px)); }
+.flf-festival-wing.right { right: max(-28px,calc(50% - 680px)); }
+.flf-festival-wing::before,
+.flf-festival-wing::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(222,181,103,.65);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  top: 9%; bottom: -5%; left: 11%; right: 11%;
+}
+.flf-festival-wing::after {
+  top: 17%; left: 22%; right: 22%;
+  border-color: rgba(148,185,255,.48);
+  box-shadow: inset 0 0 20px rgba(87,167,245,.13);
+}
+/* Portail lumineux concentrique autour du logo d'origine. */
+.flf-festival-portal {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: clamp(270px,32vw,360px);
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle,rgba(231,188,102,.13),rgba(94,117,220,.09) 46%,transparent 69%);
+}
+.flf-festival-portal::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: 1px solid rgba(245,207,120,.72);
+  outline: 1px solid rgba(168,195,255,.22);
+  outline-offset: 9px;
+  box-shadow: inset 0 0 28px rgba(217,180,99,.17), 0 0 24px rgba(223,180,99,.22);
+}
+.flf-festival-portal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 6deg,
+    rgba(255,224,151,.9) 0deg 1deg,transparent 1deg 15deg);
+  mask-image: radial-gradient(circle,transparent 61%,#000 62% 65%,transparent 66%);
+  opacity: .7;
+  animation: flf-festival-orbit 20s linear infinite;
+}
+.flf-portal-rim {
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  border: 2px solid rgba(238,200,112,.54);
+  box-shadow: 0 0 17px rgba(235,194,106,.18);
+}
+.flf-portal-jewel {
+  position: absolute;
+  width: 12px; height: 12px;
+  background: #ffe2a0;
+  border: 1px solid #fff9db;
+  transform: translate(-50%,-50%) rotate(45deg);
+  box-shadow: 0 0 13px rgba(255,209,111,.8);
+  z-index: 1;
+  animation: flf-festival-jewel 8s ease-in-out infinite alternate;
+}
+.flf-portal-jewel.n { top: 7%; left: 50%; }
+.flf-portal-jewel.s { top: 93%; left: 50%; animation-delay: -2s; }
+.flf-portal-jewel.e { top: 50%; left: 93%; animation-delay: -4s; }
+.flf-portal-jewel.w { top: 50%; left: 7%; animation-delay: -6s; }
+@keyframes flf-festival-orbit { to { transform: rotate(360deg); } }
+@keyframes flf-festival-jewel { from { opacity:.58; } to { opacity:.95; } }
+/* Étoiles flottantes, lentes et non stroboscopiques. */
+.flf-festival-spark {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: var(--s); height: var(--s);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+  opacity: .38;
+  animation: flf-festival-float var(--d) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes flf-festival-float {
+  0% { opacity: .24; transform: translate3d(0,0,0); }
+  100% { opacity: .85; transform: translate3d(4px,-20px,0); }
+}
+@keyframes flf-festival-halo {
+  0%,100% { filter: drop-shadow(0 0 17px rgba(239,197,105,.55)); }
+  40% { filter: drop-shadow(0 0 25px rgba(140,184,255,.62)); }
+  70% { filter: drop-shadow(0 0 23px rgba(174,132,255,.55)); }
+}
+/* JEUX DE LUMIERE DJ GRAND FORMAT */
+
+/* FAISCEAUX DORES ET BLEUS */
+
+body.flf-festival .site-header nav::before {
+  content: "";
+  position: absolute;
+  top: -25px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 350px);
+  pointer-events: none;
+  z-index: -1;
+
+  background:
+    conic-gradient(
+      from 150deg at 12% 0%,
+      transparent 0deg,
+      rgba(255,215,0,0.50) 12deg,
+      rgba(255,230,150,0.75) 20deg,
+      transparent 32deg
+    ),
+    conic-gradient(
+      from 155deg at 40% 0%,
+      transparent 0deg,
+      rgba(50,100,255,0.45) 10deg,
+      rgba(100,160,255,0.70) 20deg,
+      transparent 32deg
+    );
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 35%,
+    transparent 100%
+  );
+
+  filter: blur(3px);
+  transform-origin: center top;
+  animation: dj-lumieres-gauche 7s ease-in-out infinite alternate;
+}
+
+/* FAISCEAUX VIOLETS ET BLANC CHAUD */
+
+body.flf-festival .site-header nav::after {
+  content: "";
+  position: absolute;
+  top: -25px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 350px);
+  pointer-events: none;
+  z-index: -1;
+
+  background:
+    conic-gradient(
+      from 165deg at 65% 0%,
+      transparent 0deg,
+      rgba(170,0,255,0.50) 12deg,
+      rgba(220,100,255,0.70) 20deg,
+      transparent 32deg
+    ),
+    conic-gradient(
+      from 170deg at 90% 0%,
+      transparent 0deg,
+      rgba(255,215,0,0.50) 12deg,
+      rgba(255,245,210,0.75) 20deg,
+      transparent 32deg
+    );
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 35%,
+    transparent 100%
+  );
+
+  filter: blur(3px);
+  transform-origin: center top;
+  animation: dj-lumieres-droite 9s ease-in-out infinite alternate;
+}
+
+/* MOUVEMENT DES FAISCEAUX */
+
+@keyframes dj-lumieres-gauche {
+  0% {
+    transform: skewX(-25deg);
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: skewX(25deg);
+    opacity: 0.70;
+  }
+}
+
+@keyframes dj-lumieres-droite {
+  0% {
+    transform: skewX(25deg);
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: skewX(-25deg);
+    opacity: 0.55;
+  }
+}
+
+
+/* FÊTE LA FÊTE EVENT – même scène féerique que l'accueil. */
+html { overflow-x: clip; }
+body.flf-festival {
+  --bg: #0b1129; --bg-alt: #121b36; --card: #192440;
+  --black: #0b1129; --dark: #121b36; --dark2: #192440;
+  --muted: #d0d5e4; --border: rgba(215,183,105,.32);
+  background: #0b1129 !important; color: #f5f2eb;
+  overflow-x: clip; max-width: 100%;
+}
+body.flf-festival::before, body.flf-festival::after,
+body.flf-festival header::before, body.flf-festival header::after,
+body.flf-festival footer::before {
+  display: none !important; content: none !important;
+}
+body.flf-festival .site-header {
+  position: relative; top: auto; z-index: 10;
+  background: linear-gradient(180deg,#080d20,#0b1129) !important;
+  background-image: linear-gradient(180deg,#080d20,#0b1129) !important;
+  border: none !important; box-shadow: none !important;
+  overflow: visible; isolation: isolate; backdrop-filter: none;
+  padding: 0;
+}
+body.flf-festival .site-header .header-inner {
+  width: min(1120px,calc(100% - 40px)); min-height: 100px;
+  max-width: 100%; margin: 0 auto; padding: 25px 0;
+  display: flex; justify-content: center; align-items: center;
+  position: relative; z-index: 2; border: 0; box-shadow: none;
+}
+body.flf-festival .site-header nav {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap:10px; position:relative; isolation:isolate; width:100%; min-width:0;
+}
+body.flf-festival .site-header nav a:not(.social-logo-link) {
+  position:relative; z-index:2; display:inline-flex; align-items:center; justify-content:center;
+  font-family: "Raleway","Segoe UI",Arial,sans-serif; font-size:20px; font-style:italic;
+  font-weight:400; letter-spacing:.35px; line-height:1.5;
+  padding:10px 16px; border:1px solid #ba9b57 !important; border-radius:6px;
+  color:#f8e7b6 !important; text-align:center; text-decoration:none;
+  background:linear-gradient(145deg,rgba(32,38,72,.94),rgba(8,14,32,.94)) !important;
+  box-shadow:0 0 12px rgba(212,175,55,.24); animation:flf-nav-glow 8s ease-in-out infinite;
+  max-width:100%;
+}
+body.flf-festival .site-header nav a:not(.social-logo-link):hover {
+  color:#101426 !important; background:#f4d791 !important;
+}
+body.flf-festival .site-header nav a:is(.cta,.quote-button,.festival-quote):not(.social-logo-link) {
+  background:linear-gradient(135deg,#f5df9e,#d4af37) !important;
+  color:#11182a !important;
+}
+body.flf-festival .site-header nav a.social-logo-link {
+  display:inline-flex !important; position:relative; z-index:2;
+  width:42px; height:42px; min-width:42px; padding:8px;
+  align-items:center; justify-content:center; border-radius:50%;
+  border:1px solid #ba9b57; background:#192440;
+  flex-shrink:0;
+}
+body.flf-festival .site-header nav a.social-logo-link svg {
+  display:block !important; width:24px; height:24px; flex-shrink:0;
+}
+body.flf-festival .site-header nav a:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+@keyframes flf-nav-glow {
+  0%,100% {box-shadow:0 0 8px rgba(212,175,55,.25);}
+  33% {box-shadow:0 0 15px rgba(70,120,255,.5);}
+  66% {box-shadow:0 0 15px rgba(180,70,255,.45);}
+}
+body.flf-festival .hero {
+  isolation:isolate; position:relative; overflow:hidden;
+  padding-top:34px;
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(213,169,94,.20),transparent 30%),
+    radial-gradient(ellipse at 17% 48%,rgba(46,102,181,.27),transparent 37%),
+    radial-gradient(ellipse at 85% 43%,rgba(128,70,181,.30),transparent 36%),
+    linear-gradient(180deg,#0b1129 0%,#181630 52%,#0b1129 100%) !important;
+  background-image:
+    radial-gradient(ellipse at 50% 30%,rgba(213,169,94,.20),transparent 30%),
+    radial-gradient(ellipse at 17% 48%,rgba(46,102,181,.27),transparent 37%),
+    radial-gradient(ellipse at 85% 43%,rgba(128,70,181,.30),transparent 36%),
+    linear-gradient(180deg,#0b1129 0%,#181630 52%,#0b1129 100%) !important;
+  border:0 !important; box-shadow:none !important;
+}
+body.flf-festival .hero > :not(.flf-festival-scene) { position:relative; z-index:2; }
+body.flf-festival .hero h1 { text-shadow:0 3px 20px #080b19,0 0 24px rgba(116,166,255,.16); }
+body.flf-festival .hero .hero-text { color:#e0e4ef; }
+body.flf-festival .page-lyre-stage {
+  min-height: 368px; padding:34px 0; margin-bottom:22px;
+}
+body.flf-festival .page-lyre-stage > .hero-logo {
+  z-index:2; animation:flf-festival-halo 12s ease-in-out infinite;
+}
+body.flf-festival .page-lyre-stage .hero-lyre-right {
+  --beam-color: 173,116,255; --lens-color:#e4caff;
+}
+body.flf-festival .page-lyre-stage .flf-festival-portal {
+  width: min(360px,100%); top:50%; left:50%;
+}
+body.flf-festival .section-alt {background:#121b36;}
+body.flf-festival :is(.site-footer,footer) {background:#080e21; box-shadow:none; border-color:rgba(215,183,105,.24);}
+body.flf-festival :is(input,textarea,select) { background:#111b33; color:#fff; }
+body.flf-festival .festival-calendar-intro {padding: 25px 0 15px; text-align:center;}
+body.flf-festival .festival-calendar-intro .page-lyre-stage {margin-inline:auto;}
+@media (max-width:850px), (hover:none) and (pointer:coarse) {
+  html, body.flf-festival {width:100%; max-width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
+  body.flf-festival .site-header {max-width:100%; clip-path:inset(0 0 -350px 0);}
+  body.flf-festival .site-header nav::before, body.flf-festival .site-header nav::after {
+    left:0; width:100%; transform:none !important; animation:flf-mobile-light 10s ease-in-out infinite alternate;
+  }
+  body.flf-festival .site-header nav::after {animation-delay:-5s;}
+}
+@keyframes flf-mobile-light {from{opacity:.48;} to{opacity:.9;}}
+@media(max-width:760px) {
+  body.flf-festival .site-header .header-inner {width:calc(100% - 24px); padding:16px 0;}
+  body.flf-festival .site-header nav {gap:8px;}
+  body.flf-festival .site-header nav a:not(.social-logo-link) {font-size:16px; padding:8px 11px;}
+  body.flf-festival .hero {padding-top:20px; min-height:0;}
+  body.flf-festival .page-lyre-stage {
+    grid-template-columns:minmax(0,1fr) minmax(0,min(58%,220px)) minmax(0,1fr);
+    min-height:0; padding:28px 0; margin-bottom:16px;
+  }
+  body.flf-festival .page-lyre-stage .flf-festival-portal {width:min(270px,75%);top:50%;}
+  .flf-festival-wing {opacity:.25;width:34vw;height:50%;}
+  .flf-festival-spark:nth-of-type(n+12) {display:none;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto !important;}
+  body.flf-festival .site-header nav::before, body.flf-festival .site-header nav::after,
+  body.flf-festival .site-header nav a, body.flf-festival .flf-festival-spark,
+  body.flf-festival .flf-portal-jewel, body.flf-festival .flf-festival-portal::after,
+  body.flf-festival .page-lyre-stage > .hero-logo,
+  body.flf-festival .page-lyre-stage .hero-lyre::before,
+  body.flf-festival .page-lyre-stage .hero-lyre .lyre-head {
+    animation:none !important;
+  }
+}
+
+</style>
+<link rel="stylesheet" href="festival-animations.css">
+<link rel="stylesheet" href="avis-clients.css?v=20261229-3">
 <script src="avis-clients.js?v=20261229-2" defer></script>
 </head>
-<body class="flf-avis-page">
-<header>
-  <div class="avis-wrap">
-    <nav aria-label="Navigation principale">
+<body class="flf-festival festival-inner-page flf-avis-page">
+<header class="site-header"><div class="header-inner">
+<nav aria-label="Navigation principale">
       <a href="/">Accueil</a>
       <a href="/dj-mariage-isere.html">DJ mariage</a>
       <a href="/dj-photographe-mariage.html">DJ + Photographe</a>
       <a href="/dj-anniversaire.html">DJ anniversaire</a>
       <a href="/disponibilites.html">Disponibilités</a>
-      <a href="/#devis">Demander un devis</a>
+      <a href="/avis-clients.html" aria-current="page">Avis clients</a>
+      <a class="festival-quote" href="/#devis">Demander un devis</a>
     </nav>
-    <a href="/"><img src="logo-fete-la-fete-event.png" alt="Fête La Fête Event" width="150" height="150"></a>
-    <h1>Votre avis compte pour nous</h1>
+</div></header>
+<div class="hero festival-avis-intro">
+<div class="flf-festival-scene" aria-hidden="true">
+    <div class="flf-festival-wing left"></div>
+    <div class="flf-festival-wing right"></div>
+    <span class="flf-festival-spark" style="--x:9%;--y:14%;--s:4px;--c:#f6d891;--d:7s;--delay:-0s"></span>
+    <span class="flf-festival-spark" style="--x:46%;--y:43%;--s:2px;--c:#d0dcff;--d:8s;--delay:-1s"></span>
+    <span class="flf-festival-spark" style="--x:83%;--y:72%;--s:2px;--c:#a9cfff;--d:9s;--delay:-2s"></span>
+    <span class="flf-festival-spark" style="--x:24%;--y:18%;--s:3px;--c:#e7c4ff;--d:10s;--delay:-3s"></span>
+    <span class="flf-festival-spark" style="--x:61%;--y:47%;--s:4px;--c:#f6d891;--d:11s;--delay:-4s"></span>
+    <span class="flf-festival-spark" style="--x:2%;--y:76%;--s:2px;--c:#d0dcff;--d:12s;--delay:-5s"></span>
+    <span class="flf-festival-spark" style="--x:39%;--y:22%;--s:3px;--c:#a9cfff;--d:7s;--delay:-6s"></span>
+    <span class="flf-festival-spark" style="--x:76%;--y:51%;--s:2px;--c:#e7c4ff;--d:8s;--delay:-0s"></span>
+    <span class="flf-festival-spark" style="--x:17%;--y:80%;--s:4px;--c:#f6d891;--d:9s;--delay:-1s"></span>
+    <span class="flf-festival-spark" style="--x:54%;--y:26%;--s:3px;--c:#d0dcff;--d:10s;--delay:-2s"></span>
+    <span class="flf-festival-spark" style="--x:91%;--y:55%;--s:2px;--c:#a9cfff;--d:11s;--delay:-3s"></span>
+    <span class="flf-festival-spark" style="--x:32%;--y:84%;--s:2px;--c:#e7c4ff;--d:12s;--delay:-4s"></span>
+    <span class="flf-festival-spark" style="--x:69%;--y:30%;--s:4px;--c:#f6d891;--d:7s;--delay:-5s"></span>
+    <span class="flf-festival-spark" style="--x:10%;--y:59%;--s:2px;--c:#d0dcff;--d:8s;--delay:-6s"></span>
+    <span class="flf-festival-spark" style="--x:47%;--y:5%;--s:2px;--c:#a9cfff;--d:9s;--delay:-0s"></span>
+    <span class="flf-festival-spark" style="--x:84%;--y:34%;--s:3px;--c:#e7c4ff;--d:10s;--delay:-1s"></span>
+    <span class="flf-festival-spark" style="--x:25%;--y:63%;--s:4px;--c:#f6d891;--d:11s;--delay:-2s"></span>
+    <span class="flf-festival-spark" style="--x:62%;--y:9%;--s:2px;--c:#d0dcff;--d:12s;--delay:-3s"></span>
+    <span class="flf-festival-spark" style="--x:3%;--y:38%;--s:3px;--c:#a9cfff;--d:7s;--delay:-4s"></span>
+    <span class="flf-festival-spark" style="--x:40%;--y:67%;--s:2px;--c:#e7c4ff;--d:8s;--delay:-5s"></span>
+    <span class="flf-festival-spark" style="--x:77%;--y:13%;--s:4px;--c:#f6d891;--d:9s;--delay:-6s"></span>
+    <span class="flf-festival-spark" style="--x:18%;--y:42%;--s:3px;--c:#d0dcff;--d:10s;--delay:-0s"></span>
+    <span class="flf-festival-spark" style="--x:55%;--y:71%;--s:2px;--c:#a9cfff;--d:11s;--delay:-1s"></span>
+    <span class="flf-festival-spark" style="--x:92%;--y:17%;--s:2px;--c:#e7c4ff;--d:12s;--delay:-2s"></span>
+    <span class="flf-festival-spark" style="--x:33%;--y:46%;--s:4px;--c:#f6d891;--d:7s;--delay:-3s"></span>
+    <span class="flf-festival-spark" style="--x:70%;--y:75%;--s:2px;--c:#d0dcff;--d:8s;--delay:-4s"></span>
+  </div>
+
+<div class="page-lyre-stage">
+<div class="flf-festival-portal" aria-hidden="true">
+        <span class="flf-portal-rim"></span>
+        <span class="flf-portal-jewel n"></span><span class="flf-portal-jewel e"></span>
+        <span class="flf-portal-jewel s"></span><span class="flf-portal-jewel w"></span>
+      </div>
+    <div class="flf-lyre-pair flf-lyre-pair-left" aria-hidden="true">
+        <div class="hero-lyre hero-lyre-left" aria-hidden="true">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <!-- Socle et étrier de la lyre -->
+          <rect x="14" y="71" width="72" height="14" rx="4" fill="#141414" stroke="#ad9249" stroke-width="1.5"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#9d8550" stroke-width="13" stroke-linecap="round"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#232323" stroke-width="10" stroke-linecap="round"/>
+          <rect x="39" y="77" width="22" height="3" rx="1" fill="#a88b40"/>
+          <!-- Tête motorisée pivotante -->
+          <g class="lyre-head">
+            <rect x="24" y="18" width="50" height="34" rx="12" fill="#171717" stroke="#c1a55d" stroke-width="1.5"/>
+            <path d="M28 25H48M28 30H43M28 35H39" stroke="#535353" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="68" y="21" width="9" height="28" rx="4" fill="#333" stroke="#bfa05a" />
+            <ellipse class="lyre-lens" cx="77" cy="35" rx="4" ry="12"/>
+            <circle cx="48" cy="35" r="5" fill="#202020" stroke="#777" stroke-width="1.5"/>
+          </g>
+          <rect x="19" y="85" width="13" height="3" rx="1" fill="#595959"/>
+          <rect x="68" y="85" width="13" height="3" rx="1" fill="#595959"/>
+        </svg>
+      </div>
+        <div class="hero-lyre hero-lyre-left flf-lyre-second" aria-hidden="true">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <!-- Socle et étrier de la lyre -->
+          <rect x="14" y="71" width="72" height="14" rx="4" fill="#141414" stroke="#ad9249" stroke-width="1.5"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#9d8550" stroke-width="13" stroke-linecap="round"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#232323" stroke-width="10" stroke-linecap="round"/>
+          <rect x="39" y="77" width="22" height="3" rx="1" fill="#a88b40"/>
+          <!-- Tête motorisée pivotante -->
+          <g class="lyre-head">
+            <rect x="24" y="18" width="50" height="34" rx="12" fill="#171717" stroke="#c1a55d" stroke-width="1.5"/>
+            <path d="M28 25H48M28 30H43M28 35H39" stroke="#535353" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="68" y="21" width="9" height="28" rx="4" fill="#333" stroke="#bfa05a" />
+            <ellipse class="lyre-lens" cx="77" cy="35" rx="4" ry="12"/>
+            <circle cx="48" cy="35" r="5" fill="#202020" stroke="#777" stroke-width="1.5"/>
+          </g>
+          <rect x="19" y="85" width="13" height="3" rx="1" fill="#595959"/>
+          <rect x="68" y="85" width="13" height="3" rx="1" fill="#595959"/>
+        </svg>
+      </div>
+      </div>
+    <img class="hero-logo" src="logo-fete-la-fete-event.png" alt="Fête La Fête Event" width="300" height="300">
+    <div class="flf-lyre-pair flf-lyre-pair-right" aria-hidden="true">
+        <div class="hero-lyre hero-lyre-right" aria-hidden="true">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <!-- Socle et étrier de la lyre -->
+          <rect x="14" y="71" width="72" height="14" rx="4" fill="#141414" stroke="#ad9249" stroke-width="1.5"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#9d8550" stroke-width="13" stroke-linecap="round"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#232323" stroke-width="10" stroke-linecap="round"/>
+          <rect x="39" y="77" width="22" height="3" rx="1" fill="#a88b40"/>
+          <!-- Tête motorisée pivotante -->
+          <g class="lyre-head">
+            <rect x="24" y="18" width="50" height="34" rx="12" fill="#171717" stroke="#c1a55d" stroke-width="1.5"/>
+            <path d="M28 25H48M28 30H43M28 35H39" stroke="#535353" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="68" y="21" width="9" height="28" rx="4" fill="#333" stroke="#bfa05a" />
+            <ellipse class="lyre-lens" cx="77" cy="35" rx="4" ry="12"/>
+            <circle cx="48" cy="35" r="5" fill="#202020" stroke="#777" stroke-width="1.5"/>
+          </g>
+          <rect x="19" y="85" width="13" height="3" rx="1" fill="#595959"/>
+          <rect x="68" y="85" width="13" height="3" rx="1" fill="#595959"/>
+        </svg>
+      </div>
+        <div class="hero-lyre hero-lyre-right flf-lyre-second" aria-hidden="true">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <!-- Socle et étrier de la lyre -->
+          <rect x="14" y="71" width="72" height="14" rx="4" fill="#141414" stroke="#ad9249" stroke-width="1.5"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#9d8550" stroke-width="13" stroke-linecap="round"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#232323" stroke-width="10" stroke-linecap="round"/>
+          <rect x="39" y="77" width="22" height="3" rx="1" fill="#a88b40"/>
+          <!-- Tête motorisée pivotante -->
+          <g class="lyre-head">
+            <rect x="24" y="18" width="50" height="34" rx="12" fill="#171717" stroke="#c1a55d" stroke-width="1.5"/>
+            <path d="M28 25H48M28 30H43M28 35H39" stroke="#535353" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="68" y="21" width="9" height="28" rx="4" fill="#333" stroke="#bfa05a" />
+            <ellipse class="lyre-lens" cx="77" cy="35" rx="4" ry="12"/>
+            <circle cx="48" cy="35" r="5" fill="#202020" stroke="#777" stroke-width="1.5"/>
+          </g>
+          <rect x="19" y="85" width="13" height="3" rx="1" fill="#595959"/>
+          <rect x="68" y="85" width="13" height="3" rx="1" fill="#595959"/>
+        </svg>
+      </div>
+      </div>
+  </div>
+<div class="avis-wrap avis-intro-copy">
+<h1>Votre avis compte pour nous</h1>
     <p class="intro">Vous nous avez confié votre mariage, votre anniversaire ou votre soirée ? Partagez votre expérience avec Fête La Fête Event.</p>
     <div class="actions"><a class="avis-btn" href="#deposer-avis">Déposer mon avis</a><a class="avis-btn secondary" href="#temoignages">Lire les témoignages</a></div>
-  </div>
-</header>
+</div>
+</div>
 <main class="avis-wrap">
   <section class="avis-form-panel" id="deposer-avis">
     <h2>Déposer votre avis</h2>
