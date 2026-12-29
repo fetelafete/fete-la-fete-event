@@ -2,8 +2,8 @@
 /* Le portail occupe exactement la même cellule de grille que le logo. */
 body.flf-festival .page-lyre-stage .flf-festival-portal,
 body.flf-festival .home-hero .hero-services .flf-festival-portal {
-  grid-column: 2;
-  grid-row: 1;
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
   top: 50%;
   left: 50%;
   width: 360px;
