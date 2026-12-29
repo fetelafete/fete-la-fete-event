@@ -400,3 +400,76 @@ body.flf-festival .home-hero .hero-services .hero-service {
     align-self: start;
   }
 }
+
+/* ==========================================================
+   Photographies : encadrements or et halo subtil.
+   Seules les photos des prestations et leurs galeries sont ciblées.
+   Les logos, la scène DJ et les visuels de navigation sont exclus.
+   ========================================================== */
+body.flf-festival {
+  --flf-photo-border: rgba(224, 187, 105, .78);
+  --flf-photo-glow: 0 0 0 1px rgba(245, 216, 145, .10), 0 0 15px rgba(224, 187, 105, .19), 0 10px 24px rgba(0, 0, 0, .30);
+  --flf-photo-glow-hover: 0 0 0 1px rgba(255, 227, 158, .20), 0 0 22px rgba(224, 187, 105, .36), 0 12px 28px rgba(0, 0, 0, .34);
+}
+
+body.flf-festival img:is([src^="photos/"], [src^="./photos/"]):not(.photo-card img, .photo-text-image img, figure.card img),
+body.flf-festival .photo-card,
+body.flf-festival .photo-text-image,
+body.flf-festival .cards figure.card:has(> img[src^="photos/"]),
+body.flf-festival :is(.guestbook-gallery, .guestbook-photos) figure,
+body.flf-festival #livre-or :is(.guestbook-gallery, .guestbook-photos) figure {
+  box-sizing: border-box;
+  border: 1px solid var(--flf-photo-border);
+  border-radius: 12px;
+  box-shadow: var(--flf-photo-glow);
+  transition: box-shadow .28s ease, border-color .28s ease, transform .4s ease;
+}
+
+/* Une seule bordure par photo lorsque celle-ci possède déjà un cadre. */
+body.flf-festival .photo-card img,
+body.flf-festival .photo-text-image img,
+body.flf-festival .guestbook-gallery .guestbook-image {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.flf-festival :is(.guestbook-gallery, .guestbook-photos) figure,
+body.flf-festival #livre-or :is(.guestbook-gallery, .guestbook-photos) figure {
+  overflow: hidden;
+}
+body.flf-festival .cards figure.card:has(> img[src^="photos/"]) > img {
+  border: 0;
+  box-shadow: none;
+}
+
+/* Éclairage plus prononcé à la souris, sans ajouter de zoom. */
+@media (hover: hover) and (pointer: fine) {
+  body.flf-festival img:is([src^="photos/"], [src^="./photos/"]):not(.photo-card img, .photo-text-image img, figure.card img):hover,
+  body.flf-festival .photo-card:hover,
+  body.flf-festival .photo-text-image:hover,
+  body.flf-festival .cards figure.card:has(> img[src^="photos/"]):hover,
+  body.flf-festival :is(.guestbook-gallery, .guestbook-photos) figure:hover,
+  body.flf-festival #livre-or :is(.guestbook-gallery, .guestbook-photos) figure:hover {
+    border-color: #f3d795;
+    box-shadow: var(--flf-photo-glow-hover);
+  }
+}
+
+/* Halo fixe et léger sur écran tactile, sans effet de veille pulsée. */
+@media (hover: none), (pointer: coarse) {
+  body.flf-festival {
+    --flf-photo-glow: 0 0 0 1px rgba(245, 216, 145, .08), 0 0 11px rgba(224, 187, 105, .17), 0 7px 17px rgba(0, 0, 0, .25);
+  }
+}
+
+/* Le cadre reste lumineux mais les transitions suivent le réglage accessibilité. */
+@media (prefers-reduced-motion: reduce) {
+  body.flf-festival img:is([src^="photos/"], [src^="./photos/"]):not(.photo-card img, .photo-text-image img, figure.card img),
+  body.flf-festival .photo-card,
+  body.flf-festival .photo-text-image,
+  body.flf-festival .cards figure.card:has(> img[src^="photos/"]),
+  body.flf-festival :is(.guestbook-gallery, .guestbook-photos) figure,
+  body.flf-festival #livre-or :is(.guestbook-gallery, .guestbook-photos) figure {
+    transition: none;
+  }
+}
