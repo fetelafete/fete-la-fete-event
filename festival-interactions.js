@@ -434,3 +434,266 @@
     init();
   }
 }());
+
+
+/* Fête La Fête Event — lien calendrier/devis et contrôle indicatif des dates.
+ * Source unique : disponibilites.json ; aucune réservation effectuée en ligne.
+ */
+(function () {
+  'use strict';
+
+  function iso(date) {
+    return date.getFullYear() + '-' +
+      String(date.getMonth() + 1).padStart(2, '0') + '-' +
+      String(date.getDate()).padStart(2, '0');
+  }
+
+  function parseDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
+    const parts = value.split('-').map(Number);
+    if (parts[0] < 1000) return null;
+    const date = new Date(parts[0], parts[1] - 1, parts[2], 12);
+    return iso(date) === value ? date : null;
+  }
+
+  function today() {
+    // Référence locale de l'entreprise, y compris pour un visiteur à l'étranger.
+    try {
+      const parts = new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      const get = type => parts.find(part => part.type === type).value;
+      return get('year') + '-' + get('month') + '-' + get('day');
+    } catch (error) {
+      return iso(new Date());
+    }
+  }
+
+  function addDays(date, count) {
+    const next = new Date(date);
+    next.setDate(next.getDate() + count);
+    return next;
+  }
+
+  // Même règle que sur disponibilites.html : samedi ou veille de jour férié.
+  function easter(year) {
+    const b = year % 19, c = Math.floor(year / 100), d = year % 100;
+    const e = Math.floor(c / 4), f = c % 4, g = Math.floor((c + 8) / 25);
+    const h = Math.floor((c - g + 1) / 3);
+    const i = (19 * b + c - e - h + 15) % 30;
+    const j = Math.floor(d / 4), k = d % 4;
+    const l = (32 + 2 * f + 2 * j - i - k) % 7;
+    const m = Math.floor((b + 11 * i + 22 * l) / 451);
+    const n = i + l - 7 * m + 114;
+    return new Date(year, Math.floor(n / 31) - 1, n % 31 + 1, 12);
+  }
+
+  function isOpen(date) {
+    if (date.getDay() === 6) return true;
+    const next = addDays(date, 1);
+    const year = next.getFullYear(), p = easter(year);
+    const holidays = ['01-01', '05-01', '05-08', '07-14', '08-15',
+      '11-01', '11-11', '12-25'].map(day => year + '-' + day);
+    holidays.push(iso(addDays(p, 1)), iso(addDays(p, 39)), iso(addDays(p, 50)));
+    return holidays.includes(iso(next));
+  }
+
+  let pending = null;
+  function loadAvailability() {
+    // Une seule requête simultanée ; une nouvelle vérification à chaque changement.
+    if (!pending) {
+      pending = fetch('disponibilites.json', { cache: 'no-store' })
+        .then(response => {
+          if (!response.ok) throw new Error('Données indisponibles');
+          return response.json();
+        })
+        .then(data => {
+          if (!data || !Array.isArray(data.indisponibles) ||
+              !Array.isArray(data.en_attente) ||
+              !data.indisponibles.every(parseDate) || !data.en_attente.every(parseDate)) {
+            throw new Error('Format incorrect');
+          }
+          return data;
+        })
+        .finally(() => { pending = null; });
+    }
+    return pending;
+  }
+
+  function addCalendarLinks() {
+    const calendar = document.getElementById('calendrier');
+    if (!calendar) return;
+
+    const hint = document.createElement('p');
+    hint.className = 'flf-calendar-hint';
+    hint.textContent = 'Cliquez sur une date verte pour demander un devis avec cette date.';
+    const navigation = document.getElementById('mois');
+    const before = navigation && navigation.closest('.navigation');
+    if (before && before.parentNode === calendar.parentNode) before.before(hint);
+    else calendar.before(hint);
+
+    function enhanceDays() {
+      calendar.querySelectorAll('div.jour.disponible[aria-label]').forEach(day => {
+        // La date ISO est déjà fournie par le calendrier d'origine.
+        const match = day.getAttribute('aria-label').match(/^(\d{4}-\d{2}-\d{2})\s*:/);
+        if (!match || !parseDate(match[1])) return;
+        const link = document.createElement('a');
+        link.className = day.className + ' flf-calendar-date';
+        link.href = 'index.html?date=' + encodeURIComponent(match[1]) + '#devis';
+        link.title = day.title + ' — Demander un devis';
+        link.setAttribute('aria-label', day.getAttribute('aria-label') + ' — Demander un devis');
+        link.textContent = day.textContent;
+        day.replaceWith(link);
+      });
+    }
+
+    enhanceDays();
+    // Le calendrier recrée ses jours à chaque changement de mois ou chargement.
+    const observer = new MutationObserver(enhanceDays);
+    observer.observe(calendar, { childList: true });
+  }
+
+  function setupForm(input, index) {
+    if (!input.id) input.id = 'flf-date-' + (index + 1);
+    if (input.type === 'text') input.type = 'date';
+
+    if (!input.labels || input.labels.length === 0) {
+      const label = document.createElement('label');
+      label.className = 'flf-date-label';
+      label.htmlFor = input.id;
+      label.textContent = input.getAttribute('aria-label') ||
+        input.getAttribute('placeholder') || "Date de l'événement";
+      input.before(label);
+    }
+
+    const status = document.createElement('div');
+    status.id = 'flf-date-status-' + (index + 1);
+    status.className = 'flf-date-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    status.setAttribute('aria-atomic', 'true');
+    input.after(status);
+
+    const describedBy = (input.getAttribute('aria-describedby') || '').trim();
+    input.setAttribute('aria-describedby', [describedBy, status.id].filter(Boolean).join(' '));
+
+    let request = 0;
+    let lastDate = null;
+
+    function display(state, message, showCalendar) {
+      status.dataset.state = state;
+      status.textContent = message;
+      if (showCalendar) {
+        const link = document.createElement('a');
+        link.href = 'disponibilites.html';
+        link.textContent = 'Voir le calendrier';
+        status.append(document.createTextNode(' '), link);
+      }
+    }
+
+    async function check() {
+      const value = input.value;
+      if (lastDate === value) return;
+      lastDate = value;
+      const currentRequest = ++request;
+      if (!value) {
+        display('empty', '');
+        return;
+      }
+      const date = parseDate(value);
+      if (!date) {
+        display('warning', 'Veuillez choisir une date valide.');
+        return;
+      }
+      if (value < today()) {
+        display('warning', 'Cette date est passée. Veuillez choisir une nouvelle date.', true);
+        return;
+      }
+
+      display('loading', 'Vérification de la disponibilité…');
+      try {
+        const data = await loadAvailability();
+        if (currentRequest !== request || input.value !== value) return;
+        if (data.indisponibles.includes(value)) {
+          display('unavailable', 'Indisponible : cette date est déjà réservée ou bloquée. Vous pouvez choisir une autre date.', true);
+        } else if (data.en_attente.includes(value)) {
+          display('warning', 'Réservation en attente : contactez-nous pour vérifier cette date.', true);
+        } else if (!isOpen(date)) {
+          display('warning', 'Date habituellement non ouverte aux réservations (hors samedis et veilles de jours fériés).', true);
+        } else {
+          display('available', 'Date disponible selon notre calendrier. Sous réserve de confirmation de notre part.');
+        }
+      } catch (error) {
+        if (currentRequest !== request || input.value !== value) return;
+        lastDate = null;
+        display('warning', 'Vérification momentanément impossible. Vous pouvez toutefois nous envoyer votre demande.');
+      }
+    }
+
+    const selected = new URLSearchParams(location.search).get('date');
+    if (!input.value && parseDate(selected)) input.value = selected;
+    input.addEventListener('change', check);
+    input.addEventListener('input', check);
+    window.addEventListener('pageshow', () => { lastDate = null; check(); });
+    check();
+  }
+
+  function init() {
+    if (!document.body || document.getElementById('flf-availability-style')) return;
+    const style = document.createElement('style');
+    style.id = 'flf-availability-style';
+    style.textContent = `
+      .flf-calendar-hint {
+        font-size: .95rem; line-height: 1.5; color: #f5df9d;
+        margin: 8px 0 16px; text-align: center;
+      }
+      .flf-calendar-date {
+        box-sizing: border-box; color: #fff !important;
+        text-decoration: none !important;
+        border: 1px solid rgba(195, 255, 202, .65);
+        cursor: pointer;
+      }
+      .flf-calendar-date:hover, .flf-calendar-date:focus-visible {
+        background: #347e47; outline: 2px solid #f6db85;
+        outline-offset: -2px;
+      }
+      .flf-date-label {
+        display: block; font-size: .92rem; color: #f5df9d;
+        margin: 0 0 5px; text-align: left;
+      }
+      .flf-date-status {
+        box-sizing: border-box; margin: 6px 0 12px; padding: 10px 12px;
+        border: 1px solid #69768a; border-radius: 8px;
+        background: #141d2a; color: #f1f5f9;
+        font-size: .9rem; line-height: 1.5; text-align: left;
+        overflow-wrap: anywhere;
+      }
+      .flf-date-status[data-state="empty"] { display: none; }
+      .flf-date-status[data-state="available"] {
+        border-color: #4ea46a; background: #143522; color: #c9f8d4;
+      }
+      .flf-date-status[data-state="warning"] {
+        border-color: #ca9b40; background: #382a13; color: #ffe4a8;
+      }
+      .flf-date-status[data-state="unavailable"] {
+        border-color: #d26c76; background: #3b1820; color: #ffd5da;
+      }
+      .flf-date-status a { color: inherit; text-decoration: underline; font-weight: 700; }
+      .flf-date-status a:focus-visible { outline: 2px solid currentColor; }
+      form input[type="date"][name="date"], form input[type="date"][name="date_mariage"] {
+        min-width: 0; max-width: 100%; color-scheme: dark;
+      }
+    `;
+    document.head.appendChild(style);
+
+    addCalendarLinks();
+    document.querySelectorAll('form[action*="formspree.io"] input[name="date"], form[action*="formspree.io"] input[name="date_mariage"]')
+      .forEach(setupForm);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+}());
