@@ -753,8 +753,8 @@
     if (pack || value.includes('mariage')) event = 'Mariage';
     else if (value.includes('anniversaire')) event = 'Anniversaire';
     else if (value.includes('soiree privee')) event = 'Soirée privée / autre événement';
-    else if (selfie && pageName === 'dj-mariage-isere.html') event = 'Mariage';
-    else if (selfie && pageName === 'dj-anniversaire.html') event = 'Anniversaire';
+    else if ((selfie || wantsGuestbook) && pageName === 'dj-mariage-isere.html') event = 'Mariage';
+    else if ((selfie || wantsGuestbook) && pageName === 'dj-anniversaire.html') event = 'Anniversaire';
     return { pack, selfie, wantsGuestbook, event };
   }
 
@@ -790,7 +790,36 @@
       return wrapper;
     }
 
+    let serviceField = null;
     if (service.tagName === 'SELECT') {
+      // Rendre l'offre du livre d'or visible dès le choix du pack (valeurs inchangées).
+      Array.from(service.options).forEach(option => {
+        const formula = classify(option.value, pageName);
+        if (formula.pack) {
+          option.textContent = formula.selfie
+            ? 'Pack DJ + Photographe + Borne à selfie (livre d’or offert)'
+            : 'Pack DJ + Photographe (livre d’or en option)';
+        }
+      });
+
+      // Formules DJ avec livre d'or en option, sans doublonner les choix existants.
+      [
+        { selfie: false, value: 'DJ + Livre d’or audio et vidéo' },
+        { selfie: true, value: 'DJ + Borne à selfie + Livre d’or audio et vidéo' }
+      ].forEach(newFormula => {
+        const existing = Array.from(service.options).find(option => {
+          const formula = classify(option.value, pageName);
+          return !formula.pack && formula.wantsGuestbook && formula.selfie === newFormula.selfie;
+        });
+        if (existing) return;
+        const option = el('option', '', newFormula.value);
+        option.value = newFormula.value;
+        const next = Array.from(service.options).find(option =>
+          classify(option.value, pageName).pack || normalize(option.value).includes('autre demande'));
+        if (next) next.before(option);
+        else service.append(option);
+      });
+
       // La page d'accueil peut aussi recevoir les soirées privées.
       if ((pageName === 'index.html') &&
           !Array.from(service.options).some(option => normalize(option.value).includes('soiree privee'))) {
@@ -810,7 +839,7 @@
         const match = Array.from(service.options).find(option => normalize(option.value) === defaults[pageName]);
         if (match) service.value = match.value;
       }
-      field(service, 'Prestation souhaitée', true);
+      serviceField = field(service, 'Prestation souhaitée', true);
     }
 
     // Champs d'événement : réutiliser lieu et nombre d'invités lorsqu'ils existent.
@@ -863,14 +892,15 @@
       ['Non', 'Non']
     ];
 
-    function adjustableOption(control, label) {
+    function adjustableOption(control, label, noticeParent) {
       const wrapper = field(control, label, true);
       const note = el('p', 'flf-smart-included');
       note.hidden = true;
       note.setAttribute('role', 'status');
       const included = makeInput(control.name, 'hidden');
       included.disabled = true;
-      options.grid.append(wrapper, note);
+      options.grid.append(wrapper);
+      (noticeParent || options.grid).append(note);
       options.fieldset.append(included);
 
       return {
@@ -886,21 +916,22 @@
       };
     }
 
+    const selfieControl = makeSelect('borne_a_selfie', optionChoices);
     const selfie = adjustableOption(
-      makeSelect('borne_a_selfie', optionChoices),
-      'Borne à selfie (100 tirages et photos numériques)'
+      selfieControl, 'Borne à selfie (100 tirages et photos numériques)'
     );
 
-    const originalGuestbook = form.querySelector('[name="livre_or_audio_video"]');
-    let guestbook = null;
+    let originalGuestbook = form.querySelector('[name="livre_or_audio_video"]');
     if (originalGuestbook && originalGuestbook.type === 'hidden') {
-      // La page photo enregistre déjà l'option offerte avec le pack.
-      // Le message et la valeur d'origine sont conservés.
-    } else {
-      const control = originalGuestbook ||
-        makeSelect('livre_or_audio_video', optionChoices);
-      guestbook = adjustableOption(control, 'Livre d’or audio et vidéo');
+      // La page photo avait un ancien champ fixé à « offert ».
+      // Le remplacer par le choix optionnel lorsque la borne n'est pas choisie.
+      originalGuestbook.remove();
+      originalGuestbook = null;
+      const oldNotice = form.querySelector('p.guestbook-offer');
+      if (oldNotice) oldNotice.textContent = 'Livre d’or audio et vidéo en option, offert uniquement avec le pack DJ + Photographe + Borne à selfie.';
     }
+    const guestbookControl = originalGuestbook || makeSelect('livre_or_audio_video', optionChoices);
+    const guestbook = adjustableOption(guestbookControl, 'Livre d’or audio et vidéo', serviceField);
 
     const ceremony = makeSelect('sonorisation_ceremonie_vin_honneur', [
       ['Non précisé', 'À préciser plus tard'],
@@ -933,14 +964,15 @@
         'Borne à selfie : comprise dans la formule sélectionnée.'
       );
 
-      if (guestbook) {
-        guestbook.update(
-          selected.pack ? 'Inclus et offert' : selected.wantsGuestbook ? 'Oui — demandé avec la prestation' : '',
-          selected.pack
-            ? 'Livre d’or audio et vidéo : inclus et offert avec le pack DJ + Photographe.'
-            : 'Livre d’or audio et vidéo : demandé avec la prestation sélectionnée.'
-        );
-      }
+      // Offre commerciale : DJ + Photographe + Borne à selfie seulement.
+      // Le pack DJ + Photographe auquel le client ajoute la borne est également complet.
+      const completePack = selected.pack && (selected.selfie || selfieControl.value === 'Oui');
+      guestbook.update(
+        completePack ? 'Inclus et offert' : selected.wantsGuestbook ? 'Oui — demandé avec la prestation (option non offerte)' : '',
+        completePack
+          ? 'Livre d’or audio et vidéo : OFFERT avec le pack DJ + Photographe + Borne à selfie.'
+          : 'Livre d’or audio et vidéo : demandé avec la prestation sélectionnée (option non offerte).'
+      );
 
       const wedding = hasService && (selected.event || eventType.value) === 'Mariage';
       ceremonyField.hidden = !wedding;
@@ -948,6 +980,7 @@
     }
 
     service.addEventListener('change', sync);
+    selfieControl.addEventListener('change', sync);
     eventType.addEventListener('change', sync);
     form.addEventListener('reset', () => window.setTimeout(sync, 0));
     window.addEventListener('pageshow', sync);
