@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://fetelafete-event.fr/logo-fete-la-fete-event.png">
 <meta name="theme-color" content="#302136">
 <link rel="stylesheet" href="avis-clients.css">
-<script src="avis-clients.js" defer></script>
+<script src="avis-clients.js?v=20261229-2" defer></script>
 </head>
 <body class="flf-avis-page">
 <header>
@@ -35,9 +35,7 @@
   <section class="avis-form-panel" id="deposer-avis">
     <h2>Déposer votre avis</h2>
     <p>Les champs marqués d’un * sont obligatoires.</p>
-    <form id="form-avis" action="https://formspree.io/f/xoeagnag" method="POST">
-      <input type="hidden" name="_subject" value="NOUVEL AVIS CLIENT – Fête La Fête Event">
-      <input type="hidden" name="origine" value="Avis client du site internet">
+    <form id="form-avis" action="https://script.google.com/macros/s/AKfycbyseuypQUMLwEQU9MzKYHtmtAzqB2iv8Ow2kLmWS1-aM4j4l8U_gkv-j3cFV8EWm_8/exec" method="POST">
       <div class="honeypot" aria-hidden="true"><label>Ne pas remplir<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
       <fieldset>
         <legend>Votre note globale *</legend>
@@ -51,13 +49,13 @@
         <p id="note-selectionnee" class="note" aria-live="polite">Sélectionnez une note.</p>
       </fieldset>
       <div class="form-grid">
-        <div><label class="field" for="avis-nom">Nom et prénom *</label><input id="avis-nom" name="nom" autocomplete="name" maxlength="100" required></div>
+        <div><label class="field" for="avis-nom">Prénom et nom *</label><input id="avis-nom" name="nom" autocomplete="name" maxlength="100" required></div>
         <div><label class="field" for="avis-email">Votre e-mail *</label><input id="avis-email" name="email" type="email" autocomplete="email" maxlength="254" required><span class="note">Jamais publié.</span></div>
         <div><label class="field" for="avis-type">Type d’événement *</label><select id="avis-type" name="type_evenement" required><option value="" selected disabled>Choisir…</option><option>Mariage</option><option>Anniversaire</option><option>Soirée privée</option><option>Autre événement</option></select></div>
         <div><label class="field" for="avis-date">Date de votre événement *</label><input id="avis-date" name="date_evenement" type="date" required></div>
         <div class="full"><label class="field" for="avis-message">Votre témoignage *</label><textarea id="avis-message" name="message" minlength="5" maxlength="3000" required placeholder="Racontez-nous votre expérience…"></textarea></div>
         <div class="full"><label class="consent"><input type="checkbox" name="autorisation_publication" value="Oui"><span>J’autorise la publication de ma note et de mon témoignage sur ce site, avec seulement mon prénom et l’initiale de mon nom.</span></label>
-          <p class="note">Sans autorisation, votre avis reste privé. Votre identité, votre e-mail et la date de votre événement servent à vérifier votre prestation. Le formulaire transmet votre avis à Fête La Fête Event via Formspree. Pour demander la suppression de votre avis, contactez <a href="mailto:fetelafete.djsim@gmail.com">fetelafete.djsim@gmail.com</a>.</p></div>
+          <p class="note">Sans autorisation, votre avis reste privé. Votre identité, votre e-mail et la date de votre événement servent à vérifier votre prestation. Le formulaire transmet votre avis à Fête La Fête Event via Google Apps Script et un tableau Google Sheets privé. Pour demander la suppression de votre avis, contactez <a href="mailto:fetelafete.djsim@gmail.com">fetelafete.djsim@gmail.com</a>.</p></div>
       </div>
       <button class="avis-btn" type="submit">Envoyer mon avis</button>
       <p id="avis-status" class="status" role="status" aria-live="polite"></p>

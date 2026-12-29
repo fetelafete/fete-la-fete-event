@@ -1,4 +1,4 @@
-/* Les avis publiés sont ajoutés manuellement à avis-clients.json, sans données privées. */
+/* Avis clients Fête La Fête Event : dépôt et lecture des avis autorisés via Apps Script. */
 (function(){
   'use strict';
   const area=document.querySelector('[data-site-reviews]');
@@ -9,26 +9,13 @@
     form.addEventListener('change',function(e){
       if(e.target.name==='note'&&starValue) starValue.textContent=e.target.value+' / 5';
     });
-    if(window.fetch&&window.FormData){
-      form.addEventListener('submit',async function(e){
-        e.preventDefault();
-        const button=form.querySelector('button[type=submit]');
-        button.disabled=true;
-        status.dataset.state='';
-        status.textContent='Envoi en cours…';
-        try{
-          const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-          if(!response.ok) throw new Error('Envoi non confirmé');
-          form.reset();
-          if(starValue) starValue.textContent='Sélectionnez une note.';
-          status.dataset.state='success';
-          status.textContent='Merci ! Votre avis a bien été envoyé. Il sera examiné avant toute publication.';
-        }catch(error){
-          status.dataset.state='error';
-          status.textContent='L’envoi n’a pas pu être confirmé. Veuillez réessayer ou nous contacter par e-mail.';
-        }finally{button.disabled=false;}
-      });
-    }
+    // Envoi HTML normal : la confirmation est rendue par Apps Script.
+    // Ne pas utiliser fetch en POST : les redirections Google peuvent bloquer le CORS.
+    form.addEventListener('submit',function(){
+      status.dataset.state='';
+      status.textContent='Envoi en cours…';
+    });
+    window.addEventListener('pageshow',function(){status.textContent='';});
   }
   if(!area)return;
   const list=area.querySelector('[data-reviews-list]');
@@ -37,7 +24,30 @@
   function addText(parent,tag,cls,value){
     const el=document.createElement(tag);el.className=cls;el.textContent=value;parent.appendChild(el);return el;
   }
-  fetch('/avis-clients.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(data){
+  const service="https://script.google.com/macros/s/AKfycbyseuypQUMLwEQU9MzKYHtmtAzqB2iv8Ow2kLmWS1-aM4j4l8U_gkv-j3cFV8EWm_8/exec";
+  // Lecture publique : ce point d’accès ne renvoie que les avis validés.
+  function chargerAvis(){
+    return new Promise(function(resolve,reject){
+      const callback='flfRecevoirAvis';
+      const script=document.createElement('script');
+      const timer=window.setTimeout(function(){clean();reject(new Error('Délai de chargement dépassé'));},20000);
+      function clean(){
+        window.clearTimeout(timer);
+        script.remove();
+        delete window[callback];
+      }
+      window[callback]=function(result){
+        clean();
+        if(result && result.ok===true && Array.isArray(result.avis))resolve(result.avis);
+        else reject(new Error('Avis indisponibles'));
+      };
+      script.onerror=function(){clean();reject(new Error('Échec du téléchargement'));};
+      script.src=service+'?callback='+callback+'&t='+Date.now();
+      script.async=true;
+      document.head.appendChild(script);
+    });
+  }
+  chargerAvis().then(function(data){
     if(!Array.isArray(data))throw Error();
     const reviews=data.filter(function(r){return r&&Number.isInteger(r.note)&&r.note>=1&&r.note<=5&&typeof r.nom==='string'&&r.nom.trim()&&typeof r.message==='string'&&r.message.trim()&&typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&!Number.isNaN(Date.parse(r.date));}).sort(function(a,b){return b.date.localeCompare(a.date);});
     if(!reviews.length){if(!isHome)summary.textContent='Aucun avis recueilli directement sur notre site n’a encore été publié.';return;}
