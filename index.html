@@ -993,6 +993,8 @@ body.flf-festival #faq p.flf-faq-intro { display:block !important; width:100% !i
 @media(max-width:650px) { #faq summary, #faq .flf-faq-answer { padding:14px; } }
 @media(prefers-reduced-motion:reduce) { #faq details[open] .flf-faq-answer { animation:none; } }
 </style>
+<link rel="stylesheet" href="avis-clients.css">
+<script src="avis-clients.js" defer></script>
 </head>
 
 <body class="flf-festival">
@@ -1014,7 +1016,7 @@ body.flf-festival #faq p.flf-faq-intro { display:block !important; width:100% !i
       <a href="dj-photographe-mariage.html">DJ + Photographe</a>
       <a href="#livre-or">Livre d’or</a>
       <a href="#zones">Zones</a>
-      <a href="#avis-clients">Avis clients</a>
+      <a href="avis-clients.html">Avis clients</a>
       <a href="disponibilites.html">Nos disponibilités</a>
 
       <span class="social-links">
@@ -1724,10 +1726,21 @@ Encore un grand merci à fête la fête</blockquote>
       <button type="button" id="bark-next" aria-label="Avis suivant">&#10095;</button>
     </div>
     <div class="bark-bottom">
+      <a class="cta" href="avis-clients.html#deposer-avis">Déposer mon avis</a>
       <a class="cta" href="https://www.bark.com/fr/fr/b/fte-la-fete-event/9XogkJ/" target="_blank" rel="noopener noreferrer">Voir tous nos avis sur Bark</a>
     </div>
   </div>
 </section>
+
+<section class="section flf-site-reviews" aria-labelledby="avis-site-title" data-site-reviews data-home-reviews hidden>
+  <div class="container">
+    <h2 id="avis-site-title" style="text-align:center;margin-left:auto;margin-right:auto;">Les derniers avis déposés sur notre site</h2>
+    <p data-reviews-summary></p>
+    <div class="avis-grid" data-reviews-list></div>
+    <a class="cta" href="avis-clients.html#temoignages">Tous les avis déposés sur notre site</a>
+  </div>
+</section>
+
 
 <section class="section" id="youtube" aria-labelledby="youtube-title">
   <div class="container">

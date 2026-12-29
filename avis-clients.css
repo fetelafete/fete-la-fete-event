@@ -1,0 +1,55 @@
+/* Avis clients Fête La Fête Event — styles isolés */
+.flf-avis-page{margin:0;background:#302136;color:#f5f5f5;font:16px/1.65 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+.flf-avis-page *{box-sizing:border-box}
+.flf-avis-page a{color:#f1d675}
+.flf-avis-page a:focus-visible,.flf-avis-page button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.flf-avis-page .avis-wrap{max-width:1060px;width:calc(100% - 32px);margin:auto}
+.flf-avis-page header{padding:24px 0 42px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#503457,#302136 70%)}
+.flf-avis-page nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
+.flf-avis-page nav a{border:1px solid #d4af37;border-radius:6px;padding:8px 13px;text-decoration:none}
+.flf-avis-page header img{display:block;width:150px;height:150px;object-fit:contain;margin:auto;filter:drop-shadow(0 0 18px #d4af3766)}
+.flf-avis-page h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;margin:20px auto 12px}
+.flf-avis-page h2{color:#f5f5f5;font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin:0 0 14px}
+.flf-avis-page .intro{max-width:650px;margin:auto;color:#e3d9e6}
+.flf-avis-page section{margin:24px 0 44px}
+.flf-avis-page .avis-form-panel{max-width:760px;margin:0 auto 44px;padding:clamp(18px,4vw,36px);background:#49334f;border:1px solid #d4af3770;border-radius:16px;box-shadow:0 16px 40px #0003}
+.flf-avis-page .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.flf-avis-page label.field{display:block;font-weight:bold;margin:0 0 6px}
+.flf-avis-page input:not([type=radio]):not([type=checkbox]),.flf-avis-page select,.flf-avis-page textarea{width:100%;min-height:48px;border:1px solid #d4af3780;border-radius:7px;background:#302136;color:#fff;padding:11px 12px;font:inherit;color-scheme:dark}
+.flf-avis-page input:focus,.flf-avis-page select:focus,.flf-avis-page textarea:focus{outline:2px solid #f1d675;outline-offset:2px}
+.flf-avis-page .full{grid-column:1/-1}
+.flf-avis-page textarea{resize:vertical;min-height:130px}
+.flf-avis-page fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+.flf-avis-page legend{font-weight:bold;margin-bottom:8px}
+.flf-avis-page .stars{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
+.flf-avis-page .stars label{position:relative;cursor:pointer;min-width:42px}
+.flf-avis-page .stars input{position:absolute;width:1px;height:1px;opacity:0}
+.flf-avis-page .stars span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #947a9a;border-radius:7px;font-size:29px;color:#c5b4ca;background:#302136}
+.flf-avis-page .stars label:has(input:checked) span,.flf-avis-page .stars label:has(~label input:checked) span{color:#f1d675;border-color:#f1d675;background:#4a3848}
+.flf-avis-page .stars input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.flf-avis-page .stars label:hover span{border-color:#f1d675}
+.flf-avis-page .consent{display:flex;gap:10px;align-items:flex-start;font-weight:normal}
+.flf-avis-page .consent input{accent-color:#d4af37;width:20px;height:20px;flex-shrink:0;margin-top:3px}
+.flf-avis-page .note{font-size:.88rem;color:#e3d9e6}
+.flf-avis-page .avis-btn{display:inline-block;padding:12px 20px;border-radius:7px;border:1px solid #d4af37;background:#d4af37;color:#151019!important;font:700 1rem/1.4 Arial,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.flf-avis-page .avis-btn:hover{background:#f1d675}
+.flf-avis-page .avis-btn:disabled{opacity:.6;cursor:wait}
+.flf-avis-page .avis-btn.secondary{background:transparent;color:#f1d675!important}
+.flf-avis-page .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.flf-avis-page form .avis-btn{width:100%;margin-top:8px}
+.flf-avis-page .status{margin-top:8px;min-height:1.5em}
+.flf-avis-page .status[data-state=error]{color:#ffb8b8}
+.flf-avis-page .status[data-state=success]{color:#b4edc1}
+.flf-avis-page .honeypot{position:absolute;left:-10000px}
+.flf-avis-page .center{text-align:center}
+.flf-avis-page footer{text-align:center;border-top:1px solid #d4af3744;padding:24px;color:#e3d9e6}
+.flf-site-reviews{margin:28px auto;text-align:center}
+.flf-site-reviews[hidden]{display:none!important}
+.flf-site-reviews .avis-grid,.flf-avis-page .avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:15px;text-align:left;margin:18px 0}
+.flf-site-reviews .avis-card,.flf-avis-page .avis-card{border:1px solid #d4af3755;border-radius:12px;background:#49334f;color:#f5f5f5;padding:20px;overflow-wrap:anywhere}
+.flf-site-reviews .avis-card p,.flf-avis-page .avis-card p{margin:7px 0}
+.flf-site-reviews .avis-stars,.flf-avis-page .avis-stars{color:#f1d675;font-size:1.4rem;letter-spacing:2px}
+.flf-site-reviews .avis-meta,.flf-avis-page .avis-meta{color:#e3d9e6;font-size:.88rem}
+.flf-site-reviews .avis-quote,.flf-avis-page .avis-quote{white-space:pre-wrap}
+@media(max-width:570px){.flf-avis-page .form-grid{grid-template-columns:1fr}.flf-avis-page .actions>*{width:100%}}
+@media(prefers-reduced-motion:reduce){.flf-avis-page *{scroll-behavior:auto!important;transition:none!important}}

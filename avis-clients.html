@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avis clients | Fête La Fête Event – DJ mariage et événements en Isère</title>
+<meta name="description" content="Partagez votre expérience avec Fête La Fête Event, DJ mariage et événements en Isère. Déposez votre avis et découvrez les témoignages clients sur notre site et Bark.">
+<link rel="canonical" href="https://fetelafete-event.fr/avis-clients.html">
+<meta property="og:title" content="Avis clients | Fête La Fête Event">
+<meta property="og:description" content="Partagez votre expérience après votre événement.">
+<meta property="og:url" content="https://fetelafete-event.fr/avis-clients.html">
+<meta property="og:image" content="https://fetelafete-event.fr/logo-fete-la-fete-event.png">
+<meta name="theme-color" content="#302136">
+<link rel="stylesheet" href="avis-clients.css">
+<script src="avis-clients.js" defer></script>
+</head>
+<body class="flf-avis-page">
+<header>
+  <div class="avis-wrap">
+    <nav aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/dj-mariage-isere.html">DJ mariage</a>
+      <a href="/dj-photographe-mariage.html">DJ + Photographe</a>
+      <a href="/dj-anniversaire.html">DJ anniversaire</a>
+      <a href="/disponibilites.html">Disponibilités</a>
+      <a href="/#devis">Demander un devis</a>
+    </nav>
+    <a href="/"><img src="logo-fete-la-fete-event.png" alt="Fête La Fête Event" width="150" height="150"></a>
+    <h1>Votre avis compte pour nous</h1>
+    <p class="intro">Vous nous avez confié votre mariage, votre anniversaire ou votre soirée ? Partagez votre expérience avec Fête La Fête Event.</p>
+    <div class="actions"><a class="avis-btn" href="#deposer-avis">Déposer mon avis</a><a class="avis-btn secondary" href="#temoignages">Lire les témoignages</a></div>
+  </div>
+</header>
+<main class="avis-wrap">
+  <section class="avis-form-panel" id="deposer-avis">
+    <h2>Déposer votre avis</h2>
+    <p>Les champs marqués d’un * sont obligatoires.</p>
+    <form id="form-avis" action="https://formspree.io/f/xoeagnag" method="POST">
+      <input type="hidden" name="_subject" value="NOUVEL AVIS CLIENT – Fête La Fête Event">
+      <input type="hidden" name="origine" value="Avis client du site internet">
+      <div class="honeypot" aria-hidden="true"><label>Ne pas remplir<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <fieldset>
+        <legend>Votre note globale *</legend>
+        <div class="stars">
+          <label><input type="radio" name="note" value="1" aria-label="1 étoile sur 5" required><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="note" value="2" aria-label="2 étoiles sur 5" required><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="note" value="3" aria-label="3 étoiles sur 5" required><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="note" value="4" aria-label="4 étoiles sur 5" required><span aria-hidden="true">★</span></label>
+          <label><input type="radio" name="note" value="5" aria-label="5 étoiles sur 5" required><span aria-hidden="true">★</span></label>
+        </div>
+        <p id="note-selectionnee" class="note" aria-live="polite">Sélectionnez une note.</p>
+      </fieldset>
+      <div class="form-grid">
+        <div><label class="field" for="avis-nom">Nom et prénom *</label><input id="avis-nom" name="nom" autocomplete="name" maxlength="100" required></div>
+        <div><label class="field" for="avis-email">Votre e-mail *</label><input id="avis-email" name="email" type="email" autocomplete="email" maxlength="254" required><span class="note">Jamais publié.</span></div>
+        <div><label class="field" for="avis-type">Type d’événement *</label><select id="avis-type" name="type_evenement" required><option value="" selected disabled>Choisir…</option><option>Mariage</option><option>Anniversaire</option><option>Soirée privée</option><option>Autre événement</option></select></div>
+        <div><label class="field" for="avis-date">Date de votre événement *</label><input id="avis-date" name="date_evenement" type="date" required></div>
+        <div class="full"><label class="field" for="avis-message">Votre témoignage *</label><textarea id="avis-message" name="message" minlength="5" maxlength="3000" required placeholder="Racontez-nous votre expérience…"></textarea></div>
+        <div class="full"><label class="consent"><input type="checkbox" name="autorisation_publication" value="Oui"><span>J’autorise la publication de ma note et de mon témoignage sur ce site, avec seulement mon prénom et l’initiale de mon nom.</span></label>
+          <p class="note">Sans autorisation, votre avis reste privé. Votre identité, votre e-mail et la date de votre événement servent à vérifier votre prestation. Le formulaire transmet votre avis à Fête La Fête Event via Formspree. Pour demander la suppression de votre avis, contactez <a href="mailto:fetelafete.djsim@gmail.com">fetelafete.djsim@gmail.com</a>.</p></div>
+      </div>
+      <button class="avis-btn" type="submit">Envoyer mon avis</button>
+      <p id="avis-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section id="temoignages" class="flf-site-reviews" data-site-reviews>
+    <h2>Avis déposés sur notre site</h2>
+    <p data-reviews-summary>Chargement des avis…</p>
+    <div class="avis-grid" data-reviews-list></div>
+    <noscript><p>Activez JavaScript pour consulter les avis publiés sur notre site.</p></noscript>
+    <p class="note">Les avis sont contrôlés manuellement avant publication pour vérifier qu’ils concernent une prestation réelle et éviter les spams ou les données personnelles. Les avis positifs comme négatifs peuvent être publiés avec l’accord de leur auteur.</p>
+  </section>
+  <section class="center">
+    <h2>Retrouvez-nous aussi sur Bark</h2>
+    <p>Découvrez les avis déjà publiés par nos clients sur notre profil Bark.</p>
+    <div class="actions"><a class="avis-btn secondary" href="/#avis-clients">Lire les témoignages Bark sur notre accueil</a><a class="avis-btn" href="https://www.bark.com/fr/fr/b/fte-la-fete-event/9XogkJ/" target="_blank" rel="noopener noreferrer">Voir / laisser un avis sur Bark</a></div>
+  </section>
+</main>
+<footer><strong>Fête La Fête Event</strong><br>DJ depuis 2005 · Isère et Auvergne-Rhône-Alpes<br>SIRET : 799 582 291 00057<br><a href="/">Retour au site</a></footer>
+</body>
+</html>
