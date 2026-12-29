@@ -936,18 +936,17 @@ body.noel-termine .site-header {
     max-width: 100%;
   }
 
-  /* Sur mobile uniquement : la luminosité varie, mais les grands
-     faisceaux ne déplacent plus leurs limites horizontales. */
+  /* Balayage mobile avec débordements contenus par le header. */
   .site-header nav::before,
   .site-header nav::after {
     left: 0;
     width: 100%;
-    transform: none !important;
-    animation: dj-mobile-eclairage 10s ease-in-out infinite alternate;
+    animation: dj-mobile-eclairage 7s ease-in-out infinite alternate;
   }
 
   .site-header nav::after {
-    animation-delay: -5s;
+    animation-direction: alternate-reverse;
+    animation-duration: 9s;
   }
 
   .home-hero {
@@ -957,8 +956,8 @@ body.noel-termine .site-header {
 }
 
 @keyframes dj-mobile-eclairage {
-  from { opacity: 0.48; }
-  to { opacity: 0.90; }
+  from { transform: skewX(-12deg); opacity: 0.48; }
+  to { transform: skewX(12deg); opacity: 0.90; }
 }
 
 @media (prefers-reduced-motion: reduce) {
