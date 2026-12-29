@@ -753,3 +753,17 @@ body.flf-festival :is(.flf-viewer-button, .flf-float-top) {
 body.flf-festival :is(.flf-viewer-button, .flf-float-top):hover {
   background: #30291f;
 }
+
+
+/* Accueil — centrer le bloc Livre d'or audio et vidéo.
+   La largeur maximale du titre ne doit pas le décaler vers la gauche. */
+body.flf-festival:not(.festival-inner-page) #livre-or .guestbook-panel {
+  text-align: center;
+}
+body.flf-festival:not(.festival-inner-page) #livre-or .guestbook-panel > :is(p, h2, h3) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+}
