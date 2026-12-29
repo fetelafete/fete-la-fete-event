@@ -971,6 +971,69 @@ body.flf-festival input, body.flf-festival select, body.flf-festival textarea {
   }
 }
 </style>
+<style id="flf-dj-background">
+/* Un DJ en plein mix derrière le logo et les anneaux du festival. */
+body.flf-festival .home-hero .hero-services {
+  min-height: 510px;
+  grid-template-rows: minmax(510px, auto);
+  isolation: isolate;
+}
+body.flf-festival .home-hero .flf-dj-backdrop {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(810px, 100%);
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  opacity: .9;
+  mask-image: radial-gradient(ellipse at 50% 48%, #000 44%, rgba(0,0,0,.88) 65%, transparent 86%);
+}
+body.flf-festival .home-hero .flf-dj-backdrop video {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 50%;
+  
+}
+@keyframes flf-dj-light {
+  from {filter:brightness(.86);}
+  to {filter:brightness(1.05);}
+}
+/* Les vrais logo et anneaux restent devant le décor. */
+body.flf-festival .home-hero .flf-festival-portal { z-index:0; top:50%; }
+body.flf-festival .home-hero .hero-services .hero-logo { z-index:2; }
+body.flf-festival .home-hero .hero-service { z-index:1; }
+body.flf-festival .home-hero .hero-service ul,
+body.flf-festival .home-hero .hero-service-title {
+  text-shadow:0 2px 6px #080b19,0 0 16px #080b19;
+}
+@media (max-width:760px) {
+  body.flf-festival .home-hero .hero-services {
+    grid-template-rows: minmax(365px,auto) auto;
+    min-height:0;
+  }
+  body.flf-festival .home-hero .flf-dj-backdrop {
+    top:0; bottom:auto; height:365px; width:100%;
+    opacity:.86;
+    mask-image:radial-gradient(ellipse at 50% 46%,#000 45%,rgba(0,0,0,.88) 62%,transparent 87%);
+  }
+  body.flf-festival .home-hero .flf-dj-backdrop video {object-position:50% 50%; animation:none;}
+  body.flf-festival .home-hero .flf-festival-portal {
+    top:182.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.flf-festival .home-hero .flf-dj-backdrop video {animation:none !important;}
+}
+
+/* Boucle silencieuse et stable, photo fixe pour la préférence de mouvement réduit. */
+body.flf-festival .home-hero .flf-dj-backdrop video {display:block; width:100%; height:100%; object-fit:cover;}
+</style>
 </head>
 
 <body class="flf-festival">
@@ -1074,6 +1137,11 @@ body.flf-festival input, body.flf-festival select, body.flf-festival textarea {
 
     <!-- Présentation des prestations autour du logo -->
     <div class="hero-services">
+      <div class="flf-dj-backdrop" aria-hidden="true">
+        <video id="flf-emilien-mix" muted loop playsinline preload="metadata" poster="data:image/webp;base64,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">
+          <source src="emilien-dj-festival-anime.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="flf-festival-portal" aria-hidden="true">
         <span class="flf-portal-rim"></span>
         <span class="flf-portal-jewel n"></span><span class="flf-portal-jewel e"></span>
@@ -1951,6 +2019,27 @@ window.addEventListener("load", function () {
     });
   }, { threshold: 0.06 });
   sections.forEach(function (section) { observer.observe(section); });
+})();
+</script>
+<script id="flf-dj-motion">
+(function(){
+  const video = document.getElementById('flf-emilien-mix');
+  if (!video) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = true;
+  function refresh(){
+    if (reduced.matches || document.hidden || !visible) video.pause();
+    else { video.muted = true; video.play().catch(function(){}); }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      visible = entries[0].isIntersecting; refresh();
+    }, {threshold:0.1}).observe(video);
+  }
+  document.addEventListener('visibilitychange', refresh);
+  if (reduced.addEventListener) reduced.addEventListener('change', refresh);
+  else if (reduced.addListener) reduced.addListener(refresh);
+  refresh();
 })();
 </script>
 </body>
