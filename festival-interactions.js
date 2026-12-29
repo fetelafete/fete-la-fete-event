@@ -798,9 +798,25 @@
         if (formula.pack) {
           option.textContent = formula.selfie
             ? 'Pack DJ + Photographe + Borne à selfie (livre d’or offert)'
-            : 'Pack DJ + Photographe (livre d’or en option)';
+            : formula.wantsGuestbook
+              ? 'Pack DJ + Photographe + Livre d’or audio et vidéo'
+              : 'Pack DJ + Photographe';
         }
       });
+
+      // Formule photo + livre d'or distincte : le pack simple reste sélectionnable.
+      const photoFormulas = Array.from(service.options).filter(option => classify(option.value, pageName).pack);
+      const photoWithGuestbook = photoFormulas.some(option => {
+        const formula = classify(option.value, pageName);
+        return formula.wantsGuestbook && !formula.selfie;
+      });
+      if (photoFormulas.length && !photoWithGuestbook) {
+        const option = el('option', '', 'Pack DJ + Photographe + Livre d’or audio et vidéo');
+        option.value = 'Pack DJ + Photographe + Livre d’or audio et vidéo';
+        const complete = photoFormulas.find(option => classify(option.value, pageName).selfie);
+        if (complete) complete.before(option);
+        else service.append(option);
+      }
 
       // Formules DJ avec livre d'or en option, sans doublonner les choix existants.
       [
