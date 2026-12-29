@@ -1,0 +1,114 @@
+/* Fête La Fête Event — roue lumineuse et quatre lyres sur toutes les pages. */
+/* Le portail occupe exactement la même cellule de grille que le logo. */
+body.flf-festival .page-lyre-stage .flf-festival-portal,
+body.flf-festival .home-hero .hero-services .flf-festival-portal {
+  grid-column: 2;
+  grid-row: 1;
+  top: 50%;
+  left: 50%;
+  width: 360px;
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+
+/* Même rotation de 20 secondes, avec deux repères lumineux qui se déplacent. */
+body.flf-festival .flf-festival-portal::after {
+  animation: flf-festival-orbit 20s linear infinite;
+  background:
+    conic-gradient(from 6deg,
+      #fff4c8 0deg 7deg, transparent 7deg 181deg,
+      #acd4ff 181deg 188deg, transparent 188deg),
+    repeating-conic-gradient(from 6deg,
+      rgba(255,224,151,.9) 0deg 1deg, transparent 1deg 15deg);
+  opacity: .9;
+}
+
+/* Deux lyres sur chaque côté, indépendantes du logo et des textes. */
+body.flf-festival .flf-lyre-pair {
+  grid-row: 1;
+  align-self: end;
+  justify-self: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 14px);
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+}
+body.flf-festival .flf-lyre-pair-left { grid-column: 1; }
+body.flf-festival .flf-lyre-pair-right { grid-column: 3; }
+body.flf-festival .flf-lyre-pair .hero-lyre {
+  flex: 0 0 auto;
+  width: clamp(54px, 7vw, 86px);
+  height: auto;
+  aspect-ratio: 100 / 90;
+  margin: 0;
+}
+body.flf-festival .flf-lyre-pair-right .hero-lyre {
+  --beam-color: 173, 116, 255;
+  --lens-color: #e4caff;
+}
+body.flf-festival .flf-lyre-pair-left .flf-lyre-second {
+  --beam-color: 105, 163, 255;
+  --lens-color: #b7d9ff;
+  --sweep-duration: 10s;
+  --beam-angle-start: -36deg;
+  --beam-angle-end: -17deg;
+}
+body.flf-festival .flf-lyre-pair-right .flf-lyre-second {
+  --beam-color: 255, 233, 178;
+  --lens-color: #fff1d1;
+  --sweep-duration: 11s;
+  --beam-angle-start: -34deg;
+  --beam-angle-end: -15deg;
+}
+body.flf-festival .flf-lyre-second::before,
+body.flf-festival .flf-lyre-second .lyre-head {
+  animation-delay: -3s;
+}
+
+@media (max-width: 760px) {
+  /* Les lyres se superposent verticalement sur chaque côté sur smartphone. */
+  body.flf-festival .flf-lyre-pair {
+    flex-direction: column;
+    align-items: center;
+    align-self: center;
+    width: clamp(32px, 11vw, 58px);
+    gap: clamp(8px, 3vw, 20px);
+  }
+  body.flf-festival .flf-lyre-pair-left { justify-self: start; }
+  body.flf-festival .flf-lyre-pair-right { justify-self: end; }
+  body.flf-festival .flf-lyre-pair .hero-lyre {
+    width: 100%;
+    --beam-length: clamp(90px, 35vw, 240px);
+    --beam-height: clamp(38px, 18vw, 75px);
+  }
+  body.flf-festival .home-hero .hero-services .flf-lyre-pair-right {
+    grid-column: 2;
+  }
+  body.flf-festival .home-hero .hero-services .hero-logo {
+    width: 220px !important;
+    height: 220px !important;
+  }
+  body.flf-festival .home-hero .hero-services .flf-festival-portal {
+    grid-column: 1 / -1;
+    width: 270px;
+    max-width: 96%;
+  }
+  body.flf-festival .page-lyre-stage .flf-festival-portal {
+    width: 120%;
+    max-width: 270px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.flf-festival .flf-festival-portal::after,
+  body.flf-festival .flf-lyre-pair .hero-lyre::before,
+  body.flf-festival .flf-lyre-pair .hero-lyre .lyre-head {
+    animation: none !important;
+  }
+}
