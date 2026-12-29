@@ -767,3 +767,16 @@ body.flf-festival:not(.festival-inner-page) :is(#livre-or, #jeu-concours) .guest
   margin-inline: auto;
   text-align: center;
 }
+
+
+/* Accueil — section YouTube : titre et description centrés sur le bouton. */
+body.flf-festival:not(.festival-inner-page) #youtube > .container {
+  text-align: center;
+}
+body.flf-festival:not(.festival-inner-page) #youtube > .container > :is(h2, p) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+}
