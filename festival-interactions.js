@@ -744,18 +744,12 @@
     return { fieldset, grid };
   }
 
-  function classify(service, pageName) {
+  function classify(service) {
     const value = normalize(service);
     const pack = value.includes('photographe');
     const selfie = value.includes('borne a selfie');
     const wantsGuestbook = value.includes('livre d') && value.includes('audio');
-    let event = '';
-    if (pack || value.includes('mariage')) event = 'Mariage';
-    else if (value.includes('anniversaire')) event = 'Anniversaire';
-    else if (value.includes('soiree privee')) event = 'Soirée privée / autre événement';
-    else if ((selfie || wantsGuestbook) && pageName === 'dj-mariage-isere.html') event = 'Mariage';
-    else if ((selfie || wantsGuestbook) && pageName === 'dj-anniversaire.html') event = 'Anniversaire';
-    return { pack, selfie, wantsGuestbook, event };
+    return { pack, selfie, wantsGuestbook };
   }
 
   function enhance(form, number) {
@@ -792,70 +786,63 @@
 
     let serviceField = null;
     if (service.tagName === 'SELECT') {
-      // Rendre l'offre du livre d'or visible dès le choix du pack (valeurs inchangées).
-      Array.from(service.options).forEach(option => {
-        const formula = classify(option.value, pageName);
-        if (formula.pack) {
-          option.textContent = formula.selfie
-            ? 'Pack DJ + Photographe + Borne à selfie (livre d’or offert)'
-            : formula.wantsGuestbook
-              ? 'Pack DJ + Photographe + Livre d’or audio et vidéo'
-              : 'Pack DJ + Photographe';
-        }
-      });
+      // La prestation est une formule technique, indépendante du type d'événement.
+      const originalOptions = Array.from(service.options);
+      const hasPhoto = originalOptions.some(option => classify(option.value).pack);
+      const hasOther = originalOptions.some(option => normalize(option.value) === 'autre demande');
+      const oldValue = service.value;
+      const previous = classify(oldValue);
 
-      // Formule photo + livre d'or distincte : le pack simple reste sélectionnable.
-      const photoFormulas = Array.from(service.options).filter(option => classify(option.value, pageName).pack);
-      const photoWithGuestbook = photoFormulas.some(option => {
-        const formula = classify(option.value, pageName);
-        return formula.wantsGuestbook && !formula.selfie;
-      });
-      if (photoFormulas.length && !photoWithGuestbook) {
-        const option = el('option', '', 'Pack DJ + Photographe + Livre d’or audio et vidéo');
-        option.value = 'Pack DJ + Photographe + Livre d’or audio et vidéo';
-        const complete = photoFormulas.find(option => classify(option.value, pageName).selfie);
-        if (complete) complete.before(option);
-        else service.append(option);
+      const choices = [
+        ['', 'Sélectionnez une prestation'],
+        ['DJ seul', 'DJ seul'],
+        ['DJ + Borne à selfie', 'DJ + Borne à selfie'],
+        ['DJ + Livre d’or audio et vidéo', 'DJ + Livre d’or audio et vidéo'],
+        ['DJ + Borne à selfie + Livre d’or audio et vidéo', 'DJ + Borne à selfie + Livre d’or audio et vidéo']
+      ];
+
+      if (hasPhoto) {
+        choices.push(
+          ['Pack DJ + Photographe', 'Pack DJ + Photographe'],
+          ['Pack DJ + Photographe + Livre d’or audio et vidéo', 'Pack DJ + Photographe + Livre d’or audio et vidéo'],
+          ['Pack DJ + Photographe + Borne à selfie', 'Pack DJ + Photographe + Borne à selfie (livre d’or offert)']
+        );
       }
+      if (hasOther) choices.push(['Autre demande', 'Autre demande']);
 
-      // Formules DJ avec livre d'or en option, sans doublonner les choix existants.
-      [
-        { selfie: false, value: 'DJ + Livre d’or audio et vidéo' },
-        { selfie: true, value: 'DJ + Borne à selfie + Livre d’or audio et vidéo' }
-      ].forEach(newFormula => {
-        const existing = Array.from(service.options).find(option => {
-          const formula = classify(option.value, pageName);
-          return !formula.pack && formula.wantsGuestbook && formula.selfie === newFormula.selfie;
-        });
-        if (existing) return;
-        const option = el('option', '', newFormula.value);
-        option.value = newFormula.value;
-        const next = Array.from(service.options).find(option =>
-          classify(option.value, pageName).pack || normalize(option.value).includes('autre demande'));
-        if (next) next.before(option);
-        else service.append(option);
-      });
+      // Préserver une éventuelle sélection déjà renseignée par le navigateur.
+      let initial = '';
+      if (oldValue) {
+        if (previous.pack) initial = previous.selfie
+          ? 'Pack DJ + Photographe + Borne à selfie'
+          : previous.wantsGuestbook ? 'Pack DJ + Photographe + Livre d’or audio et vidéo' : 'Pack DJ + Photographe';
+        else if (previous.selfie) initial = previous.wantsGuestbook
+          ? 'DJ + Borne à selfie + Livre d’or audio et vidéo' : 'DJ + Borne à selfie';
+        else if (previous.wantsGuestbook) initial = 'DJ + Livre d’or audio et vidéo';
+        else if (normalize(oldValue) === 'autre demande') initial = 'Autre demande';
+        else initial = 'DJ seul';
+      } else {
+        const defaults = {
+          'dj-mariage-isere.html': 'DJ seul',
+          'dj-anniversaire.html': 'DJ seul',
+          'dj-photographe-mariage.html': 'Pack DJ + Photographe'
+        };
+        initial = defaults[pageName] || '';
+      }
+      if (!choices.some(([value]) => value === initial)) initial = '';
 
-      // La page d'accueil peut aussi recevoir les soirées privées.
-      if ((pageName === 'index.html') &&
-          !Array.from(service.options).some(option => normalize(option.value).includes('soiree privee'))) {
-        const option = el('option', '', 'DJ soirée privée / autre événement');
-        option.value = 'DJ soirée privée / autre événement';
+      service.textContent = '';
+      choices.forEach(([value, label]) => {
+        const option = el('option', '', label);
+        option.value = value;
+        option.defaultSelected = value === initial;
         service.append(option);
-      }
-
-      // Sur les pages spécialisées, la prestation principale est préselectionnée,
-      // mais reste modifiable par le visiteur.
-      const defaults = {
-        'dj-mariage-isere.html': 'dj mariage',
-        'dj-anniversaire.html': 'dj anniversaire',
-        'dj-photographe-mariage.html': 'dj + photographe mariage'
-      };
-      if (!service.value && defaults[pageName]) {
-        const match = Array.from(service.options).find(option => normalize(option.value) === defaults[pageName]);
-        if (match) service.value = match.value;
-      }
+      });
+      service.value = initial;
       serviceField = field(service, 'Prestation souhaitée', true);
+    } else if (classify(service.value).pack) {
+      // Le formulaire spécialisé photo conserve son pack DJ + Photographe.
+      service.value = 'Pack DJ + Photographe';
     }
 
     // Champs d'événement : réutiliser lieu et nombre d'invités lorsqu'ils existent.
@@ -867,15 +854,23 @@
       ['', 'Sélectionnez le type d’événement'],
       ['Mariage', 'Mariage'],
       ['Anniversaire', 'Anniversaire'],
-      ['Soirée privée / autre événement', 'Soirée privée / autre événement'],
+      ['Soirée privée', 'Soirée privée'],
       ['Événement professionnel', 'Événement professionnel'],
       ['Autre', 'Autre']
     ]);
-    const eventTypeField = field(eventType, 'Type d’événement', true);
-    details.grid.append(eventTypeField);
-    const knownEvent = makeInput('type_evenement', 'hidden');
-    knownEvent.disabled = true;
-    details.fieldset.append(knownEvent);
+    // Le type reste visible et modifiable, quelle que soit la formule choisie.
+    const defaultEvents = {
+      'dj-mariage-isere.html': 'Mariage',
+      'dj-anniversaire.html': 'Anniversaire',
+      'dj-photographe-mariage.html': 'Mariage',
+      'photographe-mariage.html': 'Mariage'
+    };
+    const initialEvent = defaultEvents[pageName] || '';
+    Array.from(eventType.options).forEach(option => {
+      option.defaultSelected = option.value === initialEvent;
+    });
+    eventType.value = initialEvent;
+    details.grid.append(field(eventType, 'Type d’événement', true));
 
     const venue = form.querySelector('input[name="lieu"]') ||
       makeInput('lieu', 'text', 'Ex. nom de la salle, commune');
@@ -964,13 +959,8 @@
     messageField.before(details.fieldset, options.fieldset);
 
     function sync() {
-      const selected = classify(service.value, pageName);
+      const selected = classify(service.value);
       const hasService = !!service.value;
-
-      eventTypeField.hidden = !!selected.event;
-      eventType.disabled = !!selected.event;
-      knownEvent.disabled = !selected.event;
-      knownEvent.value = selected.event;
 
       options.fieldset.hidden = !hasService;
       options.fieldset.disabled = !hasService;
@@ -990,7 +980,7 @@
           : 'Livre d’or audio et vidéo : demandé avec la prestation sélectionnée (option non offerte).'
       );
 
-      const wedding = hasService && (selected.event || eventType.value) === 'Mariage';
+      const wedding = hasService && eventType.value === 'Mariage';
       ceremonyField.hidden = !wedding;
       ceremony.disabled = !wedding;
     }
