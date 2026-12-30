@@ -35,3 +35,152 @@ jobs:
           AFTER: ${{ github.sha }}
           EVENT: ${{ github.event_name }}
           SUBMIT_ALL: ${{ inputs.submit_all || false }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, time
+          import xml.etree.ElementTree as ET
+          from pathlib import Path, PurePosixPath
+          from urllib.parse import urlsplit, unquote
+          from urllib.request import Request, urlopen
+
+          host = "fetelafete-event.fr"
+          base = "https://" + host + "/"
+          key = "b9d7ac5c7ffb435c8e8b14186625d233"
+          key_url = base + key + ".txt"
+          ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+
+          def sitemap_pages(data):
+              root = ET.fromstring(data)
+              if root.tag != ns + "urlset":
+                  raise ValueError("Le sitemap doit contenir un urlset valide.")
+              pages = {}
+              for entry in root.findall(ns + "url"):
+                  url = (entry.findtext(ns + "loc") or "").strip()
+                  parsed = urlsplit(url)
+                  path = unquote(parsed.path)
+                  if (parsed.scheme != "https" or parsed.netloc != host
+                      or parsed.query or parsed.fragment or not path.startswith("/")
+                      or path.startswith("//") or ".." in PurePosixPath(path).parts
+                      or "\\" in path):
+                      raise ValueError("URL du sitemap non conforme : " + url)
+                  page = path.lstrip("/")
+                  if not page or path.endswith("/"):
+                      page += "index.html"
+                  if not page.endswith(".html"):
+                      # Le sitemap peut aussi contenir des ressources non HTML.
+                      continue
+                  if page in pages and pages[page] != url:
+                      raise ValueError("Deux URL pour un même fichier : " + page)
+                  pages[page] = url
+              if not pages:
+                  raise ValueError("Aucune page HTML dans le sitemap.")
+              return pages
+
+          pages = sitemap_pages(Path("sitemap.xml").read_bytes())
+          missing = [p for p in pages if not Path(p).is_file()]
+          if missing:
+              raise SystemExit("Fichiers du sitemap manquants : " + ", ".join(missing))
+
+          manual = os.environ["EVENT"] == "workflow_dispatch"
+          send_all = manual and os.environ.get("SUBMIT_ALL", "").lower() == "true"
+          dry_run = manual and not send_all
+          if manual:
+              selected = list(pages)
+              print("Envoi manuel de toutes les pages." if send_all else
+                    "TEST : vérifier toutes les pages, sans les soumettre.")
+          else:
+              before, after = os.environ["BEFORE"], os.environ["AFTER"]
+              if not before or set(before) == {"0"}:
+                  selected = list(pages)
+              else:
+                  changed = set(subprocess.check_output(
+                      ["git", "diff", "--no-renames", "--name-only", "-z",
+                       "--diff-filter=AM", before, after],
+                      text=True).split("\0"))
+                  added_urls = set()
+                  if "sitemap.xml" in changed:
+                      try:
+                          previous = sitemap_pages(subprocess.check_output(
+                              ["git", "show", before + ":sitemap.xml"],
+                              stderr=subprocess.DEVNULL))
+                          added_urls = set(pages.values()) - set(previous.values())
+                      except (subprocess.CalledProcessError, ValueError, ET.ParseError):
+                          print("Ancien sitemap absent ou invalide : vérification du nouveau.")
+                          added_urls = set(pages.values())
+                  selected = [
+                      p for p, url in pages.items()
+                      if p in changed or url in added_urls
+                  ]
+
+          print("Pages HTML dans le sitemap :", len(pages))
+          if not selected:
+              print("Aucune page ajoutée ou modifiée : aucun envoi.")
+              raise SystemExit(0)
+
+          def normalized(data):
+              return data.replace(b"\r\n", b"\n").rstrip(b"\n")
+
+          def read_live(url):
+              request = Request(url, headers={
+                  "User-Agent": "FeteLaFeteEvent-IndexNow/1.0",
+                  "Cache-Control": "no-cache"
+              })
+              with urlopen(request, timeout=10) as response:
+                  return response.read()
+
+          pending = {p: normalized(Path(p).read_bytes()) for p in selected}
+          deadline = time.monotonic() + 420
+          key_ok = False
+
+          while time.monotonic() < deadline:
+              if not key_ok:
+                  try:
+                      key_ok = read_live(key_url + "?v=" + os.environ["AFTER"]).decode("utf-8").strip() == key
+                  except Exception as exc:
+                      print("Clé pas encore accessible :", exc)
+              for page in list(pending):
+                  if time.monotonic() >= deadline:
+                      break
+                  try:
+                      live = read_live(pages[page] + "?indexnow_check=" + os.environ["AFTER"])
+                      if normalized(live) == pending[page]:
+                          del pending[page]
+                          print("Publication confirmée :", pages[page])
+                  except Exception as exc:
+                      print("Page pas encore accessible :", page, exc)
+              if key_ok and not pending:
+                  break
+              time.sleep(15)
+
+          if not key_ok or pending:
+              raise SystemExit("Publication non confirmée. Aucun envoi. Pages restantes : " + ", ".join(pending))
+
+          if dry_run:
+              print("Test réussi : clé et", len(selected), "pages vérifiées, aucun envoi.")
+              raise SystemExit(0)
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": key_url,
+              "urlList": [pages[page] for page in selected]
+          }
+
+          request = Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8",
+                       "User-Agent": "FeteLaFeteEvent-IndexNow/1.0"},
+              method="POST"
+          )
+
+          with urlopen(request, timeout=30) as response:
+              status = response.status
+              if status not in (200, 202):
+                  raise SystemExit("Réponse IndexNow inattendue : " + str(status))
+              print("IndexNow : HTTP", status)
+              print("URL transmises :", *payload["urlList"], sep="\n")
+              if status == 202:
+                  print("Réception confirmée ; validation de clé encore en cours.")
+          PY
