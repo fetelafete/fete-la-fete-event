@@ -1,4 +1,21 @@
-<url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://fetelafete-event.fr/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+
+  <url>
+    <loc>https://fetelafete-event.fr/dj-mariage-isere.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+
+  <url>
+    <loc>https://fetelafete-event.fr/dj-photographe-mariage.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
     <loc>https://fetelafete-event.fr/dj-anniversaire.html</loc>
     <lastmod>2026-12-29</lastmod>
   </url>
@@ -23,4 +40,43 @@
     <lastmod>2026-12-30</lastmod>
   </url>
 
+  <url>
+    <loc>https://fetelafete-event.fr/dj-mariage-grenoble.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+
+  <url>
+    <loc>https://fetelafete-event.fr/dj-mariage-voiron.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+
+  <url>
+    <loc>https://fetelafete-event.fr/dj-mariage-vienne.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+
+  <url>
+    <loc>https://fetelafete-event.fr/dj-mariage-lyon.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+
+  <url>
+    <loc>https://fetelafete-event.fr/dj-mariage-chambery.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+
+  <url>
+    <loc>https://fetelafete-event.fr/dj-mariage-annecy.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+
+  <url>
+    <loc>https://fetelafete-event.fr/dj-mariage-valence.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+
+  <url>
+    <loc>https://fetelafete-event.fr/dj-mariage-saint-etienne.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
 </urlset>
