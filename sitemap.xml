@@ -1,22 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://fetelafete-event.fr/</loc>
-    <lastmod>2026-12-29</lastmod>
-  </url>
-
-  <url>
-    <loc>https://fetelafete-event.fr/dj-mariage-isere.html</loc>
-    <lastmod>2026-12-29</lastmod>
-  </url>
-
-  <url>
-    <loc>https://fetelafete-event.fr/dj-photographe-mariage.html</loc>
-    <lastmod>2026-12-29</lastmod>
-  </url>
-
-  <url>
+<url>
     <loc>https://fetelafete-event.fr/dj-anniversaire.html</loc>
     <lastmod>2026-12-29</lastmod>
   </url>
@@ -34,6 +16,11 @@
   <url>
     <loc>https://fetelafete-event.fr/avis-clients.html</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://fetelafete-event.fr/dj-mariage-bourgoin-jallieu.html</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 
 </urlset>
