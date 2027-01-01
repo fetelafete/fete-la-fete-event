@@ -1,7 +1,7 @@
 /* FÊTE LA FÊTE EVENT - STYLES.CSS COMPLET */
 
 /* Police moderne italique pour les onglets */
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@1,400;1,500&display=optional');
 
 :root {
   --bg: #302136;
