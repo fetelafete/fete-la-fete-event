@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeu-concours mariage 2027 : voyage de noces à gagner | Fête La Fête Event</title>
+<meta name="description" content="Mariage en 2028 ? Réservez votre pack DJ + Photographe + Borne à selfie en 2027 et tentez de gagner un voyage de noces pour deux, valeur maximale 2 000 €. Conditions et règlement.">
+<meta name="robots" content="index, follow"><link rel="canonical" href="https://fetelafete-event.fr/jeu-concours.html">
+<link rel="icon" type="image/webp" href="logo-fete-la-fete-event.webp">
+<meta property="og:type" content="website"><meta property="og:title" content="Jeu-concours mariage 2027 : voyage de noces à gagner | Fête La Fête Event"><meta property="og:description" content="Couples se mariant en 2028 : tentez de gagner un séjour de 7 nuits pour deux, valeur maximale 2 000 €, sous conditions."><meta property="og:url" content="https://fetelafete-event.fr/jeu-concours.html"><meta property="og:image" content="https://fetelafete-event.fr/jeu-concours-voyage-de-noces-2027.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+<style id="page-lyre-styles">
+  /* Mise en scène du logo : mêmes lyres que sur la page d'accueil */
+  .page-lyre-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px) minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    max-width: 860px;
+    min-width: 0;
+    margin: 0 auto 28px;
+    padding: 18px 0 25px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .page-lyre-stage > .hero-logo {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    position: relative;
+    z-index: 1;
+    width: 300px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    object-fit: contain;
+    margin: 0 !important;
+    animation: page-lyre-halo 12s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(212,175,55,.5));
+  }
+
+  @keyframes page-lyre-halo {
+    0%, 100% { filter: drop-shadow(0 0 22px rgba(212,175,55,.60)); }
+    33% { filter: drop-shadow(0 0 28px rgba(70,120,255,.70)); }
+    66% { filter: drop-shadow(0 0 28px rgba(180,70,255,.65)); }
+  }
+
+    .page-lyre-stage .hero-lyre {
+      grid-row: 1;
+      align-self: end;
+      justify-self: center;
+      position: relative;
+      width: 95px;
+      height: 85px;
+      z-index: 3;
+      pointer-events: none;
+      --beam-angle-start: -24deg;
+      --beam-angle-end: -10deg;
+      --beam-length: clamp(190px, 32vw, 450px);
+      --beam-height: 132px;
+      --beam-color: 255, 202, 92;
+      --lens-color: #ffe4a0;
+      --sweep-duration: 7s;
+    }
+
+    .page-lyre-stage .hero-lyre-left {
+      grid-column: 1;
+    }
+
+    .page-lyre-stage .hero-lyre-right {
+      grid-column: 3;
+      transform: scaleX(-1);
+      --beam-color: 110, 125, 255;
+      --lens-color: #b7bfff;
+      --sweep-duration: 9s;
+      --beam-angle-start: -12deg;
+      --beam-angle-end: -30deg;
+    }
+
+    /* Le cône lumineux part de la lentille, vers le centre. */
+    .page-lyre-stage .hero-lyre::before {
+      content: "";
+      position: absolute;
+      left: 71%;
+      top: 31%;
+      width: var(--beam-length);
+      height: var(--beam-height);
+      transform: translateY(-50%) rotate(var(--beam-angle-start));
+      transform-origin: 0 50%;
+      clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%);
+      background: linear-gradient(
+        90deg,
+        rgba(var(--beam-color), .88) 0%,
+        rgba(var(--beam-color), .26) 22%,
+        rgba(var(--beam-color), .27) 58%,
+        rgba(var(--beam-color), .04) 100%
+      );
+      filter: blur(1.5px);
+      animation: hero-lyre-beam var(--sweep-duration) ease-in-out infinite alternate;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: .8;
+    }
+
+    .page-lyre-stage .hero-lyre svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: relative;
+      overflow: visible;
+      z-index: 1;
+      filter: drop-shadow(0 5px 8px rgba(0,0,0,.8));
+    }
+
+    .page-lyre-stage .hero-lyre .lyre-head {
+      transform-box: view-box;
+      transform-origin: 48px 35px;
+      transform: rotate(var(--beam-angle-start));
+      animation: hero-lyre-head var(--sweep-duration) ease-in-out infinite alternate;
+    }
+
+    .page-lyre-stage .hero-lyre .lyre-lens {
+      fill: var(--lens-color);
+      filter: drop-shadow(0 0 5px var(--lens-color));
+    }
+
+    .page-lyre-stage .hero-lyre-right::before {
+      animation-name: hero-lyre-beam, hero-lyre-color;
+      animation-duration: var(--sweep-duration), 13s;
+      animation-timing-function: ease-in-out, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+      animation-direction: alternate, alternate;
+    }
+
+    @keyframes hero-lyre-beam {
+      from { transform: translateY(-50%) rotate(var(--beam-angle-start)); }
+      to { transform: translateY(-50%) rotate(var(--beam-angle-end)); }
+    }
+
+    @keyframes hero-lyre-head {
+      from { transform: rotate(var(--beam-angle-start)); }
+      to { transform: rotate(var(--beam-angle-end)); }
+    }
+
+    @keyframes hero-lyre-color {
+      from { filter: blur(1.5px) hue-rotate(0deg); }
+      to { filter: blur(1.5px) hue-rotate(50deg); }
+    }
+
+
+  @media (max-width: 760px) {
+    .page-lyre-stage {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 220px) minmax(0, 1fr);
+      margin-bottom: 20px;
+      padding: 15px 0 20px;
+    }
+
+    .page-lyre-stage > .hero-logo {
+      width: 220px !important;
+    }
+
+    .page-lyre-stage .hero-lyre {
+      width: clamp(38px, 13vw, 62px);
+      height: auto;
+      aspect-ratio: 100 / 90;
+      margin-bottom: 5px;
+      --beam-length: clamp(105px, 33vw, 245px);
+      --beam-height: 75px;
+      --beam-angle-start: -42deg;
+      --beam-angle-end: -23deg;
+    }
+
+    .page-lyre-stage .hero-lyre-left {
+      justify-self: start;
+    }
+
+    .page-lyre-stage .hero-lyre-right {
+      justify-self: end;
+      --beam-angle-start: -25deg;
+      --beam-angle-end: -43deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-lyre-stage > .hero-logo,
+    .page-lyre-stage .hero-lyre::before,
+    .page-lyre-stage .hero-lyre .lyre-head {
+      animation: none !important;
+    }
+  }
+</style>
+<style id="flf-festival-design">
+/* Architecture lumineuse, placée derrière le texte et les vrais logos. */
+.flf-festival-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background:
+    radial-gradient(1.5px 1.5px at 15% 11%,#fce5a0 60%,transparent 100%),
+    radial-gradient(1px 1px at 33% 21%,#b4d7ff 60%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 75% 17%,#fff5cd 60%,transparent 100%),
+    radial-gradient(1px 1px at 86% 34%,#bcb3ff 60%,transparent 100%),
+    radial-gradient(ellipse at 50% 100%,rgba(212,175,55,.12),transparent 44%);
+}
+.flf-festival-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle,#fff6cf 1px,transparent 1.8px),
+    radial-gradient(circle,#b8caff 1px,transparent 1.8px);
+  background-size: 173px 129px, 239px 183px;
+  background-position: 13px 15px, 83px 60px;
+  opacity: .32;
+  mask-image: linear-gradient(#000 0%,#000 55%,transparent 95%);
+}
+.flf-festival-scene::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%; height: 24%;
+  background: linear-gradient(0deg,#0b1129 0%,transparent 100%);
+}
+.flf-festival-wing {
+  position: absolute;
+  top: 5%;
+  width: min(29vw,320px);
+  height: 64%;
+  border: 1px solid rgba(222,181,103,.55);
+  border-radius: 50% 50% 0 0 / 29% 29% 0 0;
+  background:
+    radial-gradient(ellipse at 50% 6%,rgba(246,207,118,.13),transparent 52%),
+    repeating-linear-gradient(90deg,transparent 0 24%,rgba(211,174,94,.10) 24.5% 25%,transparent 25.5% 49%);
+  box-shadow: inset 0 0 25px rgba(212,175,55,.09), 0 0 24px rgba(212,175,55,.10);
+  mask-image: linear-gradient(#000 0%,#000 58%,transparent 100%);
+  opacity: .6;
+}
+.flf-festival-wing.left { left: max(-28px,calc(50% - 680px)); }
+.flf-festival-wing.right { right: max(-28px,calc(50% - 680px)); }
+.flf-festival-wing::before,
+.flf-festival-wing::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(222,181,103,.65);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  top: 9%; bottom: -5%; left: 11%; right: 11%;
+}
+.flf-festival-wing::after {
+  top: 17%; left: 22%; right: 22%;
+  border-color: rgba(148,185,255,.48);
+  box-shadow: inset 0 0 20px rgba(87,167,245,.13);
+}
+/* Portail lumineux concentrique autour du logo d'origine. */
+.flf-festival-portal {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: clamp(270px,32vw,360px);
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle,rgba(231,188,102,.13),rgba(94,117,220,.09) 46%,transparent 69%);
+}
+.flf-festival-portal::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: 1px solid rgba(245,207,120,.72);
+  outline: 1px solid rgba(168,195,255,.22);
+  outline-offset: 9px;
+  box-shadow: inset 0 0 28px rgba(217,180,99,.17), 0 0 24px rgba(223,180,99,.22);
+}
+.flf-festival-portal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 6deg,
+    rgba(255,224,151,.9) 0deg 1deg,transparent 1deg 15deg);
+  mask-image: radial-gradient(circle,transparent 61%,#000 62% 65%,transparent 66%);
+  opacity: .7;
+  animation: flf-festival-orbit 20s linear infinite;
+}
+.flf-portal-rim {
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  border: 2px solid rgba(238,200,112,.54);
+  box-shadow: 0 0 17px rgba(235,194,106,.18);
+}
+.flf-portal-jewel {
+  position: absolute;
+  width: 12px; height: 12px;
+  background: #ffe2a0;
+  border: 1px solid #fff9db;
+  transform: translate(-50%,-50%) rotate(45deg);
+  box-shadow: 0 0 13px rgba(255,209,111,.8);
+  z-index: 1;
+  animation: flf-festival-jewel 8s ease-in-out infinite alternate;
+}
+.flf-portal-jewel.n { top: 7%; left: 50%; }
+.flf-portal-jewel.s { top: 93%; left: 50%; animation-delay: -2s; }
+.flf-portal-jewel.e { top: 50%; left: 93%; animation-delay: -4s; }
+.flf-portal-jewel.w { top: 50%; left: 7%; animation-delay: -6s; }
+@keyframes flf-festival-orbit { to { transform: rotate(360deg); } }
+@keyframes flf-festival-jewel { from { opacity:.58; } to { opacity:.95; } }
+/* Étoiles flottantes, lentes et non stroboscopiques. */
+.flf-festival-spark {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: var(--s); height: var(--s);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+  opacity: .38;
+  animation: flf-festival-float var(--d) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes flf-festival-float {
+  0% { opacity: .24; transform: translate3d(0,0,0); }
+  100% { opacity: .85; transform: translate3d(4px,-20px,0); }
+}
+@keyframes flf-festival-halo {
+  0%,100% { filter: drop-shadow(0 0 17px rgba(239,197,105,.55)); }
+  40% { filter: drop-shadow(0 0 25px rgba(140,184,255,.62)); }
+  70% { filter: drop-shadow(0 0 23px rgba(174,132,255,.55)); }
+}
+/* JEUX DE LUMIERE DJ GRAND FORMAT */
+
+/* FAISCEAUX DORES ET BLEUS */
+
+body.flf-festival .site-header nav::before {
+  content: "";
+  position: absolute;
+  top: -25px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 350px);
+  pointer-events: none;
+  z-index: -1;
+
+  background:
+    conic-gradient(
+      from 150deg at 12% 0%,
+      transparent 0deg,
+      rgba(255,215,0,0.50) 12deg,
+      rgba(255,230,150,0.75) 20deg,
+      transparent 32deg
+    ),
+    conic-gradient(
+      from 155deg at 40% 0%,
+      transparent 0deg,
+      rgba(50,100,255,0.45) 10deg,
+      rgba(100,160,255,0.70) 20deg,
+      transparent 32deg
+    );
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 35%,
+    transparent 100%
+  );
+
+  filter: blur(3px);
+  transform-origin: center top;
+  animation: dj-lumieres-gauche 7s ease-in-out infinite alternate;
+}
+
+/* FAISCEAUX VIOLETS ET BLANC CHAUD */
+
+body.flf-festival .site-header nav::after {
+  content: "";
+  position: absolute;
+  top: -25px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 350px);
+  pointer-events: none;
+  z-index: -1;
+
+  background:
+    conic-gradient(
+      from 165deg at 65% 0%,
+      transparent 0deg,
+      rgba(170,0,255,0.50) 12deg,
+      rgba(220,100,255,0.70) 20deg,
+      transparent 32deg
+    ),
+    conic-gradient(
+      from 170deg at 90% 0%,
+      transparent 0deg,
+      rgba(255,215,0,0.50) 12deg,
+      rgba(255,245,210,0.75) 20deg,
+      transparent 32deg
+    );
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 35%,
+    transparent 100%
+  );
+
+  filter: blur(3px);
+  transform-origin: center top;
+  animation: dj-lumieres-droite 9s ease-in-out infinite alternate;
+}
+
+/* MOUVEMENT DES FAISCEAUX */
+
+@keyframes dj-lumieres-gauche {
+  0% {
+    transform: skewX(-25deg);
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: skewX(25deg);
+    opacity: 0.70;
+  }
+}
+
+@keyframes dj-lumieres-droite {
+  0% {
+    transform: skewX(25deg);
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: skewX(-25deg);
+    opacity: 0.55;
+  }
+}
+
+
+/* FÊTE LA FÊTE EVENT – même scène féerique que l'accueil. */
+html { overflow-x: clip; }
+body.flf-festival {
+  --bg: #0b1129; --bg-alt: #121b36; --card: #192440;
+  --black: #0b1129; --dark: #121b36; --dark2: #192440;
+  --muted: #d0d5e4; --border: rgba(215,183,105,.32);
+  background: #0b1129 !important; color: #f5f2eb;
+  overflow-x: clip; max-width: 100%;
+}
+body.flf-festival::before, body.flf-festival::after,
+body.flf-festival header::before, body.flf-festival header::after,
+body.flf-festival footer::before {
+  display: none !important; content: none !important;
+}
+body.flf-festival .site-header {
+  position: relative; top: auto; z-index: 10;
+  background: linear-gradient(180deg,#080d20,#0b1129) !important;
+  background-image: linear-gradient(180deg,#080d20,#0b1129) !important;
+  border: none !important; box-shadow: none !important;
+  overflow: visible; isolation: isolate; backdrop-filter: none;
+  padding: 0;
+}
+body.flf-festival .site-header .header-inner {
+  width: min(1120px,calc(100% - 40px)); min-height: 100px;
+  max-width: 100%; margin: 0 auto; padding: 25px 0;
+  display: flex; justify-content: center; align-items: center;
+  position: relative; z-index: 2; border: 0; box-shadow: none;
+}
+body.flf-festival .site-header nav {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap:10px; position:relative; isolation:isolate; width:100%; min-width:0;
+}
+body.flf-festival .site-header nav a:not(.social-logo-link) {
+  position:relative; z-index:2; display:inline-flex; align-items:center; justify-content:center;
+  font-family: "Raleway","Segoe UI",Arial,sans-serif; font-size:20px; font-style:italic;
+  font-weight:400; letter-spacing:.35px; line-height:1.5;
+  padding:10px 16px; border:1px solid #ba9b57 !important; border-radius:6px;
+  color:#f8e7b6 !important; text-align:center; text-decoration:none;
+  background:linear-gradient(145deg,rgba(32,38,72,.94),rgba(8,14,32,.94)) !important;
+  box-shadow:0 0 12px rgba(212,175,55,.24); animation:flf-nav-glow 8s ease-in-out infinite;
+  max-width:100%;
+}
+body.flf-festival .site-header nav a:not(.social-logo-link):hover {
+  color:#101426 !important; background:#f4d791 !important;
+}
+body.flf-festival .site-header nav a:is(.cta,.quote-button,.festival-quote):not(.social-logo-link) {
+  background:linear-gradient(135deg,#f5df9e,#d4af37) !important;
+  color:#11182a !important;
+}
+body.flf-festival .site-header nav a.social-logo-link {
+  display:inline-flex !important; position:relative; z-index:2;
+  width:42px; height:42px; min-width:42px; padding:8px;
+  align-items:center; justify-content:center; border-radius:50%;
+  border:1px solid #ba9b57; background:#192440;
+  flex-shrink:0;
+}
+body.flf-festival .site-header nav a.social-logo-link svg {
+  display:block !important; width:24px; height:24px; flex-shrink:0;
+}
+body.flf-festival .site-header nav a:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+@keyframes flf-nav-glow {
+  0%,100% {box-shadow:0 0 8px rgba(212,175,55,.25);}
+  33% {box-shadow:0 0 15px rgba(70,120,255,.5);}
+  66% {box-shadow:0 0 15px rgba(180,70,255,.45);}
+}
+body.flf-festival .hero {
+  isolation:isolate; position:relative; overflow:hidden;
+  padding-top:34px;
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(213,169,94,.20),transparent 30%),
+    radial-gradient(ellipse at 17% 48%,rgba(46,102,181,.27),transparent 37%),
+    radial-gradient(ellipse at 85% 43%,rgba(128,70,181,.30),transparent 36%),
+    linear-gradient(180deg,#0b1129 0%,#181630 52%,#0b1129 100%) !important;
+  background-image:
+    radial-gradient(ellipse at 50% 30%,rgba(213,169,94,.20),transparent 30%),
+    radial-gradient(ellipse at 17% 48%,rgba(46,102,181,.27),transparent 37%),
+    radial-gradient(ellipse at 85% 43%,rgba(128,70,181,.30),transparent 36%),
+    linear-gradient(180deg,#0b1129 0%,#181630 52%,#0b1129 100%) !important;
+  border:0 !important; box-shadow:none !important;
+}
+body.flf-festival .hero > :not(.flf-festival-scene) { position:relative; z-index:2; }
+body.flf-festival .hero h1 { text-shadow:0 3px 20px #080b19,0 0 24px rgba(116,166,255,.16); }
+body.flf-festival .hero .hero-text { color:#e0e4ef; }
+body.flf-festival .page-lyre-stage {
+  min-height: 368px; padding:34px 0; margin-bottom:22px;
+}
+body.flf-festival .page-lyre-stage > .hero-logo {
+  z-index:2; animation:flf-festival-halo 12s ease-in-out infinite;
+}
+body.flf-festival .page-lyre-stage .hero-lyre-right {
+  --beam-color: 173,116,255; --lens-color:#e4caff;
+}
+body.flf-festival .page-lyre-stage .flf-festival-portal {
+  width: min(360px,100%); top:50%; left:50%;
+}
+body.flf-festival .section-alt {background:#121b36;}
+body.flf-festival :is(.site-footer,footer) {background:#080e21; box-shadow:none; border-color:rgba(215,183,105,.24);}
+body.flf-festival :is(input,textarea,select) { background:#111b33; color:#fff; }
+body.flf-festival .festival-calendar-intro {padding: 25px 0 15px; text-align:center;}
+body.flf-festival .festival-calendar-intro .page-lyre-stage {margin-inline:auto;}
+@media (max-width:850px), (hover:none) and (pointer:coarse) {
+  html, body.flf-festival {width:100%; max-width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
+  body.flf-festival .site-header {max-width:100%; clip-path:inset(0 0 -350px 0);}
+  body.flf-festival .site-header nav::before, body.flf-festival .site-header nav::after {
+    left:0; width:100%; transform:none !important; animation:flf-mobile-light 10s ease-in-out infinite alternate;
+  }
+  body.flf-festival .site-header nav::after {animation-delay:-5s;}
+}
+@keyframes flf-mobile-light {from{opacity:.48;} to{opacity:.9;}}
+@media(max-width:760px) {
+  body.flf-festival .site-header .header-inner {width:calc(100% - 24px); padding:16px 0;}
+  body.flf-festival .site-header nav {gap:8px;}
+  body.flf-festival .site-header nav a:not(.social-logo-link) {font-size:16px; padding:8px 11px;}
+  body.flf-festival .hero {padding-top:20px; min-height:0;}
+  body.flf-festival .page-lyre-stage {
+    grid-template-columns:minmax(0,1fr) minmax(0,min(58%,220px)) minmax(0,1fr);
+    min-height:0; padding:28px 0; margin-bottom:16px;
+  }
+  body.flf-festival .page-lyre-stage .flf-festival-portal {width:min(270px,75%);top:50%;}
+  .flf-festival-wing {opacity:.25;width:34vw;height:50%;}
+  .flf-festival-spark:nth-of-type(n+12) {display:none;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto !important;}
+  body.flf-festival .site-header nav::before, body.flf-festival .site-header nav::after,
+  body.flf-festival .site-header nav a, body.flf-festival .flf-festival-spark,
+  body.flf-festival .flf-portal-jewel, body.flf-festival .flf-festival-portal::after,
+  body.flf-festival .page-lyre-stage > .hero-logo,
+  body.flf-festival .page-lyre-stage .hero-lyre::before,
+  body.flf-festival .page-lyre-stage .hero-lyre .lyre-head {
+    animation:none !important;
+  }
+}
+
+</style>
+<link rel="stylesheet" href="festival-animations.css">
+<style id="galerie-styles">
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav .social-links {
+      display: inline-flex;
+      margin: 0 8px;
+      vertical-align: middle;
+    }
+
+    .social-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #192440;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      transition: transform 0.25s ease, background 0.25s ease;
+      text-decoration: none;
+    }
+
+    .social-logo-link:hover {
+      transform: translateY(-3px);
+      background: #292929;
+    }
+
+    .social-logo-link svg {
+      width: 23px;
+      height: 23px;
+      display: block;
+    }
+
+    .social-logo-link.facebook {
+      background: #1877F2;
+      border-color: #1877F2;
+    }
+
+    .social-logo-link.tiktok {
+      background: #0b1129;
+      border-color: #555;
+    }
+
+    .social-logo-link.bark {
+      color: #f1d675;
+    }
+
+    .site-footer .social-links {
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+
+body.flf-festival.galerie-page{margin:0;padding:0;color-scheme:dark;font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+body.flf-festival.galerie-page .site-header nav a[aria-current="page"]{background:var(--flf-gold-button)!important;color:#17130e!important;border-color:var(--flf-champagne)!important}
+body.flf-festival.galerie-page .site-header nav a.social-logo-link.facebook{background:#1877f2;border-color:#1877f2}
+body.flf-festival.galerie-page .site-header nav a.social-logo-link.youtube{background:#d90000;border-color:#d90000}
+body.flf-festival.galerie-page .site-header nav a.social-logo-link.tiktok{background:#141312}
+body.flf-festival.galerie-page .hero.gallery-hero{display:block;min-height:0;padding:25px 0 42px;text-align:center;border:0!important}
+body.flf-festival.galerie-page .gallery-hero .container{position:relative;z-index:2}
+body.flf-festival.galerie-page .gallery-hero .page-lyre-stage{margin-inline:auto}
+.gallery-hero h1{font-size:clamp(2rem,5vw,4rem);line-height:1.1;margin:0 auto 20px}
+.gallery-hero .hero-text{max-width:760px;margin:0 auto 24px;font-size:1.1rem}
+.yt{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;background:#c90000;color:#fff!important;border-radius:8px;font-weight:bold}
+.yt:hover{background:#a90000}
+.play{color:#fff;font-size:1.15em}
+.gallery-content{padding-block:15px 48px}
+.category-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px 0 32px}
+.category-links a,.outline{border:1px solid var(--flf-gold-line);background:var(--flf-card);color:var(--flf-champagne-light);border-radius:8px;padding:8px 14px}
+.category-links a:hover,.outline:hover{background:var(--flf-champagne-light);color:#17130e}
+.album{padding:32px 0 42px;border-top:1px solid var(--flf-gold-line);scroll-margin-top:24px}
+.album h2,.cta-panel h2{font-size:clamp(1.55rem,3vw,2.4rem);line-height:1.25;color:var(--flf-champagne-light);margin:0 0 22px;text-align:center}
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.photo{margin:0;min-width:0;background:linear-gradient(145deg,var(--flf-card),var(--flf-card-dark));border:1px solid var(--flf-photo-border);border-radius:12px;box-shadow:var(--flf-photo-glow);overflow:hidden}
+.photo:hover{box-shadow:var(--flf-photo-glow-hover)}
+.photo-link{display:block;aspect-ratio:4/3;background:#10100f;overflow:hidden;cursor:zoom-in}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s ease}
+.photo-link:hover img{transform:scale(1.035)}
+figcaption{padding:12px 14px;color:var(--flf-warm-muted);font-size:14px;min-height:45px}
+.cta-panel{text-align:center;padding:36px 20px;margin:15px 0 0;background:linear-gradient(145deg,var(--flf-card),var(--flf-card-dark));border:1px solid var(--flf-gold-line);border-radius:12px}
+.cta-panel h2{margin-bottom:10px}.cta-panel p{margin:0 0 22px;color:var(--flf-warm-muted)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.outline{padding:12px 20px;font-weight:bold}
+dialog{background:var(--flf-card-dark);color:var(--flf-ivory);border:1px solid var(--flf-champagne);border-radius:12px;padding:12px;width:min(940px,94vw);max-height:94vh}
+dialog::backdrop{background:rgba(8,8,8,.93)}
+.dialog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:12px}
+dialog img{width:100%;height:auto;max-height:72vh;object-fit:contain;display:block}
+dialog button{background:var(--flf-card);color:var(--flf-champagne-light);border:1px solid var(--flf-champagne);border-radius:6px;padding:9px 14px;cursor:pointer;font:inherit}
+.dialog-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.dialog-bottom span{font-size:14px;text-align:center}
+.galerie-page a:focus-visible,.galerie-page button:focus-visible{outline:2px solid var(--flf-champagne-light);outline-offset:3px}
+@media(max-width:720px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery-hero .hero-text{font-size:1rem}.category-links a{font-size:14px;padding:7px 10px}figcaption{font-size:13px;padding:9px}.gallery-content{padding-block:10px 32px}}
+@media(max-width:380px){.photo-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.photo img{transition:none}}
+</style>
+<style id="contest-page-style">
+body.concours-page .gallery-hero .hero-text{max-width:780px}
+.contest-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0}
+.contest-actions .cta,.contest-actions .outline{text-align:center}
+.contest-section{padding:42px 0;border-top:1px solid var(--flf-gold-line)}
+.contest-section.alt{background:var(--flf-anthracite)}
+.contest-section h2{color:var(--flf-champagne-light);font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.2;text-align:center;margin:0 0 24px}
+.contest-section p{color:var(--flf-ivory)}
+.contest-lot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:32px}
+.contest-poster{width:100%;height:auto;display:block;border:1px solid var(--flf-champagne);border-radius:12px;box-shadow:var(--flf-photo-glow)}
+.contest-value{font-size:clamp(2rem,4vw,3.8rem);line-height:1.1;margin:0 0 8px;color:var(--flf-champagne-light);font-weight:bold}
+.contest-lot ul,.contest-rules{padding-left:24px;line-height:1.8}
+.contest-countdown{max-width:680px;margin:26px auto 0;border:1px solid var(--flf-gold-line);border-radius:12px;padding:24px 18px;background:linear-gradient(145deg,var(--flf-card),var(--flf-card-dark))}
+.contest-countdown p{margin:0 0 12px;color:var(--flf-ivory);font-weight:600}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.countdown-grid[hidden]{display:none}
+.countdown-grid div{border:1px solid var(--flf-gold-line);border-radius:8px;padding:12px 4px;background:var(--flf-card-dark)}
+.countdown-grid strong,.countdown-grid span{display:block}
+.countdown-grid strong{font-size:clamp(1.55rem,4vw,2.7rem);font-variant-numeric:tabular-nums;color:var(--flf-champagne-light)}
+.countdown-grid span{font-size:clamp(.65rem,2vw,.9rem)}
+.contest-box{max-width:920px;margin:auto;background:linear-gradient(145deg,var(--flf-card),var(--flf-card-dark));border:1px solid var(--flf-gold-line);border-radius:12px;padding:clamp(20px,4vw,38px)}
+.contest-box h3{margin:0 0 12px;color:var(--flf-champagne-light)}
+.contest-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}
+.contest-steps article{border:1px solid var(--flf-gold-line);border-radius:10px;padding:20px;background:var(--flf-card-dark)}
+.contest-steps article h3{margin:0 0 8px}
+.contest-steps article p{margin:0}
+.contest-condition{border:1px solid var(--flf-champagne);border-radius:8px;background:var(--flf-card-dark);padding:16px 18px}
+.contest-faq{display:grid;gap:12px;max-width:920px;margin:auto}
+.contest-faq details{border:1px solid var(--flf-gold-line);border-radius:10px;background:var(--flf-card);overflow:hidden}
+.contest-faq summary{padding:14px 18px;cursor:pointer;color:var(--flf-champagne-light);font-weight:bold}
+.contest-faq details p{padding:0 18px 16px;margin:0;color:var(--flf-ivory)}
+.contest-end{text-align:center;max-width:840px;margin:auto}
+@media(max-width:750px){.contest-lot,.contest-steps{grid-template-columns:1fr}.contest-lot{gap:20px}.contest-section{padding:30px 0}.contest-countdown{padding:15px 10px}.countdown-grid{gap:5px}}
+</style>
+</head>
+<body class="flf-festival festival-inner-page galerie-page concours-page noel-termine">
+<header class="site-header">
+  <div class="container header-inner">
+
+    <a href="/" class="logo-link">
+      <img
+        src="logo-fete-la-fete-event.webp"
+        alt="Fête La Fête Event - DJ événementiel en Isère"
+        width="768" height="512"
+        class="logo">
+    </a>
+
+    <nav aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/#prestations">Prestations</a>
+      <a href="dj-mariage-isere.html">DJ mariage</a>
+      <a href="dj-anniversaire.html">DJ anniversaire</a>
+      <a href="dj-photographe-mariage.html">DJ + Photographe</a>
+      <a href="/#livre-or">Livre d’or</a>
+      <a href="/#zones">Zones</a>
+      <a href="avis-clients.html">Avis clients</a>
+      <a href="/galerie-photos.html">Galerie photos</a>
+      <a href="/jeu-concours.html" aria-current="page">Jeu-concours</a>
+      <a href="disponibilites.html">Nos disponibilités</a>
+
+      <span class="social-links">
+        <a class="social-logo-link bark"
+           href="https://www.bark.com/fr/fr/b/fte-la-fte-event/9XogkJ/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Profil Fête La Fête Event sur Bark"
+           title="Bark">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4L24.5 14.5L36 15.5L27.5 23L30 35L20 29L10 35L12.5 23L4 15.5L15.5 14.5L20 4Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <a class="social-logo-link facebook"
+           href="https://www.facebook.com/fetelafeteevent"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Page Facebook Fête La Fête Event"
+           title="Facebook">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#fff" d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7Z"/>
+          </svg>
+        </a>
+
+        <a class="social-logo-link tiktok"
+           href="https://www.tiktok.com/@fetelafetrevent"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Profil TikTok Fête La Fête Event"
+           title="TikTok">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#25F4EE" d="M19.6 7.2a6.2 6.2 0 0 1-4.1-1.5v8.1a6.1 6.1 0 1 1-5.3-6.1v3.2a2.9 2.9 0 1 0 2.1 2.8V2h3.2c.2 2.1 1.7 3.8 4.1 4.1v1.1Z"/>
+            <path fill="#FE2C55" d="M18.3 6.2a5.9 5.9 0 0 1-2.8-1.7v8.1a6.1 6.1 0 0 1-6.1 6.1 6 6 0 0 1-3.1-.9 6.1 6.1 0 0 0 10.1-4.6V5.1a6.2 6.2 0 0 0 4.1 2.1V6.1c-.8 0-1.5 0-2.2.1Z"/>
+            <path fill="#fff" d="M15.5 2h-3.2v11.7a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V7.7a6.1 6.1 0 1 0 5.3 6.1V5.7a6.2 6.2 0 0 0 4.1 1.5V4.1c-2.4-.3-3.9-2-4.1-2.1Z"/>
+          </svg>
+        </a>
+        <a class="social-logo-link youtube" href="https://www.youtube.com/@emilienpascual5947" target="_blank" rel="noopener noreferrer" aria-label="Chaîne YouTube Fête La Fête Event" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M9 5l12 7-12 7z"/></svg></a>
+      </span>
+
+      <a href="/#devis" class="cta">Demander un devis</a>
+    </nav>
+
+  </div>
+</header>
+<main>
+<section class="hero gallery-hero">
+<div class="flf-festival-scene" aria-hidden="true">
+    <div class="flf-festival-wing left"></div>
+    <div class="flf-festival-wing right"></div>
+    <span class="flf-festival-spark" style="--x:9%;--y:14%;--s:4px;--c:#f6d891;--d:7s;--delay:-0s"></span>
+    <span class="flf-festival-spark" style="--x:46%;--y:43%;--s:2px;--c:#d0dcff;--d:8s;--delay:-1s"></span>
+    <span class="flf-festival-spark" style="--x:83%;--y:72%;--s:2px;--c:#a9cfff;--d:9s;--delay:-2s"></span>
+    <span class="flf-festival-spark" style="--x:24%;--y:18%;--s:3px;--c:#e7c4ff;--d:10s;--delay:-3s"></span>
+    <span class="flf-festival-spark" style="--x:61%;--y:47%;--s:4px;--c:#f6d891;--d:11s;--delay:-4s"></span>
+    <span class="flf-festival-spark" style="--x:2%;--y:76%;--s:2px;--c:#d0dcff;--d:12s;--delay:-5s"></span>
+    <span class="flf-festival-spark" style="--x:39%;--y:22%;--s:3px;--c:#a9cfff;--d:7s;--delay:-6s"></span>
+    <span class="flf-festival-spark" style="--x:76%;--y:51%;--s:2px;--c:#e7c4ff;--d:8s;--delay:-0s"></span>
+    <span class="flf-festival-spark" style="--x:17%;--y:80%;--s:4px;--c:#f6d891;--d:9s;--delay:-1s"></span>
+    <span class="flf-festival-spark" style="--x:54%;--y:26%;--s:3px;--c:#d0dcff;--d:10s;--delay:-2s"></span>
+    <span class="flf-festival-spark" style="--x:91%;--y:55%;--s:2px;--c:#a9cfff;--d:11s;--delay:-3s"></span>
+    <span class="flf-festival-spark" style="--x:32%;--y:84%;--s:2px;--c:#e7c4ff;--d:12s;--delay:-4s"></span>
+    <span class="flf-festival-spark" style="--x:69%;--y:30%;--s:4px;--c:#f6d891;--d:7s;--delay:-5s"></span>
+    <span class="flf-festival-spark" style="--x:10%;--y:59%;--s:2px;--c:#d0dcff;--d:8s;--delay:-6s"></span>
+    <span class="flf-festival-spark" style="--x:47%;--y:5%;--s:2px;--c:#a9cfff;--d:9s;--delay:-0s"></span>
+    <span class="flf-festival-spark" style="--x:84%;--y:34%;--s:3px;--c:#e7c4ff;--d:10s;--delay:-1s"></span>
+    <span class="flf-festival-spark" style="--x:25%;--y:63%;--s:4px;--c:#f6d891;--d:11s;--delay:-2s"></span>
+    <span class="flf-festival-spark" style="--x:62%;--y:9%;--s:2px;--c:#d0dcff;--d:12s;--delay:-3s"></span>
+    <span class="flf-festival-spark" style="--x:3%;--y:38%;--s:3px;--c:#a9cfff;--d:7s;--delay:-4s"></span>
+    <span class="flf-festival-spark" style="--x:40%;--y:67%;--s:2px;--c:#e7c4ff;--d:8s;--delay:-5s"></span>
+    <span class="flf-festival-spark" style="--x:77%;--y:13%;--s:4px;--c:#f6d891;--d:9s;--delay:-6s"></span>
+    <span class="flf-festival-spark" style="--x:18%;--y:42%;--s:3px;--c:#d0dcff;--d:10s;--delay:-0s"></span>
+    <span class="flf-festival-spark" style="--x:55%;--y:71%;--s:2px;--c:#a9cfff;--d:11s;--delay:-1s"></span>
+    <span class="flf-festival-spark" style="--x:92%;--y:17%;--s:2px;--c:#e7c4ff;--d:12s;--delay:-2s"></span>
+    <span class="flf-festival-spark" style="--x:33%;--y:46%;--s:4px;--c:#f6d891;--d:7s;--delay:-3s"></span>
+    <span class="flf-festival-spark" style="--x:70%;--y:75%;--s:2px;--c:#d0dcff;--d:8s;--delay:-4s"></span>
+  </div>
+
+<div class="container">
+<div class="page-lyre-stage">
+<div class="flf-festival-portal" aria-hidden="true">
+        <span class="flf-portal-rim"></span>
+        <span class="flf-portal-jewel n"></span><span class="flf-portal-jewel e"></span>
+        <span class="flf-portal-jewel s"></span><span class="flf-portal-jewel w"></span>
+      </div>
+    <div class="flf-lyre-pair flf-lyre-pair-left" aria-hidden="true">
+        <div class="hero-lyre hero-lyre-left" aria-hidden="true">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <!-- Socle et étrier de la lyre -->
+          <rect x="14" y="71" width="72" height="14" rx="4" fill="#141414" stroke="#ad9249" stroke-width="1.5"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#9d8550" stroke-width="13" stroke-linecap="round"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#232323" stroke-width="10" stroke-linecap="round"/>
+          <rect x="39" y="77" width="22" height="3" rx="1" fill="#a88b40"/>
+          <!-- Tête motorisée pivotante -->
+          <g class="lyre-head">
+            <rect x="24" y="18" width="50" height="34" rx="12" fill="#171717" stroke="#c1a55d" stroke-width="1.5"/>
+            <path d="M28 25H48M28 30H43M28 35H39" stroke="#535353" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="68" y="21" width="9" height="28" rx="4" fill="#333" stroke="#bfa05a" />
+            <ellipse class="lyre-lens" cx="77" cy="35" rx="4" ry="12"/>
+            <circle cx="48" cy="35" r="5" fill="#202020" stroke="#777" stroke-width="1.5"/>
+          </g>
+          <rect x="19" y="85" width="13" height="3" rx="1" fill="#595959"/>
+          <rect x="68" y="85" width="13" height="3" rx="1" fill="#595959"/>
+        </svg>
+      </div>
+        <div class="hero-lyre hero-lyre-left flf-lyre-second" aria-hidden="true">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <!-- Socle et étrier de la lyre -->
+          <rect x="14" y="71" width="72" height="14" rx="4" fill="#141414" stroke="#ad9249" stroke-width="1.5"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#9d8550" stroke-width="13" stroke-linecap="round"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#232323" stroke-width="10" stroke-linecap="round"/>
+          <rect x="39" y="77" width="22" height="3" rx="1" fill="#a88b40"/>
+          <!-- Tête motorisée pivotante -->
+          <g class="lyre-head">
+            <rect x="24" y="18" width="50" height="34" rx="12" fill="#171717" stroke="#c1a55d" stroke-width="1.5"/>
+            <path d="M28 25H48M28 30H43M28 35H39" stroke="#535353" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="68" y="21" width="9" height="28" rx="4" fill="#333" stroke="#bfa05a" />
+            <ellipse class="lyre-lens" cx="77" cy="35" rx="4" ry="12"/>
+            <circle cx="48" cy="35" r="5" fill="#202020" stroke="#777" stroke-width="1.5"/>
+          </g>
+          <rect x="19" y="85" width="13" height="3" rx="1" fill="#595959"/>
+          <rect x="68" y="85" width="13" height="3" rx="1" fill="#595959"/>
+        </svg>
+      </div>
+      </div>
+    <img class="hero-logo" src="logo-fete-la-fete-event.webp" alt="Fête La Fête Event" width="300" height="300" loading="eager" fetchpriority="high">
+    <div class="flf-lyre-pair flf-lyre-pair-right" aria-hidden="true">
+        <div class="hero-lyre hero-lyre-right" aria-hidden="true">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <!-- Socle et étrier de la lyre -->
+          <rect x="14" y="71" width="72" height="14" rx="4" fill="#141414" stroke="#ad9249" stroke-width="1.5"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#9d8550" stroke-width="13" stroke-linecap="round"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#232323" stroke-width="10" stroke-linecap="round"/>
+          <rect x="39" y="77" width="22" height="3" rx="1" fill="#a88b40"/>
+          <!-- Tête motorisée pivotante -->
+          <g class="lyre-head">
+            <rect x="24" y="18" width="50" height="34" rx="12" fill="#171717" stroke="#c1a55d" stroke-width="1.5"/>
+            <path d="M28 25H48M28 30H43M28 35H39" stroke="#535353" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="68" y="21" width="9" height="28" rx="4" fill="#333" stroke="#bfa05a" />
+            <ellipse class="lyre-lens" cx="77" cy="35" rx="4" ry="12"/>
+            <circle cx="48" cy="35" r="5" fill="#202020" stroke="#777" stroke-width="1.5"/>
+          </g>
+          <rect x="19" y="85" width="13" height="3" rx="1" fill="#595959"/>
+          <rect x="68" y="85" width="13" height="3" rx="1" fill="#595959"/>
+        </svg>
+      </div>
+        <div class="hero-lyre hero-lyre-right flf-lyre-second" aria-hidden="true">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <!-- Socle et étrier de la lyre -->
+          <rect x="14" y="71" width="72" height="14" rx="4" fill="#141414" stroke="#ad9249" stroke-width="1.5"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#9d8550" stroke-width="13" stroke-linecap="round"/>
+          <path d="M25 35V61Q25 72 37 74H63Q75 72 75 61V35" fill="none" stroke="#232323" stroke-width="10" stroke-linecap="round"/>
+          <rect x="39" y="77" width="22" height="3" rx="1" fill="#a88b40"/>
+          <!-- Tête motorisée pivotante -->
+          <g class="lyre-head">
+            <rect x="24" y="18" width="50" height="34" rx="12" fill="#171717" stroke="#c1a55d" stroke-width="1.5"/>
+            <path d="M28 25H48M28 30H43M28 35H39" stroke="#535353" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="68" y="21" width="9" height="28" rx="4" fill="#333" stroke="#bfa05a" />
+            <ellipse class="lyre-lens" cx="77" cy="35" rx="4" ry="12"/>
+            <circle cx="48" cy="35" r="5" fill="#202020" stroke="#777" stroke-width="1.5"/>
+          </g>
+          <rect x="19" y="85" width="13" height="3" rx="1" fill="#595959"/>
+          <rect x="68" y="85" width="13" height="3" rx="1" fill="#595959"/>
+        </svg>
+      </div>
+      </div>
+  </div>
+<h1>Jeu-concours mariage 2027 : gagnez peut-être votre voyage de noces !</h1>
+<p class="hero-text">Vous vous mariez en 2028 en Isère ou en Auvergne-Rhône-Alpes ? Réservez le pack DJ + Photographe + Borne à selfie de Fête La Fête Event entre le 1er janvier et le 30 juin 2027 pour tenter de remporter un séjour pour deux personnes, sous réserve des conditions du règlement.</p>
+<div class="contest-countdown">
+<p id="contest-status" role="status">Participations : du 1er janvier au 30 juin 2027 inclus (heure de Paris).</p>
+<div class="countdown-grid" id="contest-clock" hidden role="timer" aria-live="off"><div><strong id="contest-days">00</strong><span>Jours</span></div><div><strong id="contest-hours">00</strong><span>Heures</span></div><div><strong id="contest-minutes">00</strong><span>Minutes</span></div><div><strong id="contest-seconds">00</strong><span>Secondes</span></div></div>
+</div>
+<div class="contest-actions"><a class="cta" href="dj-photographe-mariage.html#devis">Demander un devis pour le pack</a><a class="outline" href="#conditions">Voir les conditions</a></div>
+</div></section>
+<section class="contest-section" id="lot"><div class="container">
+<h2>Le voyage de noces à gagner</h2>
+<div class="contest-lot">
+<img class="contest-poster" src="jeu-concours-voyage-de-noces-2027.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Affiche du jeu-concours mariage 2027 de Fête La Fête Event : voyage de noces pour deux personnes, sept nuits en formule All Inclusive, transport inclus, valeur maximale 2 000 euros.">
+<div><p class="contest-value" style="color:var(--flf-champagne-light)">2 000 € TTC</p><p>Valeur maximale du lot</p><ul><li>Un séjour au soleil pour deux personnes</li><li>7 nuits en formule All Inclusive</li><li>Transport aller-retour inclus au départ de Lyon</li><li>Séjour après le mariage, au plus tard le 31 décembre 2029, après exécution et paiement intégral de la prestation.</li></ul><p>Le lot n’est pas convertible en argent. Un seul couple gagnant, dans les conditions prévues par le règlement.</p><a class="outline" href="reglement-jeu-concours-2027.pdf" target="_blank" rel="noopener noreferrer">Lire le règlement officiel (PDF)</a></div>
+</div></div></section>
+<section class="contest-section alt" id="conditions"><div class="container">
+<h2>Qui peut participer au concours ?</h2>
+<div class="contest-box">
+<ul class="contest-rules">
+<li>Couples majeurs dont le mariage se déroule du 1er janvier au 31 décembre 2028 inclus.</li>
+<li>Réservation du pack <strong>DJ + Photographe + Borne à selfie</strong> sous réserve de disponibilité, du 1er janvier 2027 à 00h00 au 30 juin 2027 à 23h59, heure de Paris.</li>
+<li>Devis signé et acompte versé pendant cette période.</li>
+<li>Une seule participation par couple, sans frais supplémentaires pour accéder au jeu.</li>
+<li>Règlement communiqué et accepté avant la validation de la participation.</li>
+</ul>
+<p>Une simple demande de devis ne constitue pas une participation. Le <a href="dj-photographe-mariage.html#livre-or">livre d’or audio et vidéo</a> est offert uniquement avec ce pack.</p>
+<div class="contest-actions"><a class="cta" href="disponibilites.html">Vérifier ma date de mariage</a><a class="outline" href="dj-photographe-mariage.html">Découvrir le pack</a></div>
+</div></div></section>
+<section class="contest-section" id="participation"><div class="container">
+<h2>Comment participer ?</h2>
+<div class="contest-steps"><article><h3>1. Choisissez votre date</h3><p>Vérifiez les disponibilités pour votre mariage en 2028.</p></article><article><h3>2. Réservez votre pack</h3><p>Demandez un devis pour le pack DJ + Photographe + Borne à selfie, puis signez-le et versez l’acompte pendant la période du concours.</p></article><article><h3>3. Validez votre participation</h3><p>Acceptez le règlement. Votre participation sera validée si les conditions d’éligibilité sont remplies.</p></article></div>
+<div class="contest-actions"><a class="cta" href="dj-photographe-mariage.html#devis">Demander mon devis</a><a class="outline" href="reglement-jeu-concours-2027.pdf" target="_blank" rel="noopener noreferrer">Consulter le règlement PDF</a></div>
+</div></section>
+<section class="contest-section alt" id="tirage"><div class="container">
+<h2>Tirage au sort le 1er juillet 2027</h2>
+<div class="contest-box">
+<p class="contest-condition"><strong>Le tirage au sort informatisé, aléatoire et filmé est prévu le 1er juillet 2027, sous réserve de 10 réservations éligibles et encore valides au 30 juin 2027.</strong> Si ce seuil n’est pas atteint, le concours sera annulé, aucun voyage ne sera attribué et les participants seront informés.</p>
+<p>Chaque couple éligible a la même chance. Le couple gagnant sera informé par téléphone et par e-mail et disposera de 30 jours après notification pour accepter le lot.</p>
+<p>En cas de refus ou d’absence de réponse après ce délai et une relance, un nouveau tirage sera organisé parmi les autres couples éligibles. Toutes les modalités sont précisées dans le règlement officiel.</p>
+</div></div></section>
+<section class="contest-section" id="faq"><div class="container"><h2>Questions fréquentes sur le jeu-concours mariage</h2>
+<div class="contest-faq">
+<details><summary>Mon mariage a lieu en 2027 : puis-je participer ?</summary><p>Non. Le concours concerne les mariages célébrés entre le 1er janvier et le 31 décembre 2028 inclus, avec réservation éligible en 2027.</p></details>
+<details><summary>Une demande de devis suffit-elle ?</summary><p>Non. Le devis doit être signé et l’acompte versé entre le 1er janvier et le 30 juin 2027. Le règlement doit aussi être accepté et les autres conditions respectées.</p></details>
+<details><summary>Puis-je participer avec une prestation DJ seule ?</summary><p>Non. Seul le pack DJ + Photographe + Borne à selfie est éligible.</p></details>
+<details><summary>Que se passe-t-il si le minimum de 10 réservations n’est pas atteint ?</summary><p>Le concours sera annulé, aucun voyage ne sera attribué et les participants seront informés.</p></details>
+<details><summary>Quand le voyage de noces devra-t-il être réalisé ?</summary><p>Après le mariage et après exécution et paiement intégral de la prestation, au plus tard le 31 décembre 2029, conformément au règlement.</p></details>
+</div></div></section>
+<section class="contest-section alt"><div class="container contest-end"><h2>Préparez votre mariage avec Fête La Fête Event</h2><p>DJ depuis 2005, animations, photographie de mariage en pack, borne à selfie et livre d’or audio et vidéo en Isère et en Auvergne-Rhône-Alpes.</p><div class="contest-actions"><a class="cta" href="dj-photographe-mariage.html#devis">Demander un devis</a><a class="outline" href="galerie-photos.html">Voir nos prestations en photos</a></div><p><a href="reglement-jeu-concours-2027.pdf" target="_blank" rel="noopener noreferrer">Règlement officiel du jeu-concours 2027</a></p></div></section>
+</main>
+<footer class="site-footer"><div class="container"><p><strong>Fête La Fête Event</strong></p><p>DJ événementiel · Pack DJ + Photographe · Saint-Hilaire-de-la-Côte · Isère</p><p><a href="tel:+33611813395">06 11 81 33 95</a> · <a href="mailto:fetelafete.djsim@gmail.com">fetelafete.djsim@gmail.com</a></p><p>SIRET : 799 582 291 00057</p><p><a href="/">Retour à l’accueil</a></p></div></footer>
+<script>
+(function(){
+const start=Date.parse('2027-01-01T00:00:00+01:00'), end=Date.parse('2027-07-01T00:00:00+02:00'), nextDay=Date.parse('2027-07-02T00:00:00+02:00');
+const status=document.getElementById('contest-status'), clock=document.getElementById('contest-clock');
+function update(){
+const now=Date.now(),before=now<start,closed=now>=end;
+const label=before?'Ouverture du jeu-concours dans':closed?(now<nextDay?'Participations closes. Tirage prévu aujourd’hui, sous réserve de 10 réservations éligibles.':'Jeu-concours clôturé. Les participants seront informés des suites du concours.'):'Temps restant avant la clôture des participations';
+if(status.textContent!==label)status.textContent=label;
+clock.hidden=closed;
+if(closed)return;
+const seconds=Math.max(0,Math.ceil(((before?start:end)-now)/1000));
+const values=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
+['days','hours','minutes','seconds'].forEach((key,i)=>document.getElementById('contest-'+key).textContent=String(values[i]).padStart(2,'0'));
+}
+update();setInterval(update,1000);
+})();
+</script>
+</body></html>
