@@ -93,7 +93,7 @@ a:hover {
   display: block;
 }
 
-/* MENU PREMIUM NOIR ET OR */
+/* MENU PREMIUM */
 
 nav {
   display: flex;
@@ -727,163 +727,12 @@ body .home-hero::after {
   background-image: none !important;
 }
 
-/* NEIGE ANIMEE CONSERVEE */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9998;
-
-  background-image:
-    radial-gradient(3px 3px at 20px 30px, #fff 50%, transparent 100%),
-    radial-gradient(2px 2px at 40px 70px, #fff 50%, transparent 100%),
-    radial-gradient(4px 4px at 90px 40px, #fff 40%, transparent 100%),
-    radial-gradient(2px 2px at 130px 80px, #fff 50%, transparent 100%),
-    radial-gradient(3px 3px at 160px 120px, #fff 50%, transparent 100%);
-
-  background-size:
-    200px 200px,
-    300px 300px,
-    400px 400px,
-    250px 250px,
-    350px 350px;
-
-  animation: noel-neige 18s linear infinite;
-  opacity: 0.65;
-}
-
-@keyframes noel-neige {
-  from {
-    background-position:
-      0 0, 0 0, 0 0, 0 0, 0 0;
-  }
-
-  to {
-    background-position:
-      0 600px,
-      0 900px,
-      0 800px,
-      0 750px,
-      0 700px;
-  }
-}
-
-/* SUPPRESSION DEFINITIVE DE LA GUIRLANDE */
-
-body::after {
-  display: none !important;
-  content: none !important;
-}
-
-/* SUPPRESSION DES DEUX SAPINS */
-
-body:not(.noel-termine) header::before,
-body:not(.noel-termine) header::after {
-  display: none !important;
-  content: none !important;
-}
-
-/* FOND NOIR UNIFORME DU BANDEAU */
-
-body:not(.noel-termine) .site-header {
-  background: #302136 !important;
-  background-image: none !important;
-}
-
-/* SUPPRESSION DE LA BORDURE DU HEADER */
-
-header.site-header {
-  border-bottom: none !important;
-  box-shadow: none !important;
-}
-
-/* BORDURE DOREE DU FOOTER CONSERVEE */
-
-footer {
-  border-top: 2px solid #d4af37;
-  box-shadow: 0 -5px 25px rgba(212,175,55,0.25);
-}
-
-/* ADAPTATION SMARTPHONE NEIGE */
-
-@media (max-width: 768px) {
-
-  body::before {
-    opacity: 0.4;
-    animation-duration: 24s;
-  }
-}
-
-/* BANDEAU DE NOEL EN BAS DE PAGE */
-
-body:not(.noel-termine) footer::before {
-  content: "❄ Fête La Fête Event vous souhaite de merveilleuses fêtes de fin d'année ! ❄";
-  display: block;
-  padding: 22px 15px;
-  margin-bottom: 20px;
-  text-align: center;
-  font-size: 20px;
-  font-weight: bold;
-  color: #f1d675;
-
-  background: linear-gradient(
-    90deg,
-    #302136,
-    #29200c,
-    #302136
-  );
-
-  border-top: 1px solid #d4af37;
-  border-bottom: 1px solid #d4af37;
-  text-shadow: 0 0 12px rgba(212,175,55,0.5);
-}
-
-/* VERSION MOBILE DU BANDEAU DE NOEL */
-
-@media (max-width: 768px) {
-
-  body:not(.noel-termine) footer::before {
-    font-size: 15px;
-    padding: 15px 10px;
-  }
-}
-
-/* DESACTIVATION DU DECOR DE NOEL */
-
-body.noel-termine::before,
-body.noel-termine::after {
-  display: none;
-}
-
-/* RETOUR AU DESIGN NORMAL APRES NOEL */
-
-body.noel-termine footer {
-  border-color: var(--border);
-  border-width: 1px;
-  box-shadow: none;
-}
-
-body.noel-termine .site-header {
-  border: none !important;
-  box-shadow: none !important;
-}
-
 /* ACCESSIBILITE ET CONFORT VISUEL */
 
 @media (prefers-reduced-motion: reduce) {
 
   html {
     scroll-behavior: auto;
-  }
-
-  body::before {
-    display: none;
-  }
-
-  body::after {
-    animation: none;
   }
 
   .site-header nav::before,
