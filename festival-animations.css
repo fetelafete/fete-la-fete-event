@@ -181,10 +181,10 @@ body.flf-festival .flf-lyre-pair::after {
   border-radius: 2px;
   pointer-events: none;
   z-index: -1;
-  background: linear-gradient(180deg, #fff4ad, #edb853, #96c8ff, #c0a3ff, #fff4ad);
+  background: linear-gradient(180deg, #f1d675, #ed168c, #00d9d2, #ed168c, #f1d675);
   background-size: 100% 220%;
   background-position: center top;
-  box-shadow: 0 0 4px rgba(244,215,132,.85), 0 0 10px rgba(142,181,255,.55);
+  box-shadow: 0 0 5px rgba(237,22,140,.85), 0 0 10px rgba(0,217,210,.56);
   animation: flf-speaker-led 10s ease-in-out infinite alternate;
 }
 body.flf-festival .flf-lyre-pair-left::after {
@@ -216,27 +216,27 @@ body.flf-festival .home-hero .hero-services::after {
   z-index: 1;
   pointer-events: none;
   background-image:
-    linear-gradient(to top, #b88835, #fff2b6),
-    linear-gradient(to top, #b88835, #fff2b6),
-    linear-gradient(to top, #b88835, #fff2b6),
-    linear-gradient(to top, #b88835, #fff2b6),
-    linear-gradient(to top, #b88835, #fff2b6),
-    linear-gradient(to top, #c09943, #ffe6a1),
-    linear-gradient(to top, #c09943, #ffe6a1),
-    linear-gradient(to top, #c09943, #ffe6a1),
-    linear-gradient(to top, #c09943, #ffe6a1),
+    linear-gradient(to top, #a50b60, #ff6ebc),
+    linear-gradient(to top, #a50b60, #ff6ebc),
+    linear-gradient(to top, #a50b60, #ff6ebc),
+    linear-gradient(to top, #a50b60, #ff6ebc),
+    linear-gradient(to top, #a50b60, #ff6ebc),
+    linear-gradient(to top, #9b721b, #f1d675),
+    linear-gradient(to top, #9b721b, #f1d675),
+    linear-gradient(to top, #9b721b, #f1d675),
+    linear-gradient(to top, #9b721b, #f1d675),
     linear-gradient(to top, #d2a952, #e9ce87),
     linear-gradient(to top, #d2a952, #e9ce87),
     linear-gradient(to top, #d2a952, #e9ce87),
     linear-gradient(to top, #d2a952, #e9ce87),
-    linear-gradient(to top, #547acc, #d0e7ff),
-    linear-gradient(to top, #547acc, #d0e7ff),
-    linear-gradient(to top, #547acc, #d0e7ff),
-    linear-gradient(to top, #547acc, #d0e7ff),
-    linear-gradient(to top, #8361c9, #ecdcff),
-    linear-gradient(to top, #8361c9, #ecdcff),
-    linear-gradient(to top, #8361c9, #ecdcff),
-    linear-gradient(to top, #8361c9, #ecdcff);
+    linear-gradient(to top, #00827e, #83f4ed),
+    linear-gradient(to top, #00827e, #83f4ed),
+    linear-gradient(to top, #00827e, #83f4ed),
+    linear-gradient(to top, #00827e, #83f4ed),
+    linear-gradient(to top, #a50b60, #ff6ebc),
+    linear-gradient(to top, #a50b60, #ff6ebc),
+    linear-gradient(to top, #a50b60, #ff6ebc),
+    linear-gradient(to top, #a50b60, #ff6ebc);
   background-repeat: no-repeat;
   background-position: 0% 100%, 5% 100%, 10% 100%, 15% 100%, 20% 100%, 25% 100%, 30% 100%, 35% 100%, 40% 100%, 45% 100%, 50% 100%, 55.00000000000001% 100%, 60% 100%, 65% 100%, 70% 100%, 75% 100%, 80% 100%, 85% 100%, 90% 100%, 95% 100%, 100% 100%;
   background-size: 3.1% 41%, 3.1% 62%, 3.1% 41%, 3.1% 25%, 3.1% 59%, 3.1% 75%, 3.1% 37%, 3.1% 31%, 3.1% 78%, 3.1% 77%, 3.1% 29%, 3.1% 41%, 3.1% 85%, 3.1% 63%, 3.1% 24%, 3.1% 49%, 3.1% 75%, 3.1% 44%, 3.1% 24%, 3.1% 49%, 3.1% 56%;
@@ -476,25 +476,29 @@ body.flf-festival .cards figure.card:has(> img[src^="photos/"]) > img {
 
 
 /* ==========================================================
-   FÊTE LA FÊTE EVENT — thème carbone & champagne
-   Palette commune aux six pages, ordinateur et mobile.
+   FÊTE LA FÊTE EVENT — thème noir, or, fuchsia & turquoise
+   Palette commune aux 18 pages, ordinateur et mobile.
    Les animations, la grille de la scène, le calendrier et les
    formulaires sont conservés. Seules les couleurs sont adaptées.
    ========================================================== */
 
-html:has(body.flf-festival) { background-color: #0d0d0d; }
+html:has(body.flf-festival) { background-color: #09090b; }
 
 body.flf-festival {
-  --flf-carbon: #0d0d0d;
-  --flf-anthracite: #191919;
-  --flf-card: #222120;
-  --flf-card-dark: #171615;
-  --flf-champagne: #d4b77d;
-  --flf-champagne-light: #ecd8b0;
-  --flf-ivory: #f5f0e6;
-  --flf-warm-muted: #c9c3b9;
-  --flf-gold-line: rgba(212, 183, 125, .32);
-  --flf-gold-button: linear-gradient(135deg, #f3e2be 0%, #d4b77d 54%, #c4a26a 100%);
+  --flf-carbon: #09090b;
+  --flf-anthracite: #101015;
+  --flf-card: #19181e;
+  --flf-card-dark: #111116;
+  --flf-champagne: #d4af37;
+  --flf-champagne-light: #f1d675;
+  --flf-ivory: #f7f5f5;
+  --flf-warm-muted: #cbc9d0;
+  --flf-gold-line: rgba(212, 175, 55, .40);
+  --flf-gold-button: linear-gradient(135deg, #ffe9a1 0%, #d4af37 54%, #c09429 100%);
+  --flf-fuchsia: #ed168c;
+  --flf-fuchsia-light: #ff6ebc;
+  --flf-turquoise: #00d9d2;
+  --flf-turquoise-light: #83f4ed;
 
   /* Variables historiques utilisées par les styles de chaque page. */
   --bg: var(--flf-carbon);
@@ -532,12 +536,12 @@ body.flf-festival .contact-link {
 
 /* En-tête noir, cadre fin champagne, lumières de scène conservées. */
 body.flf-festival .site-header {
-  background: linear-gradient(180deg, #080808, #131210) !important;
+  background: linear-gradient(180deg, #09090b, #101015) !important;
 }
 body.flf-festival .site-header nav a:not(.social-logo-link) {
-  background: linear-gradient(145deg, #252321, #141312) !important;
+  background: linear-gradient(145deg, #1a191e, #101015) !important;
   color: var(--flf-champagne-light) !important;
-  border-color: #a68b59 !important;
+  border-color: #d4af37 !important;
   box-shadow: 0 0 10px rgba(212, 183, 125, .13);
 }
 body.flf-festival .site-header nav a:not(.social-logo-link):hover {
@@ -546,25 +550,14 @@ body.flf-festival .site-header nav a:not(.social-logo-link):hover {
 }
 body.flf-festival.festival-inner-page .site-header nav a.social-logo-link {
   background: var(--flf-card);
-  border-color: #a68b59;
+  border-color: #d4af37;
 }
 
 /* Le halo de navigation reste animé, désormais en or doux. */
-@keyframes flf-nav-glow {
-  0%, 100% { box-shadow: 0 0 8px rgba(212, 183, 125, .16); }
-  33% { box-shadow: 0 0 13px rgba(212, 183, 125, .28); }
-  66% { box-shadow: 0 0 11px rgba(236, 216, 176, .19); }
-}
+
 
 /* Scène sombre : nuance champagne au centre, noir sur les bords.
    Les lyres, barres LED et l'égaliseur gardent leurs propres couleurs. */
-body.flf-festival :is(.home-hero, .hero) {
-  background:
-    radial-gradient(ellipse at 50% 27%, rgba(212, 183, 125, .16), transparent 38%),
-    radial-gradient(ellipse at 15% 48%, rgba(212, 183, 125, .055), transparent 40%),
-    radial-gradient(ellipse at 85% 50%, rgba(212, 183, 125, .055), transparent 40%),
-    linear-gradient(180deg, #0d0d0d 0%, #1a1815 48%, #0d0d0d 100%) !important;
-}
 body.flf-festival :is(.home-hero, .hero) h1 {
   color: var(--flf-champagne-light);
   text-shadow: 0 3px 20px #080808, 0 0 20px rgba(212, 183, 125, .18);
@@ -582,7 +575,7 @@ body.flf-festival .home-hero .hero-service ul {
   text-shadow: 0 2px 5px #080808;
 }
 body.flf-festival .flf-festival-scene::after {
-  background: linear-gradient(0deg, #0d0d0d 0%, transparent 100%);
+  background: linear-gradient(0deg, #09090b 0%, transparent 100%);
 }
 body.flf-festival .flf-festival-scene::before {
   background-image:
@@ -613,11 +606,7 @@ body.flf-festival .flf-portal-rim {
   border-color: rgba(212, 183, 125, .54);
   box-shadow: 0 0 17px rgba(212, 183, 125, .18);
 }
-@keyframes flf-festival-halo {
-  0%, 100% { filter: drop-shadow(0 0 17px rgba(212, 183, 125, .44)); }
-  40% { filter: drop-shadow(0 0 24px rgba(236, 216, 176, .56)); }
-  70% { filter: drop-shadow(0 0 21px rgba(212, 183, 125, .48)); }
-}
+
 
 /* Alternance carbone / anthracite sur les sections de contenu. */
 body.flf-festival .section {
@@ -638,8 +627,8 @@ body.flf-festival main > section:is(#jeu-concours, #presentation, #avantages, #d
   background: var(--flf-anthracite);
 }
 body.flf-festival :is(.site-footer, footer) {
-  background: #10100f;
-  border-color: rgba(212, 183, 125, .25);
+  background: #09090b;
+  border-color: rgba(212, 175, 55, .35);
   color: var(--flf-warm-muted);
 }
 
@@ -680,9 +669,9 @@ body.flf-festival #livre-or :is(.guestbook-gallery, .guestbook-photos) :is(figur
 /* Encadrements des photos : champagne plutôt que jaune vif.
    Le halo et les règles de zoom de la galerie sont conservés. */
 body.flf-festival {
-  --flf-photo-border: rgba(212, 183, 125, .72);
+  --flf-photo-border: rgba(212, 175, 55, .72);
   --flf-photo-glow: 0 0 0 1px rgba(236, 216, 176, .08), 0 0 13px rgba(212, 183, 125, .16), 0 10px 24px rgba(0, 0, 0, .32);
-  --flf-photo-glow-hover: 0 0 0 1px rgba(236, 216, 176, .19), 0 0 21px rgba(212, 183, 125, .30), 0 12px 28px rgba(0, 0, 0, .34);
+  --flf-photo-glow-hover: 0 0 0 1px rgba(0, 217, 210, .20), 0 0 21px rgba(0, 217, 210, .28), 0 12px 28px rgba(0, 0, 0, .34);
 }
 @media (hover: none), (pointer: coarse) {
   body.flf-festival {
@@ -780,3 +769,169 @@ body.flf-festival:not(.festival-inner-page) #youtube > .container > :is(h2, p) {
   margin-inline: auto;
   text-align: center;
 }
+
+/* ==========================================================
+   Signature FLF : noir / or / fuchsia / turquoise
+   Couleurs uniquement — pas de modification des dimensions,
+   des déplacements, des liens, des formulaires ou du calendrier.
+   ========================================================== */
+
+/* Les faisceaux existants du menu conservent leurs animations. */
+body.flf-festival .site-header nav::before {
+  background:
+    conic-gradient(from 150deg at 12% 0%, transparent 0deg, rgba(237,22,140,.52) 12deg, rgba(255,110,188,.72) 20deg, transparent 32deg),
+    conic-gradient(from 155deg at 40% 0%, transparent 0deg, rgba(212,175,55,.38) 10deg, rgba(241,214,117,.66) 20deg, transparent 32deg) !important;
+}
+body.flf-festival .site-header nav::after {
+  background:
+    conic-gradient(from 165deg at 65% 0%, transparent 0deg, rgba(0,217,210,.50) 12deg, rgba(131,244,237,.70) 20deg, transparent 32deg),
+    conic-gradient(from 170deg at 90% 0%, transparent 0deg, rgba(212,175,55,.38) 12deg, rgba(241,214,117,.66) 20deg, transparent 32deg) !important;
+}
+
+/* Le bord du menu reste doré ; les reflets alternent en douceur. */
+@keyframes flf-nav-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(212,175,55,.22); }
+  33% { box-shadow: 0 0 14px rgba(237,22,140,.42); }
+  66% { box-shadow: 0 0 14px rgba(0,217,210,.38); }
+}
+@keyframes dj-reflets {
+  0%, 100% { box-shadow: 0 0 8px rgba(212,175,55,.24); }
+  33% { box-shadow: 0 0 14px rgba(237,22,140,.40); }
+  66% { box-shadow: 0 0 14px rgba(0,217,210,.38); }
+}
+body.flf-festival .site-header nav a:not(.social-logo-link):not(.cta):not(.quote-button):not(.festival-quote):not([aria-current="page"]):hover {
+  background: #1b101b !important;
+  color: #f1d675 !important;
+  border-color: var(--flf-fuchsia) !important;
+  box-shadow: 0 0 15px rgba(237,22,140,.30);
+}
+body.flf-festival .site-header nav a:not(.social-logo-link):focus-visible {
+  outline: 2px solid var(--flf-turquoise);
+  outline-offset: 3px;
+}
+
+/* Deux ambiances de scène, avec un cercle doré autour du logo. */
+body.flf-festival :is(.hero, .home-hero) {
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(212,175,55,.16), transparent 37%),
+    radial-gradient(ellipse at 14% 38%, rgba(237,22,140,.23), transparent 49%),
+    radial-gradient(ellipse at 86% 39%, rgba(0,217,210,.20), transparent 49%),
+    linear-gradient(180deg, #09090b 0%, #100e14 46%, #09090b 100%) !important;
+}
+body.flf-festival .flf-festival-scene::before {
+  background-image:
+    radial-gradient(circle, #ff6ebc 1px, transparent 1.8px),
+    radial-gradient(circle, #83f4ed 1px, transparent 1.8px);
+}
+body.flf-festival .flf-festival-spark:nth-of-type(3n+1) { --c: #ff6ebc !important; }
+body.flf-festival .flf-festival-spark:nth-of-type(3n+2) { --c: #83f4ed !important; }
+body.flf-festival .flf-festival-spark:nth-of-type(3n) { --c: #f1d675 !important; }
+body.flf-festival .flf-festival-wing.left::after {
+  border-color: rgba(237,22,140,.48);
+  box-shadow: inset 0 0 20px rgba(237,22,140,.16);
+}
+body.flf-festival .flf-festival-wing.right::after {
+  border-color: rgba(0,217,210,.48);
+  box-shadow: inset 0 0 20px rgba(0,217,210,.16);
+}
+body.flf-festival .flf-festival-portal {
+  background: radial-gradient(circle, rgba(212,175,55,.18), rgba(237,22,140,.12) 42%, rgba(0,217,210,.08) 58%, transparent 71%);
+}
+body.flf-festival .flf-festival-portal::before {
+  border-color: rgba(241,214,117,.80);
+  outline-color: rgba(0,217,210,.40);
+  box-shadow: inset 0 0 28px rgba(212,175,55,.17), 0 0 28px rgba(237,22,140,.25);
+}
+body.flf-festival .flf-festival-portal::after {
+  background:
+    conic-gradient(from 6deg, #ff6ebc 0deg 7deg, transparent 7deg 181deg, #83f4ed 181deg 188deg, transparent 188deg),
+    repeating-conic-gradient(from 6deg, rgba(241,214,117,.88) 0deg 1deg, transparent 1deg 15deg);
+}
+body.flf-festival .flf-portal-jewel.n,
+body.flf-festival .flf-portal-jewel.s {
+  background: #ff6ebc; border-color: #ffc0e4;
+  box-shadow: 0 0 13px rgba(237,22,140,.75);
+}
+body.flf-festival .flf-portal-jewel.e,
+body.flf-festival .flf-portal-jewel.w {
+  background: #83f4ed; border-color: #c2fffa;
+  box-shadow: 0 0 13px rgba(0,217,210,.75);
+}
+@keyframes flf-festival-halo {
+  0%, 100% { filter: drop-shadow(0 0 18px rgba(212,175,55,.57)); }
+  40% { filter: drop-shadow(0 0 24px rgba(237,22,140,.60)); }
+  70% { filter: drop-shadow(0 0 23px rgba(0,217,210,.55)); }
+}
+@keyframes page-lyre-halo {
+  0%, 100% { filter: drop-shadow(0 0 18px rgba(212,175,55,.57)); }
+  40% { filter: drop-shadow(0 0 24px rgba(237,22,140,.60)); }
+  70% { filter: drop-shadow(0 0 23px rgba(0,217,210,.55)); }
+}
+
+/* Les quatre lyres gardent leur position et leur balayage :
+   fuchsia et or à gauche, turquoise et or à droite. */
+body.flf-festival :is(.home-hero, .page-lyre-stage) .flf-lyre-pair-left .hero-lyre {
+  --beam-color: 237, 22, 140;
+  --lens-color: #ff83c7;
+}
+body.flf-festival :is(.home-hero, .page-lyre-stage) .flf-lyre-pair-left .flf-lyre-second {
+  --beam-color: 255, 202, 92;
+  --lens-color: #ffe4a0;
+}
+body.flf-festival :is(.home-hero, .page-lyre-stage) .flf-lyre-pair-right .hero-lyre {
+  --beam-color: 0, 217, 210;
+  --lens-color: #83f4ed;
+}
+body.flf-festival :is(.home-hero, .page-lyre-stage) .flf-lyre-pair-right .flf-lyre-second {
+  --beam-color: 255, 202, 92;
+  --lens-color: #ffe4a0;
+}
+@keyframes hero-lyre-color {
+  from { filter: blur(1.5px) hue-rotate(0deg); }
+  to { filter: blur(2px) hue-rotate(6deg); }
+}
+
+/* L'accueil différencie les deux prestations et conserve les titres dorés. */
+body.flf-festival .home-hero .hero-service-dj :is(.hero-service-title, .hero-service-icon) {
+  color: var(--flf-fuchsia-light);
+  filter: drop-shadow(0 0 6px rgba(237,22,140,.22));
+}
+body.flf-festival .home-hero .hero-service-photo :is(.hero-service-title, .hero-service-icon) {
+  color: var(--flf-turquoise-light);
+  filter: drop-shadow(0 0 6px rgba(0,217,210,.20));
+}
+
+/* Les panneaux restent noirs et lisibles, avec un fin reflet coloré. */
+body.flf-festival :is(.section-alt, .contest-section.alt) {
+  background: var(--flf-anthracite);
+}
+body.flf-festival :is(.card, .photo-card, .guestbook-panel, .avis-form-panel, .avis-card, .cta-panel, .contest-box) {
+  border-color: rgba(212,175,55,.43);
+}
+@media (hover: hover) and (pointer: fine) {
+  body.flf-festival :is(.card, .photo-card, .photo):hover {
+    border-color: var(--flf-turquoise);
+    box-shadow: 0 0 17px rgba(0,217,210,.17);
+  }
+  body.flf-festival :is(.guestbook-panel, .avis-form-panel, .contest-box):hover {
+    border-color: var(--flf-fuchsia);
+  }
+}
+body.flf-festival #faq :is(details, summary) {
+  background: var(--flf-card-dark);
+}
+body.flf-festival #faq details[open] {
+  border-color: var(--flf-turquoise);
+}
+body.flf-festival #faq .flf-faq-answer {
+  background: var(--flf-card-dark);
+}
+body.flf-festival :is(input, textarea, select):focus-visible {
+  outline-color: var(--flf-turquoise);
+}
+body.flf-festival :is(.site-footer, footer) {
+  border-top-color: var(--flf-champagne);
+}
+
+/* Les états du calendrier et des formulaires (vert, orange, rouge),
+   les logos des réseaux et le mode de mouvement réduit restent inchangés. */
